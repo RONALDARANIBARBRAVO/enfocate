@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title> Enfócate </title>
+
+	<!--TIPO DE LETRA DE TODA LA PAGINA-->
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+  	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  	<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+	
+	<!--ENLACE AL ARCHIVO DE STYLE (CSS -->
+
+  	<link rel="stylesheet" href="style.css">
+
+	
+
+</head>
+
+
+<!--CUERPO--><!--CUERPO-->
+<!--CUERPO--><!--CUERPO-->
+<!--CUERPO--><!--CUERPO-->
+<!--CUERPO--><!--CUERPO-->
+
+
+<body>
+<!--CABEZERA Y LOGO-->
+	<header>
+		<h1> Enfócate</h1>
+		<p class="lema">Tu espacio de NoFap y bienestar digital</p>
+
+		<nav aria-label="Navegación principal">
+			<ul>
+				<li><a href="index.html">Inicio</a></li>
+				
+				<li><a href="blog.html">Blog</a></li>
+				
+			</ul>
+		</nav>
+
+		<section id="buscador">
+			<label for="busqueda">Buscar</label>
+			<input type="search" id="busqueda" placeholder="Escribe un título o tema...">
+			<ul id="resultados"></ul>
+			<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
+
+		</section>
+		
+	</header>
+
+<!--CONTENIDO PRINCIPAL (MAIIN)-->
+<!--====== (MAIIN)=========-->
+<!--====== (MAIIN)=========-->
+<div class="fondo-contenido">
+	<div class="contenedor">
+
+		<!-- PANEL IZQUIERDO: CONTADOR -->
+		<aside class="lateral-izquierdo" aria-label="Contador de racha">
+			<section id="contador">
+				<h2>Días de progreso</h2>
+				<p id="dias" class="numero-dias">0</p>
+				<p>días</p>
+				<p id="tiempo" class="tiempo">00:00:00</p>
+				<button id="iniciar">Iniciar racha</button>
+				<button id="reiniciar" hidden>Reiniciar contador</button>
+			</section>
+			<section id="nosotros">
+				<h2>EL PROPÓSITO</h2>
+				<p>Enfócate es un espacio para dejar atrás los malos hábitos, hacer un compromiso diario y reconstruirte a través del NoFap. </p>
+				<p> Creemos que el verdadero progreso no es un golpe de suerte, es armar una buena estrategia que se ira ajustando en el camino. </p>
+				
+				
+			</section>
+		</aside>
+
+
+
+
+		<!-- CENTRO -->
+		<main>
+<article id="calendario">
+
+	<div class="cal-cabecera">
+		<button id="cal-ant" aria-label="Mes anterior">←</button>
+		<span id="cal-mes"></span>
+		<button id="cal-sig" aria-label="Mes siguiente">→</button>
+	</div>
+
+	<div class="cal-semana">
+		<span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+	</div>
+
+	<div id="cal-dias" class="cal-cuadricula"></div>
+
+	<div class="cal-leyenda">
+		<span><i class="punto limpio"></i> Día limpio</span>
+		<span><i class="punto recaida"></i> Recaída</span>
+	</div>
+</article>
+
+		
+
+
+		</main>
+
+		<!-- PANEL DERECHO: NOTICIAS -->
+		<aside aria-label="Noticias destacadas">
+			<h2>Noticias destacadas</h2>
+			<ul>
+				<li>
+					<a href="post2.html">Elon Musk:<br>El empresario que anticipa el futuro</a>
+					<img src="imagenes/post2/elon.jpg" alt="Elon Musk">
+				</li>
+				<li>
+					<a href="post1.html">El viaje que me cambió: <br>Un poco de mi historia</a>
+					<img src="imagenes/post1/ronald.jpg" alt="Hombre caminando por un sendero">
+				</li>
+			</ul>
+		</aside>
+
+	</div>
+</div>
+
+
+	<!-------- PIE DE PAGINA ------->
+
+	<footer>
+		<p> Enfócate</p>
+		<p>WhatsApp: +51 946 147 814 | Correo: aranibarbravoronald@gmail.com</p>
+		<nav aria-label="Enlaces del pie de página">
+			<a href="#">Términos y condiciones</a>
+			<a href="#">Política de privacidad</a>
+			<a href="#">Libro de Reclamaciones</a>
+		</nav>
+		<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
+	</footer>
+	<script src="script.js"></script>
+</body>
+</html>

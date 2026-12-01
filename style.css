@@ -1,0 +1,339 @@
+
+		body 
+		{
+            background-color: #2F4A6B;  /* fondo encabezado color CREMA */
+            color: white;             /* LetrasSSS blancas */
+            font-family: 'Merriweather', Georgia, serif;
+        }
+
+        body > header /* este header es hijo directo de body, no es el header del artgicle, ojito con eso muchachoo*/
+		
+		
+    	{
+        text-align: center;       /* ¡Esta línea centra el h1, h2 e img! */
+        padding: px ;       /* Le da espacio arriba, abajo y a los lados */
+        border-bottom: 1px solid #333; /* línea de separacion */
+    	}
+		/* tamaño del titulo*/
+		body > header h1
+		{
+		    font-size: 3rem;  /* tamaño del título */
+		}
+
+			.cursiva 
+    		{
+        	font-style: italic;       /* Pone el texto en cursiva */
+    		}
+
+    		/* MENÚ HORIZONTAL */
+		body > header nav {
+		    margin-top: 40px;   /* espacio entre el logo y el menú */
+		}
+		body > header nav ul {
+		    display: flex;
+		    justify-content: center;
+		    flex-wrap: wrap;
+		    gap: 12px 28px;
+		    list-style: none;
+		    padding: 0;
+		}
+		body > header nav a {
+    	color: white;            /* color de las letras del menú */
+    	text-decoration: undeline;   /* quita el subrayado */
+		}
+
+		body > header nav a:hover {
+    	color: white;          /* color al pasar el mouse */
+		S}
+
+		.fondo-contenido {
+		    background-color: #1A1A1A;   /* FONDO MARFIL, cámbialo por el que quieras */
+		    padding: 20px 0;             /* aire arriba y abajo */
+		}
+
+
+		    	/* ===== CONTENEDOR: main + aside lado a lado ===== */
+		.contenedor {
+		    display: flex;
+		    gap: 30px;
+		    max-width: 1200px;
+		    margin: 0 auto;
+		    padding: 0 20px;
+		    align-items: flex-start;
+		}
+		.contenedor main { flex: 1; min-width: 0; }
+		.contenedor aside { width: 280px; flex-shrink: 0; padding: 15px; border-left: 3px solid #333; }
+		aside ul {
+			list-style: none;     /* quita las viñetas */
+		  	padding-left: 0;   /* sangría de la lista */
+		  	margin: 0;
+		}
+
+		aside li {
+		  margin-bottom: 12px;  /* espacio entre un enlace y otro */
+		  line-height: 1.5;     /* más aire entre las líneas del mismo enlace */
+		}
+		aside a {
+    	color: white;            /* color de los títulos de las noticias */
+    	text-decoration: none;   /* quita el subrayado (opcional) */
+		}
+
+		aside a:hover {
+    	color: white;          /* color al pasar el mouse */
+		text-decoration: underline;
+		}
+		
+		main a {
+    	color: white;            /* color de los títulos y "Leer más" */
+    	text-decoration: none;   /* quita el subrayado (opcional) */
+		}
+
+		main a:hover {
+    	color: #white;          /* dorado al pasar el mouse, como el resto de tu página */
+		text-decoration: underline;
+		}
+
+
+		/* ===== ARTÍCULOS ===== */
+		main article
+		{
+		    max-width: 100%;     /* cambia 800px por 100% */
+		    margin: 0 auto;
+		    padding: 0 20px;
+		}
+
+
+
+		main article 
+   		 {
+        max-width: 800px; /* Limita el ancho para crear los espacios laterales */
+        margin: 0 auto;    /* Centra el bloque horizontalmente */
+        padding: 0 20px;   /* Espacio de seguridad para pantallas pequeñas */
+        }
+
+		main article img 
+		{
+			max-height: none; /* -----*/
+			height: auto;   /* mantiene la proporcion de la imagen*/
+			width: 100%;        /* ocupa todo el ancho del artículo */
+    		height: auto;
+			display: block; /*necesario para el marging*/
+  			margin: 0 auto;  /*centrado de imagen*/
+		}
+
+	/* TAMAÑO DE LETRA DE TODOS LOS TEXTOS Y DE LOS PARRAFOS*/
+
+		main article p
+		{
+		font-size: 22px;   /* JUSTO AQUI, LOS PIXELES */
+		line-height: 1.5; /*para que este compacto*/
+		}
+
+		.galeria {
+        display: flex;           /* Pone las fotos en fila horizontal */
+        justify-content: center; /* Las centra en la pantalla */
+        gap: 15px;               /* Espacio de separación entre cada foto */
+        margin-top: 50px;
+        margin-bottom: 30px;     /* Espacio debajo de las fotos */
+    	}
+    	.galeria img {
+        width: 100%;           /* Cada foto ocupa un tercio del ancho total */
+		max-width: 600px;        /* límite en computadora */        height: 300px;           /* Altura fija para que se vean parejas */
+        height: auto;
+        max-height: none;
+        margin: 0 auto;
+        border-radius: 8px;      /* Bordes ligeramente redondeados */
+        box-shadow: 0 4px 8px rgba(255,255,255,0.1); /* Sombra sutil para que resalten en el fondo negro */
+        #nosotros li
+    	}
+		{
+		color: white;   /* color del texto y de la viñeta */
+		}
+    	
+    	#nosotros li::marker
+		{
+		color: white;   /* color solo de la viñeta */
+		}
+
+		/* FOOTER */
+		body > footer
+		{
+			text-align: center;
+			padding: 30px 20px;
+			margin: 40px auto 0;   /* centra el bloque y deja espacio arriba */
+			max-width: 800px;
+			border-top: 1px solid #333;
+			font-size: 0.9rem;
+		}
+
+		body > footer a
+		{
+		color: black;
+		margin: 0 10px;
+		font-size: 1rem;
+		}
+		/* TÍTULOS DE LOS POSTS */
+		main article h2
+		{
+			font-size: 28px;
+		}
+
+		main article h3
+		{
+			font-size: 24px;
+		}
+		/* MINIATURAS EN EL ASIDE */
+		/*------IMPORTANTEEEE-------*/
+		aside li img
+		{
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		object-position: center top;
+		margin-top: 8px;
+		border-radius: 6px;
+		}
+		
+		body {
+		  margin: 0;
+		}
+
+		.encabezado {
+		  display: block;
+		  width: 100%;
+		  height: auto;
+		}
+
+		
+/* ===== CONTADOR DE DÍAS ===== */
+#contador
+{
+	text-align: center;
+	max-width: 500px;
+	margin: 40px auto;
+	padding: 30px 20px;
+	border: 2px solid #fff;
+	border-radius: 12px;
+	background-color: #2a2a2a;
+}
+
+.numero-dias
+{
+	font-size: 4rem;
+	font-weight: 700;
+	margin: 0;
+}
+
+#contador button
+{
+	padding: 10px 20px;
+	margin-top: 15px;
+	font-size: 1rem;
+	font-family: inherit;
+	cursor: pointer;
+	border: none;
+	border-radius: 6px;
+}
+/* ===== CALENDARIO ===== */
+
+
+
+
+#calendario
+{
+	max-width: 420px;
+	margin: 0 auto 40px;
+	padding-top: 42px;   /* sube o baja este número hasta que coincida */
+
+}
+
+.cal-cabecera
+{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 15px;
+	font-size: 1.1rem;
+}
+
+.cal-cabecera button
+{
+	background: transparent;
+	color: white;
+	border: 1px solid #555;
+	border-radius: 6px;
+	padding: 6px 14px;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.cal-cabecera button:hover
+{
+	border-color: #E0B34A;
+}
+
+.cal-semana,
+.cal-cuadricula
+{
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 6px;
+}
+
+.cal-semana
+{
+	text-align: center;
+	font-size: 0.8rem;
+	color: #999;
+	margin-bottom: 6px;
+}
+
+.dia
+{
+	aspect-ratio: 1 / 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 6px;
+	background: #222;
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+
+.dia.limpio  { background: #2e7d32; }
+.dia.recaida { background: #6b6b6b; }
+.dia.futuro  { opacity: 0.35; cursor: default; }
+.dia.hoy     { outline: 2px solid #E0B34A; }
+
+.cal-leyenda
+{
+	display: flex;
+	gap: 20px;
+	justify-content: center;
+	margin-top: 15px;
+	font-size: 0.85rem;
+	color: #bbb;
+}
+
+.punto
+{
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: 3px;
+	margin-right: 6px;
+}
+
+.punto.limpio  { background: #2e7d32; }
+.punto.recaida { background: #6b6b6b; }
+
+.lema
+{
+	margin: 8px 0 0;
+	font-size: 1.1rem;
+	font-weight: 400;
+	color: #c9d6e6;
+	letter-spacing: 1px;
+}
