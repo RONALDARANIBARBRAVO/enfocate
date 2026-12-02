@@ -1,7 +1,7 @@
 // 1. LISTA DE POSTS (aquí agregas uno por cada post nuevo)
 const posts = [
 	{ titulo: "La Huaylia", archivo: "post1.html" },
-	{ titulo: "Una entrevista a Mery Bravo, autora de Giraldo antabambino", archivo: "post2.html" }
+	{ titulo: "Una entrevista a Mery Bravo, autora de Giraldo antabambino", archivo: "post2.html" },
 ];
 
 // 2. BUSCAR LOS ELEMENTOS DE LA PÁGINA
@@ -76,7 +76,8 @@ function actualizarContador() {
 	elementoTiempo.textContent = dosDigitos(horas) + ":" + dosDigitos(minutos) + ":" + dosDigitos(segundos);
 	botonIniciar.hidden = true;
 	botonReiniciar.hidden = false;
-}if (botonIniciar) {
+}
+if (botonIniciar) {
 	botonIniciar.addEventListener("click", function () {
 		localStorage.setItem("fechaInicio", new Date().toISOString());
 		if (!localStorage.getItem("inicioCalendario")) {
@@ -102,16 +103,25 @@ if (botonReiniciar) {
 }
 
 actualizarContador();
-setInterval(actualizarContador, 1000);   // se actualiza cada segundo
-
-
-
+setInterval(actualizarContador, 1000); // se actualiza cada segundo
 
 // ===== CALENDARIO DE RACHA =====
 const contenedorCal = document.getElementById("cal-dias");
 const tituloMes = document.getElementById("cal-mes");
-const nombresMeses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-	"Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+const nombresMeses = [
+	"Enero",
+	"Febrero",
+	"Marzo",
+	"Abril",
+	"Mayo",
+	"Junio",
+	"Julio",
+	"Agosto",
+	"Septiembre",
+	"Octubre",
+	"Noviembre",
+	"Diciembre",
+];
 
 let mesVisible = new Date();
 mesVisible.setDate(1);
@@ -145,7 +155,7 @@ function dibujarCalendario() {
 	const mes = mesVisible.getMonth();
 	tituloMes.textContent = nombresMeses[mes] + " " + anio;
 
-	const primerDia = (new Date(anio, mes, 1).getDay() + 6) % 7;  // lunes = 0
+	const primerDia = (new Date(anio, mes, 1).getDay() + 6) % 7; // lunes = 0
 	const diasDelMes = new Date(anio, mes + 1, 0).getDate();
 	const recaidas = leerRecaidas();
 	const inicio = localStorage.getItem("inicioCalendario");
@@ -171,10 +181,12 @@ function dibujarCalendario() {
 		if (k > hoy) celda.classList.add("futuro");
 
 		celda.addEventListener("click", function () {
-			if (k > hoy) return;   // no se pueden marcar días futuros
+			if (k > hoy) return; // no se pueden marcar días futuros
 			let lista = leerRecaidas();
 			if (lista.includes(k)) {
-				lista = lista.filter(function (x) { return x !== k; });
+				lista = lista.filter(function (x) {
+					return x !== k;
+				});
 			} else {
 				lista.push(k);
 				const ini = localStorage.getItem("inicioCalendario");
