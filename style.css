@@ -6,7 +6,7 @@ body {
 
 body > header /* este header es hijo directo de body, no es el header del artgicle, ojito con eso muchachoo*/ {
 	text-align: center; /* ¡Esta línea centra el h1, h2 e img! */
-	padding: px; /* Le da espacio arriba, abajo y a los lados */
+	padding: 10px 20px; /* Le da espacio arriba/abajo (10px) y a los lados (20px) */
 	border-bottom: 1px solid #333; /* línea de separacion */
 }
 /* tamaño del titulo*/
@@ -32,7 +32,7 @@ body > header nav ul {
 }
 body > header nav a {
 	color: white; /* color de las letras del menú */
-	text-decoration: undeline; /* quita el subrayado */
+	text-decoration: underline; /* deja el subrayado (antes decía "undeline", con error de escritura) */
 }
 
 body > header nav a:hover {
@@ -89,7 +89,7 @@ main a {
 }
 
 main a:hover {
-	color: #white; /* dorado al pasar el mouse, como el resto de tu página */
+	color: white; /* color al pasar el mouse (antes decía "#white", que no es un color válido) */
 	text-decoration: underline;
 }
 
@@ -124,6 +124,7 @@ main article p {
 
 .galeria {
 	display: flex; /* Pone las fotos en fila horizontal */
+	flex-wrap: wrap; /* si no caben en una fila, bajan a la siguiente (responsivo) */
 	justify-content: center; /* Las centra en la pantalla */
 	gap: 15px; /* Espacio de separación entre cada foto */
 	margin-top: 50px;
@@ -318,4 +319,92 @@ body {
 	font-weight: 400;
 	color: #c9d6e6;
 	letter-spacing: 1px;
+}
+
+/* ===== BUSCADOR ===== */
+#busqueda {
+	max-width: 100%; /* la caja de búsqueda nunca será más ancha que la pantalla */
+	padding: 6px 10px;
+	font-family: inherit;
+}
+
+/* =====================================================================
+   DISEÑO RESPONSIVO (MEDIA QUERIES)
+   Todo lo de arriba es el diseño para computadora.
+   Las reglas de abajo SOLO se aplican cuando la pantalla es pequeña,
+   y "sobrescriben" (reemplazan) a las de arriba.
+   ===================================================================== */
+
+/* ---------- TABLET Y CELULAR: pantallas de 900px o menos ---------- */
+@media (max-width: 900px) {
+	/* Las 3 columnas (contador, calendario, noticias) ya no caben lado a lado,
+	   así que las ponemos una debajo de otra. */
+	.contenedor {
+		flex-direction: column; /* de "fila" a "columna" */
+		align-items: stretch; /* cada bloque ocupa todo el ancho disponible */
+		gap: 20px;
+	}
+
+	/* Los paneles laterales dejan de medir 280px fijos y usan todo el ancho */
+	.contenedor aside {
+		width: auto;
+		border-left: none; /* la línea lateral ya no tiene sentido */
+		border-top: 3px solid #333; /* ahora separamos con una línea arriba */
+		padding: 15px 0;
+	}
+
+	/* Las miniaturas de noticias no se estiran demasiado */
+	aside li img {
+		max-width: 400px;
+	}
+
+	/* El calendario ya no necesita el espacio extra de arriba */
+	#calendario {
+		padding-top: 0;
+	}
+}
+
+/* ---------- CELULAR: pantallas de 600px o menos ---------- */
+@media (max-width: 600px) {
+	/* Títulos y textos un poco más pequeños para que quepan bien */
+	body > header h1 {
+		font-size: 2.2rem;
+	}
+
+	main article p {
+		font-size: 18px;
+	}
+
+	main article h2 {
+		font-size: 24px;
+	}
+
+	main article h3 {
+		font-size: 20px;
+	}
+
+	/* Menos margen a los lados: en el celular cada píxel cuenta */
+	.contenedor {
+		padding: 0 12px;
+	}
+
+	main article {
+		padding: 0 8px;
+	}
+
+	/* Contador de días más compacto */
+	#contador {
+		margin: 20px auto;
+		padding: 20px 15px;
+	}
+
+	.numero-dias {
+		font-size: 3rem;
+	}
+
+	/* Enlaces del pie de página: uno debajo de otro, fáciles de tocar con el dedo */
+	body > footer nav a {
+		display: block;
+		margin: 10px 0;
+	}
 }
