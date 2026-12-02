@@ -1,98 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Blog | Enfócate</title>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Blog | Enfócate</title>
 
-	<!-- TIPO DE LETRA DE TODA LA PÁGINA -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+		<!-- TIPO DE LETRA DE TODA LA PÁGINA -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
-	<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-	<link rel="stylesheet" href="style.css">
-</head>
+		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
+		<link rel="stylesheet" href="style.css" />
+	</head>
 
-<body>
-	<!-- CABECERA -->
-	<header>
-		<h1>Enfócate</h1>
-		<p class="lema">Tu portal de NoFap para latinos</p>
+	<body>
+		<!-- CABECERA -->
+		<header>
+			<h1>Enfócate</h1>
+			<p class="lema">Tu portal de NoFap para latinos</p>
 
-		<nav aria-label="Navegación principal">
-			<ul>
-				<li><a href="index.html">Inicio</a></li>
-				<li><a href="blog.html" class="activo">Blog</a></li>
-				
-			</ul>
-		</nav>
-
-		<section id="buscador">
-			<label for="busqueda">Buscar</label>
-			<input type="search" id="busqueda" placeholder="Escribe un título o tema...">
-			<ul id="resultados"></ul>
-			<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
-		</section>
-	</header>
-
-	<!-- CONTENIDO PRINCIPAL -->
-	<div class="fondo-contenido">
-		<div class="contenedor">
-
-			<!-- CENTRO: LISTA DE POSTS -->
-			<main>
-				<h2>Blog</h2>
-
-				<article class="post">
-				<h2><a href="posts/post3.html">GTA V y la energía masculina: cuando la adrenalina se canaliza hacia el lado equivocado </a></h2>
-				<p>23 de noviembre de 2026</p>
-				<a href="posts/post3.html">Leer más →</a>
-				</article>
-
-				<article class="post">
-					<h2><a href="posts/post1.html">El viaje que me cambió: Un poco de mi historia</a></h2>
-					<p>18 de noviembre de 2026</p>
-					<a href="posts/post1.html">Leer más →</a>
-				</article>
-
-				<article class="post">
-					<h2><a href="posts/post2.html">Elon Musk: El empresario que anticipa el futuro</a></h2>
-					<p>20 de noviembre de 2026</p>
-					<a href="posts/post2.html">Leer más →</a>
-				</article>
-			</main>
-
-			<!-- PANEL DERECHO: NOTICIAS -->
-			<aside aria-label="Noticias destacadas">
-				<h2>Noticias destacadas</h2>
+			<nav aria-label="Navegación principal">
 				<ul>
-					<li>
-						<a href="posts/post2.html">Elon Musk:<br>El empresario que anticipa el futuro</a>
-						<img src="imagenes/post2/elon.jpg" alt="Elon Musk">
-					</li>
-					<li>
-						<a href="posts/post1.html">El viaje que me cambió: <br>Un poco de mi historia</a>
-						<img src="imagenes/post1/ronald.jpg" alt="Ronald, fundador de Enfócate, sobre un puente">
-					</li>
+					<li><a href="index.html">Inicio</a></li>
+					<li><a href="blog.html" class="activo">Blog</a></li>
 				</ul>
-			</aside>
+			</nav>
 
+			<section id="buscador">
+				<label for="busqueda">Buscar</label>
+				<input type="search" id="busqueda" placeholder="Escribe un título o tema..." />
+				<ul id="resultados"></ul>
+				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
+			</section>
+		</header>
+
+		<!-- CONTENIDO PRINCIPAL -->
+		<div class="fondo-contenido">
+			<div class="contenedor">
+				<!-- CENTRO: LISTA DE POSTS -->
+				<main>
+					<h2>Blog</h2>
+
+					<article class="post">
+						<h2>
+							<a href="posts/post3.html"
+								>GTA V y la energía masculina: cuando la adrenalina se canaliza hacia el lado equivocado
+							</a>
+						</h2>
+						<p>23 de noviembre de 2026</p>
+						<a href="posts/post3.html">Leer más →</a>
+					</article>
+
+					<article class="post">
+						<h2><a href="posts/post1.html">El viaje que me cambió: Un poco de mi historia</a></h2>
+						<p>18 de noviembre de 2026</p>
+						<a href="posts/post1.html">Leer más →</a>
+					</article>
+
+					<article class="post">
+						<h2><a href="posts/post2.html">Elon Musk: El empresario que anticipa el futuro</a></h2>
+						<p>20 de noviembre de 2026</p>
+						<a href="posts/post2.html">Leer más →</a>
+					</article>
+				</main>
+
+				<!-- PANEL DERECHO: NOTICIAS -->
+				<aside aria-label="Noticias destacadas">
+					<h2>Noticias destacadas</h2>
+					<ul>
+						<li>
+							<a href="posts/post2.html">Elon Musk:<br />El empresario que anticipa el futuro</a>
+							<img src="imagenes/post2/elon.jpg" alt="Elon Musk" />
+						</li>
+						<li>
+							<a href="posts/post1.html">El viaje que me cambió: <br />Un poco de mi historia</a>
+							<img src="imagenes/post1/ronald.jpg" alt="Ronald, fundador de Enfócate, sobre un puente" />
+						</li>
+					</ul>
+				</aside>
+			</div>
 		</div>
-	</div>
 
-	<!-- PIE DE PÁGINA -->
-	<footer>
-		<p>Enfócate</p>
-		<p>WhatsApp: +51 946 147 814 | Correo: aranibarbravoronald@gmail.com</p>
-		<nav aria-label="Enlaces del pie de página">
-			<a href="#">Términos y condiciones</a>
-			<a href="#">Política de privacidad</a>
-			<a href="#">Libro de Reclamaciones</a>
-		</nav>
-		<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
-	</footer>
+		<!-- PIE DE PÁGINA -->
+		<footer>
+			<p>Enfócate</p>
+			<p>WhatsApp: +51 946 147 814 | Correo: aranibarbravoronald@gmail.com</p>
+			<nav aria-label="Enlaces del pie de página">
+				<a href="#">Términos y condiciones</a>
+				<a href="#">Política de privacidad</a>
+				<a href="#">Libro de Reclamaciones</a>
+			</nav>
+			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
+		</footer>
 
-	<script src="script.js"></script>
-</body>
+		<script src="script.js"></script>
+	</body>
 </html>
