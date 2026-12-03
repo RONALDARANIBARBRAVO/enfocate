@@ -163,6 +163,11 @@ body > footer a {
 	margin: 0 10px;
 	font-size: 1rem;
 }
+body > footer a:hover 
+{
+	text-decoration: underline;
+}
+
 /* TÍTULOS DE LOS POSTS */
 main article h2 {
 	font-size: 28px;
