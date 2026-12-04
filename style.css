@@ -14,6 +14,15 @@ body > header h1 {
 	font-size: 3rem; /* tamaño del título */
 }
 
+/* LOGO dentro del h1 del header */
+.logo {
+	display: block; /* lo tratamos como un bloque para poder centrarlo */
+	margin: 0 auto; /* centra el logo: 0 arriba/abajo, auto a los lados */
+	width: 340px; /* ancho del logo en computadora */
+	max-width: 90%; /* en pantallas chicas nunca se sale del ancho disponible */
+	height: auto; /* calcula la altura solo, para que no se deforme */
+}
+
 .cursiva {
 	font-style: italic; /* Pone el texto en cursiva */
 }
