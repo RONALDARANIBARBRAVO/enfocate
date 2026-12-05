@@ -185,31 +185,20 @@ body > footer a:hover {
 }
 
 /* ===== FRANJA DE APOYO (UCH) ===== */
-/* Copia el estilo de "Como se vio en" de nofap.com: franja blanca de lado a lado y el logo en gris claro.
-   En computadora, el título y los logos van EN UNA SOLA FILA (con flex) para no desperdiciar
-   los espacios de los lados y que la franja quede más delgada. */
+/* Copia el estilo de "Como se vio en" de nofap.com: franja blanca de lado a lado,
+   título centrado y el logo en gris claro, sin marcos. */
 .respaldo {
 	background-color: white; /* franja blanca, como en nofap.com */
-	padding: 14px 20px; /* 14px arriba y abajo, 20px a los lados */
-	display: flex; /* pone a los hijos (título y fila de logos) uno AL LADO del otro */
-	justify-content: center; /* centra el grupo completo en el medio de la franja */
-	align-items: center; /* alinea título y logo a la misma altura (centro vertical) */
-	gap: 24px; /* espacio entre el título y los logos */
+	padding: 18px 20px 20px; /* poco relleno: la franja queda delgada (antes 24px 20px 28px) */
+	text-align: center;
 }
 
-/* Título "Con el apoyo de": a la izquierda, con una línea fina vertical a su derecha */
+/* Título "Con el apoyo de": centrado, en el azul de tu marca */
 .respaldo-titulo {
-	margin: 0; /* sin márgenes: el espacio lo controla "gap" */
-	padding-right: 24px; /* espacio entre el texto y la línea */
-	border-right: 1px solid #ccc; /* la línea divisoria vertical, gris clara */
+	margin: 0 0 10px; /* antes 16px: el logo queda más cerca del título */
 	color: #2f4a6b; /* azul de la marca (en nofap.com es celeste) */
-	font-size: 1.2rem; /* unos 19px */
+	font-size: 1.2rem; /* unos 19px (antes 1.5rem = 24px) */
 	font-weight: 700;
-	white-space: nowrap; /* evita que "Con el apoyo de" se parta en dos renglones */
-	align-self: stretch; /* el título se estira a la altura del logo, así la línea divisoria es más alta */
-	display: flex; /* con flex dentro del título, centramos su texto en vertical */
-	align-items: center;
-	justify-content: center;
 }
 
 /* Fila de logos: hoy hay uno, pero si mañana te apoya otra institución, solo agregas otro logo
@@ -556,18 +545,14 @@ body {
 		margin: 10px 0;
 	}
 
-	/* Franja de apoyo en celular: no hay espacio para una fila,
-	   así que el título va arriba y el logo abajo (en columna), sin la línea divisoria */
+	/* Franja de apoyo: menos relleno, título y logo más chicos en celular */
 	.respaldo {
-		flex-direction: column; /* cambia la fila por una columna: uno ENCIMA del otro */
-		gap: 8px;
 		padding: 16px 16px 18px;
 	}
 
 	.respaldo-titulo {
 		font-size: 1.1rem; /* unos 18px */
-		padding-right: 0; /* ya no hace falta espacio para la línea */
-		border-right: none; /* quitamos la línea vertical */
+		margin-bottom: 8px;
 	}
 
 	.respaldo-logo {
