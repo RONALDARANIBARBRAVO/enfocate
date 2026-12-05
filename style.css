@@ -184,6 +184,42 @@ body > footer a:hover {
 	text-decoration: underline;
 }
 
+/* ===== FRANJA DE APOYO (UCH) ===== */
+/* Va entre el contenido y el footer. Fondo un poco más oscuro que el azul del body
+   para que se note como una franja aparte, con dos líneas doradas finas arriba y abajo. */
+.respaldo {
+	background-color: #243a55; /* azul un poco más oscuro que #2f4a6b */
+	border-top: 1px solid rgba(224, 179, 74, 0.35); /* línea dorada (#e0b34a) semitransparente */
+	border-bottom: 1px solid rgba(224, 179, 74, 0.35);
+	padding: 28px 20px;
+	text-align: center;
+}
+
+/* "CON EL APOYO DE": texto pequeño, en mayúsculas y con letras separadas */
+.respaldo-etiqueta {
+	margin: 0 0 8px;
+	color: #c9d6e6; /* azul claro de la marca: menos llamativo que el blanco */
+	font-size: 0.75rem;
+	text-transform: uppercase; /* lo pone en MAYÚSCULAS sin cambiar el HTML */
+	letter-spacing: 0.2em; /* separa las letras para un look elegante */
+}
+
+/* Nombre de la universidad: dorado y en negrita */
+.respaldo-nombre {
+	margin: 0;
+	color: #e0b34a; /* dorado de la marca */
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+/* Para cuando tengas el logo con permiso de la UCH */
+.respaldo-logo {
+	height: 56px;
+	width: auto; /* mantiene la proporción */
+	filter: grayscale(1) brightness(1.6); /* lo pone gris claro para que combine con el fondo oscuro */
+	opacity: 0.85;
+}
+
 
 /* TÍTULOS DE LOS POSTS */
 main article h2 {
@@ -484,6 +520,15 @@ body {
 	body > footer nav a {
 		display: block;
 		margin: 10px 0;
+	}
+
+	/* Franja de apoyo: menos relleno y letra un poco más chica en celular */
+	.respaldo {
+		padding: 20px 16px;
+	}
+
+	.respaldo-nombre {
+		font-size: 1.05rem;
 	}
 }
 
