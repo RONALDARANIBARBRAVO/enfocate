@@ -185,7 +185,7 @@ body > footer a:hover {
 }
 
 /* ===== FRANJA DE APOYO (UCH) ===== */
-/* Inspirada en "As Seen On" de nofap.com: título de color centrado y logos en gris debajo.
+/* Inspirada en "As Seen On" de nofap.com: título de color centrado y el logo en gris debajo.
    Usamos fondo oscuro (no blanco) para que combine con el resto de la página. */
 .respaldo {
 	background-color: #243a55; /* azul un poco más oscuro que #2f4a6b */
@@ -213,34 +213,44 @@ body > footer a:hover {
 	gap: 24px 48px; /* espacio entre logos: 24px entre filas, 48px entre columnas */
 }
 
-/* El logo en sí: gris por defecto, a color al pasar el mouse */
+/* TARJETA: agrupa el logo y el nombre de la universidad */
+.respaldo-tarjeta {
+	margin: 0; /* <figure> trae márgenes por defecto; los quitamos */
+	display: flex;
+	flex-direction: column; /* logo arriba, nombre abajo */
+	align-items: center;
+	gap: 12px; /* espacio entre el logo y el nombre */
+}
+
+/* El logo: el JPG tiene fondo blanco, así que lo mostramos como una tarjeta blanca
+   con esquinas redondeadas. Así el azul oscuro del logo se ve bien sobre tu sitio oscuro. */
 .respaldo-logo {
-	height: 72px; /* alto del logo; el ancho se calcula solo */
-	width: auto; /* mantiene la proporción, no se deforma */
-	filter: grayscale(1); /* lo pone en blanco y negro (escala de grises) */
-	opacity: 0.7; /* algo transparente: se ve gris suave sobre el fondo oscuro */
+	display: block;
+	width: 120px;
+	height: auto; /* mantiene la proporción, no se deforma */
+	padding: 10px; /* borde blanco alrededor del logo (el fondo blanco del JPG lo rellena) */
+	background-color: white;
+	border-radius: 12px; /* esquinas redondeadas */
+	filter: grayscale(1); /* en gris por defecto, como en nofap.com */
+	opacity: 0.85;
 	transition:
 		filter 0.3s,
-		opacity 0.3s; /* el cambio de gris a color dura 0.3 segundos, suave */
+		opacity 0.3s,
+		transform 0.3s; /* los cambios duran 0.3 segundos, suaves */
 }
 
+/* Al pasar el mouse: recupera su azul original y crece un poquito */
 .respaldo-logo:hover {
-	filter: grayscale(0); /* vuelve a sus colores originales */
+	filter: grayscale(0);
 	opacity: 1;
+	transform: scale(1.05); /* 5 % más grande */
 }
 
-/* RECUADRO TEMPORAL "Logo UCH": bórralo cuando pongas el logo real */
-.respaldo-temporal {
-	display: inline-flex; /* permite centrar el texto adentro con flex */
-	align-items: center;
-	justify-content: center;
-	width: 220px;
-	border: 2px dashed #c9d6e6; /* borde punteado = "aquí va algo" */
-	border-radius: 8px;
-	color: #c9d6e6;
+/* Nombre de la universidad debajo del logo */
+.respaldo-nombre {
+	color: #c9d6e6; /* azul claro de la marca */
 	font-size: 1rem;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-weight: 700;
 }
 
 /* TÍTULOS DE LOS POSTS */
@@ -555,11 +565,11 @@ body {
 	}
 
 	.respaldo-logo {
-		height: 56px;
+		width: 96px;
 	}
 
-	.respaldo-temporal {
-		width: 180px;
+	.respaldo-nombre {
+		font-size: 0.9rem;
 	}
 }
 
