@@ -185,41 +185,63 @@ body > footer a:hover {
 }
 
 /* ===== FRANJA DE APOYO (UCH) ===== */
-/* Va entre el contenido y el footer. Fondo un poco más oscuro que el azul del body
-   para que se note como una franja aparte, con dos líneas doradas finas arriba y abajo. */
+/* Inspirada en "As Seen On" de nofap.com: título de color centrado y logos en gris debajo.
+   Usamos fondo oscuro (no blanco) para que combine con el resto de la página. */
 .respaldo {
 	background-color: #243a55; /* azul un poco más oscuro que #2f4a6b */
 	border-top: 1px solid rgba(224, 179, 74, 0.35); /* línea dorada (#e0b34a) semitransparente */
 	border-bottom: 1px solid rgba(224, 179, 74, 0.35);
-	padding: 28px 20px;
+	padding: 32px 20px 36px;
 	text-align: center;
 }
 
-/* "CON EL APOYO DE": texto pequeño, en mayúsculas y con letras separadas */
-.respaldo-etiqueta {
-	margin: 0 0 8px;
-	color: #c9d6e6; /* azul claro de la marca: menos llamativo que el blanco */
-	font-size: 0.75rem;
-	text-transform: uppercase; /* lo pone en MAYÚSCULAS sin cambiar el HTML */
-	letter-spacing: 0.2em; /* separa las letras para un look elegante */
-}
-
-/* Nombre de la universidad: dorado y en negrita */
-.respaldo-nombre {
-	margin: 0;
+/* Título "Con el apoyo de": grande y dorado, como el "As Seen On" celeste de nofap.com */
+.respaldo-titulo {
+	margin: 0 0 24px;
 	color: #e0b34a; /* dorado de la marca */
-	font-size: 1.25rem;
+	font-size: 1.8rem;
 	font-weight: 700;
 }
 
-/* Para cuando tengas el logo con permiso de la UCH */
-.respaldo-logo {
-	height: 56px;
-	width: auto; /* mantiene la proporción */
-	filter: grayscale(1) brightness(1.6); /* lo pone gris claro para que combine con el fondo oscuro */
-	opacity: 0.85;
+/* Fila de logos: hoy hay uno, pero si mañana te apoya otra institución, solo agregas otro logo
+   y se acomoda solo al lado (flex-wrap hace que baje de fila si no entra) */
+.respaldo-logos {
+	display: flex;
+	justify-content: center; /* centrados en horizontal */
+	align-items: center; /* alineados en vertical */
+	flex-wrap: wrap;
+	gap: 24px 48px; /* espacio entre logos: 24px entre filas, 48px entre columnas */
 }
 
+/* El logo en sí: gris por defecto, a color al pasar el mouse */
+.respaldo-logo {
+	height: 72px; /* alto del logo; el ancho se calcula solo */
+	width: auto; /* mantiene la proporción, no se deforma */
+	filter: grayscale(1); /* lo pone en blanco y negro (escala de grises) */
+	opacity: 0.7; /* algo transparente: se ve gris suave sobre el fondo oscuro */
+	transition:
+		filter 0.3s,
+		opacity 0.3s; /* el cambio de gris a color dura 0.3 segundos, suave */
+}
+
+.respaldo-logo:hover {
+	filter: grayscale(0); /* vuelve a sus colores originales */
+	opacity: 1;
+}
+
+/* RECUADRO TEMPORAL "Logo UCH": bórralo cuando pongas el logo real */
+.respaldo-temporal {
+	display: inline-flex; /* permite centrar el texto adentro con flex */
+	align-items: center;
+	justify-content: center;
+	width: 220px;
+	border: 2px dashed #c9d6e6; /* borde punteado = "aquí va algo" */
+	border-radius: 8px;
+	color: #c9d6e6;
+	font-size: 1rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
 
 /* TÍTULOS DE LOS POSTS */
 main article h2 {
@@ -522,13 +544,22 @@ body {
 		margin: 10px 0;
 	}
 
-	/* Franja de apoyo: menos relleno y letra un poco más chica en celular */
+	/* Franja de apoyo: menos relleno, título y logo más chicos en celular */
 	.respaldo {
-		padding: 20px 16px;
+		padding: 24px 16px 28px;
 	}
 
-	.respaldo-nombre {
-		font-size: 1.05rem;
+	.respaldo-titulo {
+		font-size: 1.4rem;
+		margin-bottom: 16px;
+	}
+
+	.respaldo-logo {
+		height: 56px;
+	}
+
+	.respaldo-temporal {
+		width: 180px;
 	}
 }
 
