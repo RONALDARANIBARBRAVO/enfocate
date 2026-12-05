@@ -195,6 +195,24 @@ body > footer a:hover {
 	text-align: center;
 }
 
+/* ===== NUBES (borde entre el contenido y la franja de apoyo) ===== */
+/* Idea tomada de nofap.com: la parte de arriba termina en una fila de nubes del mismo color
+   que la sección de abajo, así parece que una se "funde" con la otra. El dibujo es propio. */
+.nubes {
+	height: 100px; /* alto de la fila de nubes (igual al alto del dibujo) */
+	background-color: #1a1a1a; /* mismo fondo que .fondo-contenido: así no se nota el corte */
+	background-image: url("imagenes/decoracion/nubes.svg"); /* el dibujo de las nubes */
+	background-repeat: repeat-x; /* lo repite solo de izquierda a derecha, hasta llenar el ancho */
+	background-position: center bottom; /* pegado abajo, tocando la franja de apoyo */
+	background-size: 320px 100px; /* tamaño de cada "azulejo" de nubes */
+}
+
+/* Si hay nubes justo antes de la franja, quitamos su raya dorada de arriba
+   para que nubes y franja se vean como una sola pieza. El "+" significa "el hermano que viene justo después". */
+.nubes + .respaldo {
+	border-top: none;
+}
+
 /* Título "Con el apoyo de": grande y dorado, como el "As Seen On" celeste de nofap.com */
 .respaldo-titulo {
 	margin: 0 0 24px;
@@ -542,6 +560,12 @@ body {
 	body > footer nav a {
 		display: block;
 		margin: 10px 0;
+	}
+
+	/* Nubes más bajitas en celular para que no ocupen tanta pantalla */
+	.nubes {
+		height: 70px;
+		background-size: 224px 70px; /* mismo dibujo, al 70% de su tamaño */
 	}
 
 	/* Franja de apoyo: menos relleno, título y logo más chicos en celular */
