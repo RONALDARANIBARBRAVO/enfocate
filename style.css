@@ -160,11 +160,17 @@ main article p {
 /* FOOTER */
 body > footer {
 	text-align: center;
-	padding: 30px 20px;
-	margin: 40px auto 0; /* centra el bloque y deja espacio arriba */
+	padding: 20px; /* antes 30px: menos relleno arriba y abajo */
+	margin: 0 auto; /* antes "40px auto 0": ya no deja 40px vacíos encima del footer */
 	max-width: 800px;
-	border-top: 1px solid #333;
 	font-size: 0.9rem;
+	/* se quitó "border-top: 1px solid #333;": era la raya oscura que se veía arriba del footer */
+}
+
+/* Los <p> y el <nav> del footer traen márgenes grandes por defecto; los achicamos */
+body > footer p,
+body > footer nav {
+	margin: 6px 0;
 }
 
 body > footer a {
