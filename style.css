@@ -5,22 +5,24 @@ body {
 }
 
 body > header /* este header es hijo directo de body, no es el header del artgicle, ojito con eso muchachoo*/ {
-	text-align: center; /* ¡Esta línea centra el h1, h2 e img! */
-	padding: 10px 20px; /* Le da espacio arriba/abajo (10px) y a los lados (20px) */
+	display: flex; /* pone el logo, el menú y el buscador en una sola fila */
+	align-items: center; /* los centra en vertical dentro de la fila */
+	justify-content: space-between; /* reparte la fila: logo a un lado, lo demás al otro */
+	flex-wrap: wrap; /* si no caben en una fila, bajan a la siguiente en vez de apretarse */
+	gap: 12px 32px; /* espacio entre elementos: 12px entre filas, 32px entre columnas */
+	padding: 12px 32px; /* aire arriba/abajo (12px) y a los lados (32px) */
 	border-bottom: 1px solid #333; /* línea de separacion */
 }
-/* tamaño del titulo*/
+/* el h1 ahora solo contiene el logo */
 body > header h1 {
-	font-size: 3rem; /* tamaño del título */
+	margin: 0 auto 0 0; /* sin margen, salvo "auto" a la derecha: empuja el menú y el buscador hacia la derecha */
 }
 
-/* LOGO dentro del h1 del header */
+/* LOGO dentro del h1 del header (versión horizontal: escudo + nombre) */
 .logo {
-	display: block; /* lo tratamos como un bloque para poder centrarlo */
-	margin: 0 auto; /* centra el logo: 0 arriba/abajo, auto a los lados */
-	width: 220px; /* ancho del logo: es vertical (más alto que ancho), así que va más angosto */
-	max-width: 90%; /* en pantallas chicas nunca se sale del ancho disponible */
-	height: auto; /* calcula la altura solo, para que no se deforme */
+	display: block; /* quita el espacio extra que deja una imagen dentro de una línea de texto */
+	height: 56px; /* alto del logo; el ancho se calcula solo */
+	width: auto; /* mantiene la proporción, no se deforma */
 }
 
 .cursiva {
@@ -28,15 +30,13 @@ body > header h1 {
 }
 
 /* MENÚ HORIZONTAL */
-body > header nav {
-	margin-top: 40px; /* espacio entre el logo y el menú */
-}
 body > header nav ul {
 	display: flex;
 	justify-content: center;
 	flex-wrap: wrap;
 	gap: 12px 28px;
 	list-style: none;
+	margin: 0; /* sin márgenes, para que quede alineado con el logo y el buscador */
 	padding: 0;
 }
 body > header nav a {
@@ -338,6 +338,43 @@ body {
 }
 
 /* ===== BUSCADOR ===== */
+#buscador {
+	position: relative; /* sirve de "punto de referencia" para la lista de resultados */
+	display: flex; /* pone "Buscar" y la caja en la misma línea */
+	align-items: center;
+	gap: 8px;
+}
+
+/* La lista de resultados flota debajo de la caja, sin agrandar el header */
+#resultados,
+#sin-resultados {
+	position: absolute; /* se ubica respecto al #buscador, encima del contenido de la página */
+	top: 100%; /* justo debajo del buscador */
+	right: 0;
+	z-index: 10; /* se dibuja por encima del resto de la página */
+	min-width: 260px;
+	margin: 6px 0 0;
+	padding: 8px 12px;
+	background: #2f4a6b; /* mismo azul del header */
+	border: 1px solid #c9d6e6;
+	border-radius: 6px;
+	list-style: none;
+	text-align: left;
+}
+
+/* Si la lista está vacía (nadie ha buscado nada), no se muestra el recuadro */
+#resultados:empty {
+	display: none;
+}
+
+#resultados li {
+	padding: 4px 0;
+}
+
+#resultados a {
+	color: white;
+}
+
 #busqueda {
 	max-width: 100%; /* la caja de búsqueda nunca será más ancha que la pantalla */
 	padding: 6px 10px;
@@ -382,10 +419,29 @@ body {
 
 /* ---------- CELULAR: pantallas de 600px o menos ---------- */
 @media (max-width: 600px) {
-	/* Títulos y textos un poco más pequeños para que quepan bien */
-	body > header h1 {
-		font-size: 2.2rem;
+	/* Header en columna: logo arriba, luego el menú y el buscador, todo centrado */
+	body > header {
+		flex-direction: column; /* los elementos van uno debajo del otro */
+		padding: 12px 16px;
 	}
+
+	body > header h1 {
+		margin: 0; /* ya no hace falta empujar nada a la derecha */
+	}
+
+	.logo {
+		height: 44px; /* logo un poco más pequeño en el celular */
+	}
+
+	/* En el celular la lista de resultados se centra bajo el buscador */
+	#resultados,
+	#sin-resultados {
+		left: 0;
+		right: auto;
+		min-width: 100%;
+	}
+
+	/* Títulos y textos un poco más pequeños para que quepan bien */
 
 	main article p {
 		font-size: 18px;
