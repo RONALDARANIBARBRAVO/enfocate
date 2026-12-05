@@ -185,21 +185,19 @@ body > footer a:hover {
 }
 
 /* ===== FRANJA DE APOYO (UCH) ===== */
-/* Inspirada en "As Seen On" de nofap.com: título de color centrado y el logo en gris debajo.
-   Usamos fondo oscuro (no blanco) para que combine con el resto de la página. */
+/* Copia el estilo de "Como se vio en" de nofap.com: franja blanca de lado a lado,
+   título centrado y el logo en gris claro, sin marcos. */
 .respaldo {
-	background-color: #243a55; /* azul un poco más oscuro que #2f4a6b */
-	border-top: 1px solid rgba(224, 179, 74, 0.35); /* línea dorada (#e0b34a) semitransparente */
-	border-bottom: 1px solid rgba(224, 179, 74, 0.35);
-	padding: 32px 20px 36px;
+	background-color: white; /* franja blanca, como en nofap.com */
+	padding: 40px 20px 44px;
 	text-align: center;
 }
 
-/* Título "Con el apoyo de": grande y dorado, como el "As Seen On" celeste de nofap.com */
+/* Título "Con el apoyo de": grande y centrado, en el azul de tu marca */
 .respaldo-titulo {
-	margin: 0 0 24px;
-	color: #e0b34a; /* dorado de la marca */
-	font-size: 1.8rem;
+	margin: 0 0 28px;
+	color: #2f4a6b; /* azul de la marca (en nofap.com es celeste) */
+	font-size: 2rem;
 	font-weight: 700;
 }
 
@@ -213,43 +211,39 @@ body > footer a:hover {
 	gap: 24px 48px; /* espacio entre logos: 24px entre filas, 48px entre columnas */
 }
 
-/* TARJETA: agrupa el logo y el nombre de la universidad */
+/* Agrupa el logo y el nombre de la universidad */
 .respaldo-tarjeta {
 	margin: 0; /* <figure> trae márgenes por defecto; los quitamos */
 	display: flex;
 	flex-direction: column; /* logo arriba, nombre abajo */
 	align-items: center;
-	gap: 12px; /* espacio entre el logo y el nombre */
+	gap: 10px; /* espacio entre el logo y el nombre */
 }
 
-/* El logo: el JPG tiene fondo blanco, así que lo mostramos como una tarjeta blanca
-   con esquinas redondeadas. Así el azul oscuro del logo se ve bien sobre tu sitio oscuro. */
+/* El logo: en gris claro, como los logos de nofap.com.
+   El JPG tiene fondo blanco, pero como la franja también es blanca, no se nota. */
 .respaldo-logo {
 	display: block;
-	width: 120px;
+	width: 130px;
 	height: auto; /* mantiene la proporción, no se deforma */
-	padding: 10px; /* borde blanco alrededor del logo (el fondo blanco del JPG lo rellena) */
-	background-color: white;
-	border-radius: 12px; /* esquinas redondeadas */
-	filter: grayscale(1); /* en gris por defecto, como en nofap.com */
-	opacity: 0.85;
+	filter: grayscale(1); /* quita el color: el azul oscuro pasa a gris oscuro */
+	opacity: 0.45; /* lo aclara: el gris oscuro se ve gris claro sobre el blanco */
+	mix-blend-mode: multiply; /* "funde" el fondo casi blanco del JPG con la franja: así no se ve ningún recuadro */
 	transition:
 		filter 0.3s,
-		opacity 0.3s,
-		transform 0.3s; /* los cambios duran 0.3 segundos, suaves */
+		opacity 0.3s; /* el cambio dura 0.3 segundos, suave */
 }
 
-/* Al pasar el mouse: recupera su azul original y crece un poquito */
+/* Al pasar el mouse: recupera su azul original */
 .respaldo-logo:hover {
 	filter: grayscale(0);
 	opacity: 1;
-	transform: scale(1.05); /* 5 % más grande */
 }
 
-/* Nombre de la universidad debajo del logo */
+/* Nombre de la universidad debajo del logo, en gris, discreto */
 .respaldo-nombre {
-	color: #c9d6e6; /* azul claro de la marca */
-	font-size: 1rem;
+	color: #999; /* gris medio, combina con el logo */
+	font-size: 0.95rem;
 	font-weight: 700;
 }
 
@@ -556,20 +550,20 @@ body {
 
 	/* Franja de apoyo: menos relleno, título y logo más chicos en celular */
 	.respaldo {
-		padding: 24px 16px 28px;
+		padding: 28px 16px 32px;
 	}
 
 	.respaldo-titulo {
-		font-size: 1.4rem;
-		margin-bottom: 16px;
+		font-size: 1.5rem;
+		margin-bottom: 20px;
 	}
 
 	.respaldo-logo {
-		width: 96px;
+		width: 104px;
 	}
 
 	.respaldo-nombre {
-		font-size: 0.9rem;
+		font-size: 0.85rem;
 	}
 }
 
