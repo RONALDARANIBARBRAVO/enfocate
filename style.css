@@ -2,6 +2,7 @@ body {
 	background-color: #2f4a6b; /* fondo encabezado color CREMA */
 	color: white; /* LetrasSSS blancas */
 	font-family: "Merriweather", Georgia, serif;
+	font-size: 18px; /* tamaño de letra base de toda la página (antes era 16px, el valor por defecto del navegador) */
 }
 
 body > header /* este header es hijo directo de body, no es el header del artgicle, ojito con eso muchachoo*/ {
@@ -56,8 +57,8 @@ body > header nav a:hover {
 /* ===== CONTENEDOR: main + aside lado a lado ===== */
 .contenedor {
 	display: flex;
-	gap: 30px;
-	max-width: 1200px;
+	gap: 40px; /* un poco más de aire entre las 3 columnas */
+	max-width: 1400px; /* antes 1200px: el contenido ahora ocupa más ancho en pantallas grandes */
 	margin: 0 auto;
 	padding: 0 20px;
 	align-items: flex-start;
@@ -67,7 +68,7 @@ body > header nav a:hover {
 	min-width: 0;
 }
 .contenedor aside {
-	width: 280px;
+	width: 320px; /* antes 280px: paneles laterales más anchos */
 	flex-shrink: 0;
 	padding: 15px;
 	border-left: 3px solid #333;
@@ -160,11 +161,20 @@ main article p {
 /* FOOTER */
 body > footer {
 	text-align: center;
-	padding: 30px 20px;
-	margin: 40px auto 0; /* centra el bloque y deja espacio arriba */
+	padding: 16px 20px; /* antes 30px: menos relleno arriba y abajo */
+	margin: 0 auto; /* antes dejaba 40px vacíos arriba; ahora el footer empieza justo donde termina el contenido */
 	max-width: 800px;
-	border-top: 1px solid #333;
 	font-size: 0.9rem;
+	/* se quitó el border-top: el cambio de color (negro a azul) ya separa el footer del contenido */
+}
+
+/* los párrafos del footer traen un margen grande por defecto; lo achicamos */
+body > footer p {
+	margin: 6px 0;
+}
+
+body > footer nav {
+	margin: 6px 0;
 }
 
 body > footer a {
@@ -239,7 +249,7 @@ body {
 /* ===== CALENDARIO ===== */
 
 #calendario {
-	max-width: 420px;
+	max-width: 560px; /* antes 420px: calendario más grande y fácil de tocar */
 	margin: 0 auto 40px;
 	padding-top: 42px; /* sube o baja este número hasta que coincida */
 }
@@ -453,6 +463,11 @@ body {
 
 	main article h3 {
 		font-size: 20px;
+	}
+
+	/* en el celular volvemos a la letra base de 16px para que el texto quepa bien */
+	body {
+		font-size: 16px;
 	}
 
 	/* Menos margen a los lados: en el celular cada píxel cuenta */
