@@ -189,15 +189,15 @@ body > footer a:hover {
    título centrado y el logo en gris claro, sin marcos. */
 .respaldo {
 	background-color: white; /* franja blanca, como en nofap.com */
-	padding: 40px 20px 44px;
+	padding: 24px 20px 28px; /* poco relleno: la franja queda delgada */
 	text-align: center;
 }
 
-/* Título "Con el apoyo de": grande y centrado, en el azul de tu marca */
+/* Título "Con el apoyo de": centrado, en el azul de tu marca */
 .respaldo-titulo {
-	margin: 0 0 28px;
+	margin: 0 0 16px;
 	color: #2f4a6b; /* azul de la marca (en nofap.com es celeste) */
-	font-size: 2rem;
+	font-size: 1.5rem; /* 24px */
 	font-weight: 700;
 }
 
@@ -211,20 +211,23 @@ body > footer a:hover {
 	gap: 24px 48px; /* espacio entre logos: 24px entre filas, 48px entre columnas */
 }
 
-/* Agrupa el logo y el nombre de la universidad */
-.respaldo-tarjeta {
-	margin: 0; /* <figure> trae márgenes por defecto; los quitamos */
-	display: flex;
-	flex-direction: column; /* logo arriba, nombre abajo */
-	align-items: center;
-	gap: 10px; /* espacio entre el logo y el nombre */
+/* El enlace que envuelve al logo */
+.respaldo-enlace {
+	display: block; /* el enlace ocupa justo el tamaño del logo */
+	border-radius: 8px; /* esquinas redondeadas del contorno de foco (ver abajo) */
+}
+
+/* Contorno visible cuando llegas al logo con la tecla Tab (accesibilidad) */
+.respaldo-enlace:focus-visible {
+	outline: 2px solid #2f4a6b;
+	outline-offset: 4px;
 }
 
 /* El logo: en gris claro, como los logos de nofap.com.
    El JPG tiene fondo blanco, pero como la franja también es blanca, no se nota. */
 .respaldo-logo {
 	display: block;
-	width: 130px;
+	width: 120px;
 	height: auto; /* mantiene la proporción, no se deforma */
 	filter: grayscale(1); /* quita el color: el azul oscuro pasa a gris oscuro */
 	opacity: 0.45; /* lo aclara: el gris oscuro se ve gris claro sobre el blanco */
@@ -234,17 +237,11 @@ body > footer a:hover {
 		opacity 0.3s; /* el cambio dura 0.3 segundos, suave */
 }
 
-/* Al pasar el mouse: recupera su azul original */
-.respaldo-logo:hover {
+/* Al pasar el mouse (o llegar con Tab) sobre el enlace: el logo recupera su azul original */
+.respaldo-enlace:hover .respaldo-logo,
+.respaldo-enlace:focus-visible .respaldo-logo {
 	filter: grayscale(0);
 	opacity: 1;
-}
-
-/* Nombre de la universidad debajo del logo, en gris, discreto */
-.respaldo-nombre {
-	color: #999; /* gris medio, combina con el logo */
-	font-size: 0.95rem;
-	font-weight: 700;
 }
 
 /* TÍTULOS DE LOS POSTS */
@@ -550,20 +547,16 @@ body {
 
 	/* Franja de apoyo: menos relleno, título y logo más chicos en celular */
 	.respaldo {
-		padding: 28px 16px 32px;
+		padding: 20px 16px 22px;
 	}
 
 	.respaldo-titulo {
-		font-size: 1.5rem;
-		margin-bottom: 20px;
+		font-size: 1.25rem; /* 20px */
+		margin-bottom: 12px;
 	}
 
 	.respaldo-logo {
-		width: 104px;
-	}
-
-	.respaldo-nombre {
-		font-size: 0.85rem;
+		width: 96px;
 	}
 }
 
