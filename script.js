@@ -1,7 +1,9 @@
 // 1. LISTA DE POSTS (aquí agregas uno por cada post nuevo)
+// "archivo" es la ruta desde index.html y blog.html, que están en la carpeta principal:
+// por eso lleva "posts/" delante.
 const posts = [
-	{ titulo: "La Huaylia", archivo: "post1.html" },
-	{ titulo: "Una entrevista a Mery Bravo, autora de Giraldo antabambino", archivo: "post2.html" },
+	{ titulo: "El viaje que me cambió: Un poco de mi historia", archivo: "posts/post1.html" },
+	{ titulo: "Elon Musk: El empresario que anticipa el futuro", archivo: "posts/post2.html" },
 ];
 
 // 2. BUSCAR LOS ELEMENTOS DE LA PÁGINA
