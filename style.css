@@ -588,3 +588,39 @@ body {
 	font-size: 0.85rem;
 	opacity: 0.8;
 }
+/* PASO 3: pega esto al final de style.css */
+.contacto {
+	max-width: 600px;          /* que no sea demasiado ancho */
+	margin: 40px auto;         /* centrado */
+	padding: 0 20px;
+}
+
+.contacto form {
+	display: flex;
+	flex-direction: column;    /* cada elemento debajo del otro */
+	gap: 8px;
+}
+
+.contacto input,
+.contacto textarea {
+	padding: 10px;
+	border: 1px solid #c9d6e6;
+	border-radius: 6px;
+	font-family: inherit;      /* usa la misma letra de tu sitio */
+	font-size: 1rem;
+}
+
+.contacto button {
+	margin-top: 10px;
+	padding: 12px;
+	background-color: #e0b34a; /* tu dorado */
+	color: #2f4a6b;            /* tu azul */
+	border: none;
+	border-radius: 6px;
+	font-weight: bold;
+	cursor: pointer;           /* manito al pasar el mouse */
+}
+
+.contacto button:hover {
+	opacity: 0.85;
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Contacto | Enfócate</title>
+
+		<!-- TIPO DE LETRA DE TODA LA PÁGINA -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+
+		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
+		<link rel="stylesheet" href="style.css?v=6" />
+		<!-- ICONO DE LA PESTAÑA (favicon) -->
+		<link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml" />
+	</head>
+
+	<body>
+		<!-- CABECERA -->
+		<header>
+			<h1><img src="imagenes/logo/logo-horizontal.svg" alt="Enfócate" class="logo" width="192" height="56" /></h1>
+
+			<nav aria-label="Navegación principal">
+				<ul>
+					<li><a href="index.html">Inicio</a></li>
+					<li><a href="blog.html">Blog</a></li>
+					<li><a href="contacto.html" class="activo">Contacto</a></li>
+				</ul>
+			</nav>
+
+			<section id="buscador">
+				<label for="busqueda">Buscar</label>
+				<input type="search" id="busqueda" placeholder="Escribe un título o tema..." />
+				<ul id="resultados"></ul>
+				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
+			</section>
+		</header>
+
+		<!-- CONTENIDO PRINCIPAL -->
+		<div class="fondo-contenido">
+			<div class="contenedor">
+				<main>
+					<!-- FORMULARIO DE CONTACTO: los mensajes llegan a mi correo a través de Formspree -->
+					<section class="contacto">
+						<h2>Contáctanos</h2>
+						<form action="https://formspree.io/f/mnpvqjpn" method="POST">
+							<label for="nombre">Nombre</label>
+							<input type="text" id="nombre" name="nombre" required />
+
+							<label for="correo">Correo</label>
+							<input type="email" id="correo" name="correo" required />
+
+							<label for="mensaje">Mensaje</label>
+							<textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+							<button type="submit">Enviar</button>
+						</form>
+					</section>
+				</main>
+			</div>
+		</div>
+
+		<!-- FRANJA DE APOYO (prueba social): quién respalda a Enfócate -->
+		<section class="respaldo" aria-label="Instituciones que nos apoyan">
+			<h2 class="respaldo-titulo">Con el apoyo de</h2>
+			<div class="respaldo-logos">
+				<!-- El logo es un ENLACE: al hacer clic abre la web oficial de la UCH en una pestaña nueva -->
+				<a
+					href="https://www.uch.edu.pe/"
+					target="_blank"
+					rel="noopener"
+					class="respaldo-enlace"
+					title="Universidad de Ciencias y Humanidades"
+				>
+					<img
+						src="imagenes/respaldo/logo-uch.jpg"
+						alt="Universidad de Ciencias y Humanidades (abre su web oficial)"
+						class="respaldo-logo"
+						width="300"
+						height="300"
+					/>
+				</a>
+			</div>
+		</section>
+
+		<!-- PIE DE PÁGINA -->
+		<footer>
+			<p>Enfócate</p>
+			<p>WhatsApp: +51 946 147 814 | Correo: aranibarbravoronald@gmail.com</p>
+			<nav aria-label="Enlaces del pie de página">
+				<a href="#">Términos y condiciones</a>
+				<a href="#">Política de privacidad</a>
+				<a href="#">Libro de Reclamaciones</a>
+			</nav>
+			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
+		</footer>
+
+		<script src="script.js?v=5"></script>
+	</body>
+</html>
