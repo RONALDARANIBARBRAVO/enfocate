@@ -189,15 +189,15 @@ body > footer a:hover {
    título centrado y el logo en gris claro, sin marcos. */
 .respaldo {
 	background-color: white; /* franja blanca, como en nofap.com */
-	padding: 24px 20px 28px; /* poco relleno: la franja queda delgada */
+	padding: 18px 20px 20px; /* poco relleno: la franja queda delgada (antes 24px 20px 28px) */
 	text-align: center;
 }
 
 /* Título "Con el apoyo de": centrado, en el azul de tu marca */
 .respaldo-titulo {
-	margin: 0 0 16px;
+	margin: 0 0 10px; /* antes 16px: el logo queda más cerca del título */
 	color: #2f4a6b; /* azul de la marca (en nofap.com es celeste) */
-	font-size: 1.5rem; /* 24px */
+	font-size: 1.2rem; /* unos 19px (antes 1.5rem = 24px) */
 	font-weight: 700;
 }
 
@@ -227,7 +227,7 @@ body > footer a:hover {
    El JPG tiene fondo blanco, pero como la franja también es blanca, no se nota. */
 .respaldo-logo {
 	display: block;
-	width: 120px;
+	width: 72px; /* antes 120px: tamaño parecido a los logos de nofap.com */
 	height: auto; /* mantiene la proporción, no se deforma */
 	filter: grayscale(1); /* quita el color: el azul oscuro pasa a gris oscuro */
 	opacity: 0.45; /* lo aclara: el gris oscuro se ve gris claro sobre el blanco */
@@ -547,16 +547,16 @@ body {
 
 	/* Franja de apoyo: menos relleno, título y logo más chicos en celular */
 	.respaldo {
-		padding: 20px 16px 22px;
+		padding: 16px 16px 18px;
 	}
 
 	.respaldo-titulo {
-		font-size: 1.25rem; /* 20px */
-		margin-bottom: 12px;
+		font-size: 1.1rem; /* unos 18px */
+		margin-bottom: 8px;
 	}
 
 	.respaldo-logo {
-		width: 96px;
+		width: 64px;
 	}
 }
 
