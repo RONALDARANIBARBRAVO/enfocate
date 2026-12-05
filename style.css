@@ -624,3 +624,17 @@ body {
 .contacto button:hover {
 	opacity: 0.85;
 }
+/* ===== DATO DESTACADO EN LOS POSTS ===== */
+.destacado {
+	margin: 32px 0;
+	padding: 20px 24px;
+	border-left: 5px solid #7DB3E8;           /* línea de color a la izquierda */
+	background: rgba(255, 255, 255, 0.06);    /* fondo apenas más claro que el negro */
+	border-radius: 8px;
+	font-size: 1.4rem;                         /* letra un poco más grande */
+	line-height: 1.6;
+}
+
+.destacado strong {
+	color: #7DB3E8;                            /* la frase clave en color */
+}
