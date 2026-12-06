@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Reinicio | Enfócate</title>
+
+		<!--TIPO DE LETRA DE TODA LA PAGINA-->
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+
+		<!--ENLACE AL ARCHIVO DE STYLE (CSS) -->
+
+		<link rel="stylesheet" href="style.css?v=8" />
+		<!-- ICONO DE LA PESTAÑA (favicon) -->
+		<link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml" />
+	</head>
+
+	<!--CUERPO-->
+	<body>
+		<!-- AVISO IMPORTANTE (se abre solo al entrar) -->
+		<dialog id="aviso">
+			<h2>Aviso importante</h2>
+			<p>
+				Enfócate es un sitio con fines <strong>divulgativos y educativos</strong>. La información publicada aquí
+				<strong>no sustituye</strong> la orientación de un profesional de la salud (médico, psicólogo o
+				psiquiatra).
+			</p>
+			<p>Si sientes que necesitas ayuda, consulta con un especialista.</p>
+			<button id="aceptar-aviso">Entendido</button>
+		</dialog>
+
+		<!--CABEZERA Y LOGO-->
+
+		<header>
+			<h1><img src="imagenes/logo/logo-horizontal.svg" alt="Enfócate" class="logo" width="192" height="56" /></h1>
+
+			<nav aria-label="Navegación principal">
+				<ul>
+					<li><a href="index.html">Inicio</a></li>
+					<li><a href="reinicio.html" class="activo">Reinicio</a></li>
+					<li><a href="blog.html">Blog</a></li>
+					<li><a href="contacto.html">Contacto</a></li>
+				</ul>
+			</nav>
+
+			<section id="buscador">
+				<label for="busqueda">Buscar</label>
+				<input type="search" id="busqueda" placeholder="Escribe un título o tema..." />
+				<ul id="resultados"></ul>
+				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
+			</section>
+		</header>
+
+		<!--CONTENIDO PRINCIPAL: LA HERRAMIENTA DE REINICIO (explicación + contador + calendario)-->
+		<div class="fondo-contenido">
+			<!-- EXPLICACIÓN PARA VISITANTES NUEVOS: qué es un reinicio y cómo usar el contador y el calendario -->
+			<section class="como-funciona" aria-labelledby="titulo-como-funciona">
+				<h2 id="titulo-como-funciona" class="como-funciona-titulo">¿Cómo funciona?</h2>
+				<div class="como-funciona-bloques">
+					<div class="como-funciona-bloque">
+						<h3>¿Qué es un reinicio?</h3>
+						<p>
+							Es un periodo en el que decides dejar la pornografía y la masturbación para que tu cerebro
+							recupere el equilibrio y vuelvas a tener el control de tus hábitos. Cada día que cumples
+							suma a tu <strong>racha</strong> (los días seguidos que llevas sin recaer).
+						</p>
+					</div>
+					<div class="como-funciona-bloque">
+						<h3>¿Cómo uso esta herramienta?</h3>
+						<ol>
+							<li>Pulsa <strong>Iniciar racha</strong> el día que empiezas.</li>
+							<li>El <strong>contador</strong> muestra cuántos días llevas sin recaer.</li>
+							<li>
+								El <strong>calendario</strong> pinta de verde cada día limpio. Si recaíste un día, haz
+								clic en él para marcarlo en gris.
+							</li>
+							<li>
+								Si recaes, pulsa <strong>Reiniciar contador</strong> y empieza de nuevo. No pasa nada:
+								lo importante es que vas mejorando con el tiempo.
+							</li>
+						</ol>
+					</div>
+				</div>
+				<p class="como-funciona-privacidad">
+					Tus datos se guardan solo en este navegador: no se envían a internet ni a ningún servidor.
+				</p>
+			</section>
+
+			<div class="contenedor">
+				<!-- PANEL IZQUIERDO: CONTADOR -->
+				<aside class="lateral-izquierdo" aria-label="Contador de racha">
+					<section id="contador">
+						<h2>Días de progreso</h2>
+						<p id="dias" class="numero-dias">0</p>
+						<p>días</p>
+						<p id="tiempo" class="tiempo">00:00:00</p>
+						<button id="iniciar">Iniciar racha</button>
+						<button id="reiniciar" hidden>Reiniciar contador</button>
+					</section>
+				</aside>
+
+				<!-- CENTRO: CALENDARIO -->
+				<main>
+					<article id="calendario">
+						<!-- Título e instrucción: explican para qué sirve el calendario -->
+						<h2 class="cal-titulo">Tu calendario de progreso</h2>
+						<p class="cal-ayuda">
+							Los días desde que iniciaste tu racha se pintan solos de verde. Haz clic en un día que ya
+							pasó para marcarlo como recaída; si te equivocas, vuelve a hacer clic y se quita.
+						</p>
+
+						<div class="cal-cabecera">
+							<button id="cal-ant" aria-label="Mes anterior">←</button>
+							<span id="cal-mes"></span>
+							<button id="cal-sig" aria-label="Mes siguiente">→</button>
+						</div>
+
+						<div class="cal-semana">
+							<span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span
+							><span>D</span>
+						</div>
+
+						<div id="cal-dias" class="cal-cuadricula"></div>
+
+						<div class="cal-leyenda">
+							<span><i class="punto limpio"></i> Día limpio</span>
+							<span><i class="punto recaida"></i> Recaída</span>
+						</div>
+					</article>
+				</main>
+			</div>
+		</div>
+
+		<!-- FRANJA DE APOYO (prueba social): quién respalda a Enfócate -->
+		<section class="respaldo" aria-label="Instituciones que nos apoyan">
+			<h2 class="respaldo-titulo">Con el apoyo de</h2>
+			<div class="respaldo-logos">
+				<!-- El logo es un ENLACE: al hacer clic abre la web oficial de la UCH en una pestaña nueva -->
+				<a
+					href="https://www.uch.edu.pe/"
+					target="_blank"
+					rel="noopener"
+					class="respaldo-enlace"
+					title="Universidad de Ciencias y Humanidades"
+				>
+					<img
+						src="imagenes/respaldo/logo-uch.jpg"
+						alt="Universidad de Ciencias y Humanidades (abre su web oficial)"
+						class="respaldo-logo"
+						width="300"
+						height="300"
+					/>
+				</a>
+			</div>
+		</section>
+
+		<!-------- PIE DE PAGINA ------->
+
+		<footer>
+			<p>Enfócate</p>
+			<p>WhatsApp: +51 946 147 814 | Correo: aranibarbravoronald@gmail.com</p>
+			<nav aria-label="Enlaces del pie de página">
+				<a href="#">Términos y condiciones</a>
+				<a href="#">Política de privacidad</a>
+				<a href="#">Libro de Reclamaciones</a>
+			</nav>
+			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
+		</footer>
+		<script src="script.js?v=5"></script>
+	</body>
+</html>

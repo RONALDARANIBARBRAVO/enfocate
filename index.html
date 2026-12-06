@@ -13,7 +13,7 @@
 
 		<!--ENLACE AL ARCHIVO DE STYLE (CSS) -->
 
-		<link rel="stylesheet" href="style.css?v=8" />
+		<link rel="stylesheet" href="style.css?v=7" />
 		<!-- ICONO DE LA PESTAÑA (favicon) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml" />
 	</head>
@@ -40,6 +40,7 @@
 			<nav aria-label="Navegación principal">
 				<ul>
 					<li><a href="index.html">Inicio</a></li>
+					<li><a href="reinicio.html">Reinicio</a></li>
 					<li><a href="blog.html">Blog</a></li>
 					<li><a href="contacto.html">Contacto</a></li>
 				</ul>
@@ -55,50 +56,9 @@
 
 		<!--CONTENIDO PRINCIPAL (MAIN)-->
 		<div class="fondo-contenido">
-			<!-- EXPLICACIÓN PARA VISITANTES NUEVOS: qué es un reinicio y cómo usar el contador y el calendario -->
-			<section class="como-funciona" aria-labelledby="titulo-como-funciona">
-				<h2 id="titulo-como-funciona" class="como-funciona-titulo">¿Cómo funciona?</h2>
-				<div class="como-funciona-bloques">
-					<div class="como-funciona-bloque">
-						<h3>¿Qué es un reinicio?</h3>
-						<p>
-							Es un periodo en el que decides dejar la pornografía y la masturbación para que tu cerebro
-							recupere el equilibrio y vuelvas a tener el control de tus hábitos. Cada día que cumples
-							suma a tu <strong>racha</strong> (los días seguidos que llevas sin recaer).
-						</p>
-					</div>
-					<div class="como-funciona-bloque">
-						<h3>¿Cómo uso esta herramienta?</h3>
-						<ol>
-							<li>Pulsa <strong>Iniciar racha</strong> el día que empiezas.</li>
-							<li>El <strong>contador</strong> muestra cuántos días llevas sin recaer.</li>
-							<li>
-								El <strong>calendario</strong> pinta de verde cada día limpio. Si recaíste un día, haz
-								clic en él para marcarlo en gris.
-							</li>
-							<li>
-								Si recaes, pulsa <strong>Reiniciar contador</strong> y empieza de nuevo. No pasa nada:
-								lo importante es que vas mejorando con el tiempo.
-							</li>
-						</ol>
-					</div>
-				</div>
-				<p class="como-funciona-privacidad">
-					Tus datos se guardan solo en este navegador: no se envían a internet ni a ningún servidor.
-				</p>
-			</section>
-
 			<div class="contenedor">
-				<!-- PANEL IZQUIERDO: CONTADOR -->
-				<aside class="lateral-izquierdo" aria-label="Contador de racha">
-					<section id="contador">
-						<h2>Días de progreso</h2>
-						<p id="dias" class="numero-dias">0</p>
-						<p>días</p>
-						<p id="tiempo" class="tiempo">00:00:00</p>
-						<button id="iniciar">Iniciar racha</button>
-						<button id="reiniciar" hidden>Reiniciar contador</button>
-					</section>
+				<!-- PANEL IZQUIERDO: PROPÓSITO (el contador se mudó a reinicio.html) -->
+				<aside class="lateral-izquierdo" aria-label="El propósito de Enfócate">
 					<section id="nosotros">
 						<h2>EL PROPÓSITO</h2>
 						<p>
@@ -111,35 +71,8 @@
 					</section>
 				</aside>
 
-				<!-- CENTRO -->
-				<main>
-					<article id="calendario">
-						<!-- Título e instrucción: explican para qué sirve el calendario -->
-						<h2 class="cal-titulo">Tu calendario de progreso</h2>
-						<p class="cal-ayuda">
-							Los días desde que iniciaste tu racha se pintan solos de verde. Haz clic en un día que ya
-							pasó para marcarlo como recaída; si te equivocas, vuelve a hacer clic y se quita.
-						</p>
-
-						<div class="cal-cabecera">
-							<button id="cal-ant" aria-label="Mes anterior">←</button>
-							<span id="cal-mes"></span>
-							<button id="cal-sig" aria-label="Mes siguiente">→</button>
-						</div>
-
-						<div class="cal-semana">
-							<span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span
-							><span>D</span>
-						</div>
-
-						<div id="cal-dias" class="cal-cuadricula"></div>
-
-						<div class="cal-leyenda">
-							<span><i class="punto limpio"></i> Día limpio</span>
-							<span><i class="punto recaida"></i> Recaída</span>
-						</div>
-					</article>
-				</main>
+				<!-- CENTRO: aquí estaba el calendario (se mudó a reinicio.html). Por ahora queda vacío. -->
+				<main></main>
 
 				<!-- PANEL DERECHO: NOTICIAS -->
 				<aside aria-label="Noticias destacadas">
