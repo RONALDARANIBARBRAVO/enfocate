@@ -448,7 +448,7 @@ body {
 	flex: 1; /* los dos recuadros miden lo mismo */
 	padding: 18px 22px;
 	background-color: #2a2a2a; /* mismo fondo que el contador */
-	border-left: 4px solid #e0b34a; /* línea dorada a la izquierda */
+	border-left: 4px solid #2f4a6b; /* línea dorada a la izquierda */
 	border-radius: 8px;
 	line-height: 1.6;
 }
