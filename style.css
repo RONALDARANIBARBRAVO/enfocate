@@ -407,14 +407,6 @@ body {
 	background: #6b6b6b;
 }
 
-/* ===== TÍTULO DEL CALENDARIO ===== */
-/* Se escribe "#calendario .cal-titulo" para ganarle a "main article h2" (que mide 28px, pensado para los posts) */
-#calendario .cal-titulo {
-	margin: 0 0 16px; /* 16px de aire antes de las flechas del mes */
-	font-size: 1.3rem;
-	text-align: center;
-}
-
 /* ===== ¿CÓMO FUNCIONA? (explicación para visitantes nuevos) ===== */
 .como-funciona {
 	max-width: 1200px; /* mismo ancho máximo que .contenedor, para que quede alineado */
