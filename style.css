@@ -124,6 +124,19 @@ main article img {
 	margin: 0 auto; /*centrado de imagen*/
 }
 
+/* ===== FOTO PRINCIPAL DE CADA POST (img class="grande") =====
+   Antes la foto ocupaba todo el ancho del artículo y casi toda la pantalla,
+   y el lector tenía que bajar mucho para llegar al texto.
+   Ahora la foto se achica SIN deformarse y SIN recortarse. */
+main article img.grande {
+	width: auto; /* dejamos que el navegador calcule el ancho según la proporción de la foto */
+	height: auto; /* lo mismo con el alto: así nunca se estira ni se aplasta */
+	max-width: 100%; /* nunca más ancha que el artículo (importante en el celular) */
+	max-height: 60vh; /* nunca más alta que el 60% de la pantalla (vh = alto de la ventana) */
+	margin: 24px auto; /* 24px de aire arriba y abajo; "auto" a los lados la centra */
+	border-radius: 8px; /* esquinas suavemente redondeadas */
+}
+
 /* TAMAÑO DE LETRA DE TODOS LOS TEXTOS Y DE LOS PARRAFOS*/
 
 main article p {
