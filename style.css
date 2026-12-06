@@ -407,6 +407,80 @@ body {
 	background: #6b6b6b;
 }
 
+/* ===== TÍTULO E INSTRUCCIÓN DEL CALENDARIO ===== */
+/* Se escribe "#calendario .cal-titulo" para ganarle a "main article h2" (que mide 28px, pensado para los posts) */
+#calendario .cal-titulo {
+	margin: 0 0 6px;
+	font-size: 1.3rem;
+	text-align: center;
+}
+
+.cal-ayuda {
+	margin: 0 0 16px;
+	font-size: 0.85rem;
+	line-height: 1.5;
+	color: #bbb; /* gris claro, igual que la leyenda: es texto de ayuda, no lo principal */
+	text-align: center;
+}
+
+/* ===== ¿CÓMO FUNCIONA? (explicación para visitantes nuevos) ===== */
+.como-funciona {
+	max-width: 1200px; /* mismo ancho máximo que .contenedor, para que quede alineado */
+	margin: 0 auto 24px; /* centrado, con 24px de aire antes del contador y el calendario */
+	padding: 0 20px;
+	box-sizing: border-box; /* el padding se cuenta dentro del ancho */
+}
+
+.como-funciona-titulo {
+	margin: 0 0 16px;
+	font-size: 1.5rem;
+	text-align: center;
+	color: #e0b34a; /* dorado de la marca, para que llame la atención */
+}
+
+/* Los dos recuadros ("¿Qué es un reinicio?" y "¿Cómo uso...?") lado a lado */
+.como-funciona-bloques {
+	display: flex;
+	gap: 20px;
+}
+
+.como-funciona-bloque {
+	flex: 1; /* los dos recuadros miden lo mismo */
+	padding: 18px 22px;
+	background-color: #2a2a2a; /* mismo fondo que el contador */
+	border-left: 4px solid #e0b34a; /* línea dorada a la izquierda */
+	border-radius: 8px;
+	line-height: 1.6;
+}
+
+.como-funciona-bloque h3 {
+	margin: 0 0 8px;
+	font-size: 1.1rem;
+	color: #c9d6e6; /* azul claro de la marca */
+}
+
+.como-funciona-bloque p,
+.como-funciona-bloque ol {
+	margin: 0;
+	font-size: 0.95rem;
+}
+
+.como-funciona-bloque ol {
+	padding-left: 20px; /* espacio para los números 1, 2, 3, 4 */
+}
+
+.como-funciona-bloque li {
+	margin-bottom: 6px;
+}
+
+/* Aviso de privacidad: pequeño y discreto, pero visible */
+.como-funciona-privacidad {
+	margin: 12px 0 0;
+	font-size: 0.85rem;
+	color: #bbb;
+	text-align: center;
+}
+
 .lema {
 	margin: 8px 0 0;
 	font-size: 1.1rem;
@@ -493,6 +567,12 @@ body {
 	#calendario {
 		padding-top: 0;
 	}
+
+	/* Los dos recuadros de "¿Cómo funciona?" ya no caben lado a lado: uno debajo del otro */
+	.como-funciona-bloques {
+		flex-direction: column;
+		gap: 14px;
+	}
 }
 
 /* ---------- CELULAR: pantallas de 600px o menos ---------- */
@@ -550,6 +630,19 @@ body {
 
 	.numero-dias {
 		font-size: 3rem;
+	}
+
+	/* "¿Cómo funciona?" más compacto en el celular */
+	.como-funciona {
+		padding: 0 12px;
+	}
+
+	.como-funciona-titulo {
+		font-size: 1.3rem;
+	}
+
+	.como-funciona-bloque {
+		padding: 14px 16px;
 	}
 
 	/* Enlaces del pie de página: uno debajo de otro, fáciles de tocar con el dedo */
