@@ -112,15 +112,8 @@ body > header nav a:hover {
 	border-top: 3px solid #333; /* línea divisoria arriba: separa la franja del contador y el calendario */
 }
 
-/* Los dos párrafos uno AL LADO del otro (en fila) */
-.proposito-textos {
-	display: flex;
-	gap: 30px; /* espacio entre los dos párrafos */
-}
-
-.proposito-textos p {
-	flex: 1; /* los dos párrafos miden lo mismo de ancho */
-	margin: 0; /* quitamos el margen de los párrafos para que queden alineados arriba */
+/* Los párrafos van de largo, a todo el ancho de la franja, uno debajo del otro (como en Word) */
+.proposito p {
 	line-height: 1.6;
 }
 aside ul {
@@ -611,12 +604,6 @@ body {
 	.proposito {
 		border-left: none;
 		padding: 0 0 15px;
-	}
-
-	/* Los dos párrafos ya no caben lado a lado: uno debajo del otro */
-	.proposito-textos {
-		flex-direction: column;
-		gap: 14px;
 	}
 
 	/* Los dos recuadros de "¿Cómo funciona?" ya no caben lado a lado: uno debajo del otro */
