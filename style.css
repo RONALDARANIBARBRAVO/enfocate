@@ -782,3 +782,69 @@ body {
 .destacado strong {
 	color: #7DB3E8;                            /* la frase clave en color */
 }
+
+/* =====================================================================
+   MASCOTA: el escudo de Enfócate con vida (imágenes en imagenes/mascota/)
+   Todas las mascotas comparten la clase "mascota"; cada lugar tiene
+   además su propia clase para darle tamaño y posición.
+   ===================================================================== */
+
+/* Reglas comunes a todas las mascotas */
+.mascota {
+	height: auto; /* mantiene la proporción: nunca se ve estirada */
+	filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35)); /* sombrita suave que la "despega" del fondo */
+}
+
+/* 1) "¿Cómo funciona?": la mascota saluda al lado izquierdo del título */
+.como-funciona-titulo {
+	display: flex; /* pone la mascota y el texto en una misma fila */
+	align-items: center; /* los centra verticalmente entre sí */
+	justify-content: center; /* y el conjunto queda al centro, como antes */
+	gap: 10px; /* espacio entre la mascota y el texto */
+}
+.mascota-titulo {
+	width: 90px;
+}
+
+/* 2) Contador: la mascota concentrada va arriba de "Días de progreso" */
+.mascota-contador {
+	display: block; /* así ocupa su propia línea */
+	width: 110px;
+	margin: -10px auto 4px; /* "auto" a los lados la centra dentro del recuadro */
+}
+
+/* 3) "El propósito": la mascota celebrando flota a la derecha del texto */
+.mascota-proposito {
+	float: right; /* el texto la rodea por la izquierda */
+	width: 130px;
+	margin: 10px 0 10px 16px; /* aire para que el texto no la toque */
+}
+.proposito::after {
+	content: ""; /* "limpia" el float: la franja crece hasta cubrir a la mascota */
+	display: block;
+	clear: both;
+}
+
+/* 4) Blog: la mascota con el pulgar arriba al lado del título "Blog" */
+.titulo-blog {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.mascota-blog {
+	width: 90px;
+}
+
+/* En el celular, mascotas un poco más pequeñas para que no tapen el contenido */
+@media (max-width: 600px) {
+	.mascota-titulo,
+	.mascota-blog {
+		width: 64px;
+	}
+	.mascota-contador {
+		width: 84px;
+	}
+	.mascota-proposito {
+		width: 96px;
+	}
+}
