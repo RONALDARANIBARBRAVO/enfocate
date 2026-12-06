@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mapa del sitio: la lista de páginas que queremos que Google encuentre -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url>
+		<loc>https://enfocate.pe/</loc>
+		<lastmod>2026-12-06</lastmod>
+	</url>
+	<url>
+		<loc>https://enfocate.pe/blog.html</loc>
+		<lastmod>2026-12-06</lastmod>
+	</url>
+	<url>
+		<loc>https://enfocate.pe/contacto.html</loc>
+		<lastmod>2026-12-06</lastmod>
+	</url>
+	<url>
+		<loc>https://enfocate.pe/posts/post1.html</loc>
+		<lastmod>2026-12-06</lastmod>
+	</url>
+	<url>
+		<loc>https://enfocate.pe/posts/post2.html</loc>
+		<lastmod>2026-12-06</lastmod>
+	</url>
+</urlset>
