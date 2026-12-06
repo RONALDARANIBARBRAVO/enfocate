@@ -423,72 +423,6 @@ body {
 	text-align: center;
 }
 
-/* ===== BIENVENIDA DEL INICIO (centro de index.html) ===== */
-.bienvenida {
-	text-align: center;
-	padding-top: 20px;
-}
-
-.bienvenida h2 {
-	margin: 0 0 12px;
-	font-size: 1.8rem;
-	color: #e0b34a; /* dorado de la marca */
-}
-
-.bienvenida-texto {
-	max-width: 520px; /* líneas cortas: se leen más fácil */
-	margin: 0 auto 28px; /* centrado y con aire debajo */
-	line-height: 1.6;
-	color: #ddd;
-}
-
-/* Las 3 tarjetas, una al lado de la otra */
-.accesos {
-	display: flex;
-	gap: 16px;
-}
-
-/* Cada tarjeta (es un <a>, por eso se le quita el subrayado) */
-.acceso {
-	flex: 1; /* las 3 tarjetas miden lo mismo */
-	display: flex;
-	flex-direction: column; /* título, texto y "Empezar →" uno debajo del otro */
-	padding: 18px 16px;
-	background-color: #2a2a2a; /* mismo fondo que el contador */
-	border-top: 4px solid #e0b34a; /* línea dorada arriba */
-	border-radius: 8px;
-	color: white;
-	text-decoration: none;
-	transition: transform 0.2s; /* el movimiento del hover dura 0.2 segundos */
-}
-
-/* Al pasar el mouse (o llegar con Tab) la tarjeta sube un poquito: así se nota que se puede hacer clic */
-.acceso:hover,
-.acceso:focus-visible {
-	transform: translateY(-4px);
-	text-decoration: none; /* "main a:hover" subraya los enlaces; en las tarjetas no queremos eso */
-}
-
-.acceso h3 {
-	margin: 0 0 8px;
-	font-size: 1.2rem;
-	color: #c9d6e6; /* azul claro de la marca */
-}
-
-.acceso p {
-	margin: 0 0 12px;
-	font-size: 0.9rem;
-	line-height: 1.5;
-	color: #bbb;
-}
-
-.acceso-ir {
-	margin-top: auto; /* empuja "Empezar →" al fondo de la tarjeta, así quedan alineados en las 3 */
-	font-size: 0.9rem;
-	font-weight: 700;
-	color: #e0b34a;
-}
-
 /* ===== ¿CÓMO FUNCIONA? (explicación para visitantes nuevos) ===== */
 .como-funciona {
 	max-width: 1200px; /* mismo ancho máximo que .contenedor, para que quede alineado */
@@ -696,15 +630,6 @@ body {
 
 	.numero-dias {
 		font-size: 3rem;
-	}
-
-	/* Tarjetas de la bienvenida: una debajo de otra en el celular */
-	.accesos {
-		flex-direction: column;
-	}
-
-	.bienvenida h2 {
-		font-size: 1.5rem;
 	}
 
 	/* "¿Cómo funciona?" más compacto en el celular */
