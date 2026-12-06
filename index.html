@@ -13,7 +13,7 @@
 
 		<!--ENLACE AL ARCHIVO DE STYLE (CSS) -->
 
-		<link rel="stylesheet" href="style.css?v=9" />
+		<link rel="stylesheet" href="style.css?v=10" />
 		<!-- ICONO DE LA PESTAÑA (favicon) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml" />
 	</head>
@@ -85,7 +85,7 @@
 				</div>
 			</section>
 
-			<div class="contenedor">
+			<div class="contenedor contenedor-inicio">
 				<!-- PANEL IZQUIERDO: CONTADOR -->
 				<aside class="lateral-izquierdo" aria-label="Contador de racha">
 					<section id="contador">
@@ -95,16 +95,6 @@
 						<p id="tiempo" class="tiempo">00:00:00</p>
 						<button id="iniciar">Iniciar racha</button>
 						<button id="reiniciar" hidden>Reiniciar contador</button>
-					</section>
-					<section id="nosotros">
-						<h2>EL PROPÓSITO</h2>
-						<p>
-							Enfócate es un espacio para dejar atrás los malos hábitos, asumir un compromiso diario y reconstruirte hacia una vida digital más sana.
-						</p>
-						<p>
-							Creemos que el verdadero progreso no es un golpe de suerte, es armar una buena estrategia
-							que se ira ajustando en el camino.
-						</p>
 					</section>
 				</aside>
 
@@ -131,8 +121,22 @@
 					</article>
 				</main>
 
+				<!-- FRANJA "EL PROPÓSITO": debajo del contador y del calendario, a lo ancho de ambos -->
+				<section id="nosotros" class="proposito">
+					<h2>EL PROPÓSITO</h2>
+					<div class="proposito-textos">
+						<p>
+							Enfócate es un espacio para dejar atrás los malos hábitos, asumir un compromiso diario y reconstruirte hacia una vida digital más sana.
+						</p>
+						<p>
+							Creemos que el verdadero progreso no es un golpe de suerte, es armar una buena estrategia
+							que se ira ajustando en el camino.
+						</p>
+					</div>
+				</section>
+
 				<!-- PANEL DERECHO: NOTICIAS -->
-				<aside aria-label="Noticias destacadas">
+				<aside class="lateral-derecho" aria-label="Noticias destacadas">
 					<h2>Noticias destacadas</h2>
 					<ul>
 						<li>

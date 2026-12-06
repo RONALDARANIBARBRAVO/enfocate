@@ -72,6 +72,57 @@ body > header nav a:hover {
 	padding: 15px;
 	border-left: 3px solid #333;
 }
+
+/* ===== INICIO: contador, calendario, "El propósito" y noticias en una CUADRÍCULA (grid) =====
+   Solo se aplica en index.html (clase "contenedor-inicio"), así blog y contacto no cambian.
+   Imagina una tabla de 3 columnas y 2 filas:
+     fila 1:  contador   | calendario | noticias
+     fila 2:  propósito  | propósito  | noticias
+   Así "El propósito" ocupa el espacio vacío que quedaba debajo del calendario. */
+.contenedor-inicio {
+	display: grid; /* cambia el "flex" de .contenedor por una cuadrícula */
+	grid-template-columns: auto minmax(0, 1fr) auto; /* columna izquierda y derecha a su medida, la del centro toma el resto */
+	grid-template-areas:
+		"contador  calendario noticias"
+		"proposito proposito  noticias"; /* nombres de cada zona de la cuadrícula */
+	grid-template-rows: auto 1fr; /* la fila 1 mide lo que el contador o el calendario; la franja toma el resto */
+	column-gap: 30px; /* mismo espacio entre columnas que antes */
+	row-gap: 0; /* sin hueco entre filas, así la línea gris de la izquierda no se corta */
+}
+
+/* Le decimos a cada bloque en qué zona de la cuadrícula va */
+.contenedor-inicio .lateral-izquierdo {
+	grid-area: contador;
+}
+.contenedor-inicio main {
+	grid-area: calendario;
+}
+.contenedor-inicio .proposito {
+	grid-area: proposito;
+	align-self: stretch; /* la franja se estira hasta abajo, así su línea gris llega igual de lejos que la de noticias */
+}
+.contenedor-inicio .lateral-derecho {
+	grid-area: noticias;
+}
+
+/* ===== FRANJA "EL PROPÓSITO" ===== */
+.proposito {
+	padding: 5px 15px 15px; /* mismo relleno a los lados que el panel del contador */
+	border-left: 3px solid #333; /* continúa la línea gris del panel izquierdo */
+	border-top: 3px solid #333; /* línea divisoria arriba: separa la franja del contador y el calendario */
+}
+
+/* Los dos párrafos uno AL LADO del otro (en fila) */
+.proposito-textos {
+	display: flex;
+	gap: 30px; /* espacio entre los dos párrafos */
+}
+
+.proposito-textos p {
+	flex: 1; /* los dos párrafos miden lo mismo de ancho */
+	margin: 0; /* quitamos el margen de los párrafos para que queden alineados arriba */
+	line-height: 1.6;
+}
 aside ul {
 	list-style: none; /* quita las viñetas */
 	padding-left: 0; /* sangría de la lista */
@@ -542,6 +593,30 @@ body {
 	/* El calendario ya no necesita el espacio extra de arriba */
 	#calendario {
 		padding-top: 0;
+	}
+
+	/* Inicio: la cuadrícula pasa a UNA sola columna, en este orden:
+	   contador, calendario, propósito y noticias (uno debajo del otro) */
+	.contenedor-inicio {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"contador"
+			"calendario"
+			"proposito"
+			"noticias";
+		row-gap: 20px;
+	}
+
+	/* La franja del propósito: sin línea lateral (igual que los paneles en celular) */
+	.proposito {
+		border-left: none;
+		padding: 0 0 15px;
+	}
+
+	/* Los dos párrafos ya no caben lado a lado: uno debajo del otro */
+	.proposito-textos {
+		flex-direction: column;
+		gap: 14px;
 	}
 
 	/* Los dos recuadros de "¿Cómo funciona?" ya no caben lado a lado: uno debajo del otro */
