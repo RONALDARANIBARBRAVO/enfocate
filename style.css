@@ -806,14 +806,7 @@ body {
 	width: 90px;
 }
 
-/* 2) Contador: la mascota concentrada va arriba de "Días de progreso" */
-.mascota-contador {
-	display: block; /* así ocupa su propia línea */
-	width: 110px;
-	margin: -10px auto 4px; /* "auto" a los lados la centra dentro del recuadro */
-}
-
-/* 3) "El propósito": la mascota celebrando flota a la derecha del texto */
+/* 2) "El propósito": la mascota celebrando flota a la derecha del texto */
 .mascota-proposito {
 	float: right; /* el texto la rodea por la izquierda */
 	width: 130px;
@@ -825,7 +818,7 @@ body {
 	clear: both;
 }
 
-/* 4) Blog: la mascota con el pulgar arriba al lado del título "Blog" */
+/* 3) Blog: la mascota con el pulgar arriba al lado del título "Blog" */
 .titulo-blog {
 	display: flex;
 	align-items: center;
@@ -840,9 +833,6 @@ body {
 	.mascota-titulo,
 	.mascota-blog {
 		width: 64px;
-	}
-	.mascota-contador {
-		width: 84px;
 	}
 	.mascota-proposito {
 		width: 96px;
