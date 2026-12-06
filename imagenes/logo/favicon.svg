@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="t">
 <title id="t">Enfócate</title>
-<rect width="128" height="128" rx="24" fill="#2f4a6b"/>
-<g transform="translate(19 10) scale(0.75)">
-<path d="M60 0 L118 20 V62 C118 100 92 124 60 136 C28 124 2 100 2 62 V20 Z" fill="#2f4a6b" stroke="#e0b34a" stroke-width="9" stroke-linejoin="round"/>
-</g><path fill="#ffffff" d="M49.002500000000005 86.645V45.834999999999994L43.542500000000004 44.855V39.989999999999995H81.79750000000001L82.7425 52.345H77.17750000000001L74.79750000000001 45.309999999999995L61.112500000000004 44.60999999999999V62.495L69.5125 62.285L70.73750000000001 56.58H75.6025V74.115H70.73750000000001L69.58250000000001 67.99L61.112500000000004 67.815V87.17L76.30250000000001 86.225L80.53750000000001 77.16L86.48750000000001 78.84L84.8425 92.0H43.6475V87.38Z"/>
+<defs>
+<linearGradient id="b" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#4a70a0"/><stop offset="0.6" stop-color="#2f4a6b"/><stop offset="1" stop-color="#22385a"/></linearGradient>
+</defs>
+<!-- escudo: misma forma que el logo -->
+<path d="M64 6 L114 23 V59 C114 92 92 113 64 123 C36 113 14 92 14 59 V23 Z" fill="url(#b)" stroke="#e0b34a" stroke-width="8" stroke-linejoin="round"/>
+<!-- ojos -->
+<ellipse cx="47" cy="50" rx="14" ry="17" fill="#ffffff"/>
+<ellipse cx="81" cy="50" rx="14" ry="17" fill="#ffffff"/>
+<ellipse cx="51" cy="54" rx="8" ry="10" fill="#0f1a2e"/>
+<ellipse cx="85" cy="54" rx="8" ry="10" fill="#0f1a2e"/>
+<circle cx="48" cy="50" r="3.2" fill="#ffffff"/>
+<circle cx="82" cy="50" r="3.2" fill="#ffffff"/>
+<!-- la E -->
+<path d="M52 76 H76 V83 H61 V88 H72 V94 H61 V99 H77 V106 H52 Z" fill="#ffffff"/>
 </svg>
