@@ -1,0 +1,6 @@
+# Permite que todos los buscadores (Google, Bing...) lean todo el sitio
+User-agent: *
+Allow: /
+
+# Dónde está el mapa del sitio
+Sitemap: https://enfocate.pe/sitemap.xml
