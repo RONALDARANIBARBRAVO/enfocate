@@ -407,22 +407,6 @@ body {
 	background: #6b6b6b;
 }
 
-/* ===== TÍTULO E INSTRUCCIÓN DEL CALENDARIO ===== */
-/* Se escribe "#calendario .cal-titulo" para ganarle a "main article h2" (que mide 28px, pensado para los posts) */
-#calendario .cal-titulo {
-	margin: 0 0 6px;
-	font-size: 1.3rem;
-	text-align: center;
-}
-
-.cal-ayuda {
-	margin: 0 0 16px;
-	font-size: 0.85rem;
-	line-height: 1.5;
-	color: #bbb; /* gris claro, igual que la leyenda: es texto de ayuda, no lo principal */
-	text-align: center;
-}
-
 /* ===== ¿CÓMO FUNCIONA? (explicación para visitantes nuevos) ===== */
 .como-funciona {
 	max-width: 1200px; /* mismo ancho máximo que .contenedor, para que quede alineado */
@@ -471,14 +455,6 @@ body {
 
 .como-funciona-bloque li {
 	margin-bottom: 6px;
-}
-
-/* Aviso de privacidad: pequeño y discreto, pero visible */
-.como-funciona-privacidad {
-	margin: 12px 0 0;
-	font-size: 0.85rem;
-	color: #bbb;
-	text-align: center;
 }
 
 .lema {
