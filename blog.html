@@ -28,7 +28,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=12" />
+		<link rel="stylesheet" href="style.css?v=13" />
 		<!-- ICONO DE LA PESTAÑA (favicon) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml" />
 	</head>
@@ -42,7 +42,14 @@
 				<ul>
 					<li><a href="index.html">Inicio</a></li>
 					<li><a href="blog.html" class="activo">Blog</a></li>
+					<li><a href="asesorias.html">Asesorías</a></li>
 					<li><a href="contacto.html">Contacto</a></li>
+					<!-- CARRITO: el número lo escribe carrito.js (cuántas asesorías llevas) -->
+					<li>
+						<a href="asesorias.html#carrito" class="enlace-carrito" aria-label="Ver carrito">
+							🛒 <span class="contador-carrito">0</span>
+						</a>
+					</li>
 				</ul>
 			</nav>
 
@@ -131,5 +138,6 @@
 		</footer>
 
 		<script src="script.js?v=5"></script>
+		<script src="carrito.js?v=1"></script>
 	</body>
 </html>

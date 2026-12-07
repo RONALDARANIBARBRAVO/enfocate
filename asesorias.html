@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Asesorías | Enfócate</title>
+
+		<!-- SEO: lo que Google muestra en sus resultados -->
+		<meta
+			name="description"
+			content="Reserva asesorías de Enfócate para dejar los malos hábitos digitales, mejorar tu productividad y cuidar tu bienestar. Pago por Yape o transferencia."
+		/>
+		<link rel="canonical" href="https://enfocate.pe/asesorias.html" />
+
+		<!-- OPEN GRAPH: vista previa al compartir en WhatsApp, Facebook, LinkedIn... -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Enfócate" />
+		<meta property="og:locale" content="es_PE" />
+		<meta property="og:title" content="Asesorías de Enfócate" />
+		<meta
+			property="og:description"
+			content="Reserva asesorías de Enfócate para dejar los malos hábitos digitales, mejorar tu productividad y cuidar tu bienestar. Pago por Yape o transferencia."
+		/>
+		<meta property="og:url" content="https://enfocate.pe/asesorias.html" />
+		<meta property="og:image" content="https://enfocate.pe/imagenes/logo/compartir-1200x630.jpg" />
+		<meta property="og:image:alt" content="Logo de Enfócate: escudo dorado con la letra E" />
+
+		<!-- TWITTER / X: tarjeta grande con imagen -->
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<!-- TIPO DE LETRA DE TODA LA PÁGINA -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+
+		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
+		<link rel="stylesheet" href="style.css?v=13" />
+		<!-- ICONO DE LA PESTAÑA (favicon) -->
+		<link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml" />
+	</head>
+
+	<body>
+		<!-- CABECERA -->
+		<header>
+			<h1><img src="imagenes/logo/logo-horizontal.svg" alt="Enfócate" class="logo" width="192" height="56" /></h1>
+
+			<nav aria-label="Navegación principal">
+				<ul>
+					<li><a href="index.html">Inicio</a></li>
+					<li><a href="blog.html">Blog</a></li>
+					<li><a href="asesorias.html" class="activo">Asesorías</a></li>
+					<li><a href="contacto.html">Contacto</a></li>
+					<!-- CARRITO: el número lo escribe carrito.js (cuántas asesorías llevas) -->
+					<li>
+						<a href="asesorias.html#carrito" class="enlace-carrito" aria-label="Ver carrito">
+							🛒 <span class="contador-carrito">0</span>
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<section id="buscador">
+				<label for="busqueda">Buscar</label>
+				<input type="search" id="busqueda" placeholder="Escribe un título o tema..." />
+				<ul id="resultados"></ul>
+				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
+			</section>
+		</header>
+
+		<!-- CONTENIDO PRINCIPAL -->
+		<div class="fondo-contenido">
+			<main class="asesorias">
+				<!-- PRESENTACIÓN -->
+				<section class="asesorias-intro">
+					<h2>Asesorías</h2>
+					<p>
+						Elige la asesoría que necesitas, agrégala al carrito y envíanos tu pedido por WhatsApp. Te
+						respondemos para coordinar el día y la hora.
+					</p>
+				</section>
+
+				<!-- LISTA DE ASESORÍAS (las "tarjetas")
+					Cada botón "Agregar" guarda 3 datos con atributos data-*:
+					  data-id     = un código único, sin espacios (no se muestra)
+					  data-nombre = el nombre que se verá en el carrito y en el WhatsApp
+					  data-precio = el precio en soles, solo el número (usa punto para decimales: 49.90)
+					EDITA AQUÍ los nombres, descripciones y PRECIOS (los de ahora son de ejemplo).
+					Para agregar otra asesoría, copia un <article> completo y cambia sus datos. -->
+				<section class="servicios" aria-label="Asesorías disponibles">
+					<article class="servicio">
+						<h3>Asesoría personal 1 a 1</h3>
+						<p class="servicio-detalle">Videollamada de 60 minutos</p>
+						<p>
+							Conversamos sobre tus hábitos digitales, identificamos qué te distrae y armamos juntos un
+							plan para empezar a cambiar.
+						</p>
+						<p class="servicio-precio">S/ 50.00</p>
+						<button
+							type="button"
+							class="boton-agregar"
+							data-id="asesoria-personal"
+							data-nombre="Asesoría personal 1 a 1 (60 min)"
+							data-precio="50"
+						>
+							Agregar
+						</button>
+					</article>
+
+					<article class="servicio">
+						<h3>Plan de enfoque de 30 días</h3>
+						<p class="servicio-detalle">4 sesiones semanales + seguimiento por WhatsApp</p>
+						<p>
+							Te acompañamos durante un mes: metas semanales, revisión de tu racha y ajustes al plan según
+							cómo te vaya.
+						</p>
+						<p class="servicio-precio">S/ 150.00</p>
+						<button
+							type="button"
+							class="boton-agregar"
+							data-id="plan-30-dias"
+							data-nombre="Plan de enfoque de 30 días"
+							data-precio="150"
+						>
+							Agregar
+						</button>
+					</article>
+
+					<article class="servicio">
+						<h3>Asesoría de productividad</h3>
+						<p class="servicio-detalle">Videollamada de 45 minutos</p>
+						<p>
+							Ordenamos tu rutina de estudio o trabajo: horarios, pausas, técnicas para concentrarte y
+							cómo usar el celular a tu favor.
+						</p>
+						<p class="servicio-precio">S/ 40.00</p>
+						<button
+							type="button"
+							class="boton-agregar"
+							data-id="asesoria-productividad"
+							data-nombre="Asesoría de productividad (45 min)"
+							data-precio="40"
+						>
+							Agregar
+						</button>
+					</article>
+				</section>
+
+				<!-- CARRITO: carrito.js dibuja aquí la lista de asesorías elegidas -->
+				<section id="carrito" class="carrito" aria-labelledby="titulo-carrito">
+					<h2 id="titulo-carrito">Tu carrito</h2>
+
+					<p id="carrito-vacio">Todavía no agregaste ninguna asesoría.</p>
+					<ul id="carrito-lista"></ul>
+					<p class="carrito-total">Total: <strong id="carrito-total">S/ 0.00</strong></p>
+
+					<!-- Datos que irán dentro del mensaje de WhatsApp -->
+					<div class="carrito-datos">
+						<label for="carrito-nombre">Tu nombre</label>
+						<input type="text" id="carrito-nombre" placeholder="Ej.: Juan Pérez" />
+
+						<label for="carrito-pago">¿Cómo vas a pagar?</label>
+						<select id="carrito-pago">
+							<option value="Yape">Yape</option>
+							<option value="Transferencia bancaria">Transferencia bancaria</option>
+						</select>
+					</div>
+
+					<div class="carrito-botones">
+						<button type="button" id="enviar-pedido" class="boton-whatsapp">
+							Enviar pedido por WhatsApp
+						</button>
+						<button type="button" id="vaciar-carrito" class="boton-secundario">Vaciar carrito</button>
+					</div>
+				</section>
+
+				<!-- CÓMO PAGAR
+					EDITA AQUÍ: reemplaza todo lo que está entre [corchetes] por tus datos reales. -->
+				<section class="pago" aria-labelledby="titulo-pago">
+					<h2 id="titulo-pago">¿Cómo pagar?</h2>
+					<ol class="pago-pasos">
+						<li>Agrega tus asesorías y pulsa <strong>"Enviar pedido por WhatsApp"</strong>.</li>
+						<li>Te confirmamos el horario por WhatsApp.</li>
+						<li>Paga con Yape o transferencia usando los datos de abajo.</li>
+						<li>Envíanos la captura del comprobante por el mismo chat de WhatsApp.</li>
+					</ol>
+
+					<div class="pago-metodos">
+						<div class="pago-metodo">
+							<h3>Yape</h3>
+							<p>Número: <strong>[TU NÚMERO DE YAPE]</strong></p>
+							<p>A nombre de: <strong>[NOMBRE DEL TITULAR]</strong></p>
+						</div>
+
+						<div class="pago-metodo">
+							<h3>Transferencia bancaria</h3>
+							<p>Banco: <strong>[NOMBRE DEL BANCO]</strong></p>
+							<p>Cuenta de ahorros: <strong>[NÚMERO DE CUENTA]</strong></p>
+							<p>CCI: <strong>[CCI DE 20 DÍGITOS]</strong></p>
+							<p>A nombre de: <strong>[NOMBRE DEL TITULAR]</strong></p>
+						</div>
+					</div>
+				</section>
+			</main>
+		</div>
+
+		<!-- FRANJA DE APOYO (prueba social): quién respalda a Enfócate -->
+		<section class="respaldo" aria-label="Instituciones que nos apoyan">
+			<h2 class="respaldo-titulo">Con el apoyo de</h2>
+			<div class="respaldo-logos">
+				<!-- El logo es un ENLACE: al hacer clic abre la web oficial de la UCH en una pestaña nueva -->
+				<a
+					href="https://www.uch.edu.pe/"
+					target="_blank"
+					rel="noopener"
+					class="respaldo-enlace"
+					title="Universidad de Ciencias y Humanidades"
+				>
+					<img
+						src="imagenes/respaldo/logo-uch.jpg"
+						alt="Universidad de Ciencias y Humanidades (abre su web oficial)"
+						class="respaldo-logo"
+						width="300"
+						height="300"
+					/>
+				</a>
+			</div>
+		</section>
+
+		<!-- PIE DE PÁGINA -->
+		<footer>
+			<p>Enfócate</p>
+			<p>WhatsApp: +51 946 147 814 | Correo: aranibarbravoronald@gmail.com</p>
+			<nav aria-label="Enlaces del pie de página">
+				<a href="#">Términos y condiciones</a>
+				<a href="#">Política de privacidad</a>
+				<a href="#">Libro de Reclamaciones</a>
+			</nav>
+			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
+		</footer>
+
+		<script src="script.js?v=5"></script>
+		<script src="carrito.js?v=1"></script>
+	</body>
+</html>
