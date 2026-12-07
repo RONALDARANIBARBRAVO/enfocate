@@ -71,78 +71,12 @@
 		</header>
 
 		<!--CONTENIDO PRINCIPAL (MAIN)-->
-		<div class="fondo-contenido">
-			<!-- EXPLICACIÓN PARA VISITANTES NUEVOS: qué es un reinicio y cómo usar el contador y el calendario -->
-			<section class="como-funciona" aria-labelledby="titulo-como-funciona">
-				<h2 id="titulo-como-funciona" class="como-funciona-titulo">
-					<!-- MASCOTA: el escudo saluda a quien llega por primera vez (alt vacío = imagen decorativa) -->
-					<img src="imagenes/mascota/escudo1-saludando.svg" alt="" class="mascota mascota-titulo" width="90" height="94" />
-					¿Cómo funciona?
-				</h2>
-				<div class="como-funciona-bloques">
-					<div class="como-funciona-bloque">
-						<h3>¿Qué es un reinicio?</h3>
-						<p>
-							Es un periodo en el que decides dejar la pornografía y la masturbación para que tu cerebro
-							recupere el equilibrio y vuelvas a tener el control de tus hábitos. Cada día que cumples
-							suma a tu <strong>racha</strong> (los días seguidos que llevas sin recaer).
-						</p>
-					</div>
-					<div class="como-funciona-bloque">
-						<h3>¿Cómo uso esta herramienta?</h3>
-						<ol>
-							<li>Pulsa <strong>Iniciar racha</strong> el día que empiezas.</li>
-							<li>El <strong>contador</strong> muestra cuántos días llevas sin recaer.</li>
-							<li>
-								El <strong>calendario</strong> pinta de verde cada día limpio. Si recaíste un día, haz
-								clic en él para marcarlo en gris.
-							</li>
-							<li>
-								Si recaes, pulsa <strong>Reiniciar contador</strong> y empieza de nuevo. No pasa nada:
-								lo importante es que vas mejorando con el tiempo.
-							</li>
-						</ol>
-					</div>
-				</div>
-			</section>
+		<div class="fondo-contenido">	
 
 			<div class="contenedor contenedor-inicio">
-				<!-- PANEL IZQUIERDO: CONTADOR -->
-				<aside class="lateral-izquierdo" aria-label="Contador de racha">
-					<section id="contador">
-						<h2>Días de progreso</h2>
-						<p id="dias" class="numero-dias">0</p>
-						<p>días</p>
-						<p id="tiempo" class="tiempo">00:00:00</p>
-						<button id="iniciar">Iniciar racha</button>
-						<button id="reiniciar" hidden>Reiniciar contador</button>
-					</section>
-				</aside>
+			
 
-				<!-- CENTRO -->
-				<main>
-					<article id="calendario">
-						<div class="cal-cabecera">
-							<button id="cal-ant" aria-label="Mes anterior">←</button>
-							<span id="cal-mes"></span>
-							<button id="cal-sig" aria-label="Mes siguiente">→</button>
-						</div>
-
-						<div class="cal-semana">
-							<span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span
-							><span>D</span>
-						</div>
-
-						<div id="cal-dias" class="cal-cuadricula"></div>
-
-						<div class="cal-leyenda">
-							<span><i class="punto limpio"></i> Día limpio</span>
-							<span><i class="punto recaida"></i> Recaída</span>
-						</div>
-					</article>
-				</main>
-
-				<!-- FRANJA "EL PROPÓSITO": debajo del contador y del calendario, a lo ancho de ambos -->
+				<!-- FRANJA "EL PROPÓSITO" -->
 				<section id="nosotros" class="proposito">
 					<!-- MASCOTA: el escudo celebrando, flota a la derecha del texto -->
 					<img src="imagenes/mascota/escudo3-celebrando.svg" alt="" class="mascota mascota-proposito" width="130" height="136" />
