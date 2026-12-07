@@ -14,21 +14,18 @@
 // Es el mismo que aparece en el pie de página.
 const NUMERO_WHATSAPP = "51946147814";
 
-// La lista de asesorías que vendes. Para agregar una nueva:
-//   1) copia una línea y cambia el id, el nombre y el precio;
-//   2) en asesorias.html copia una tarjeta y pon el mismo id en data-id="...".
-// El precio está en soles (S/). Los precios de abajo son de EJEMPLO: cámbialos por los tuyos.
-const ASESORIAS = [
-	{ id: "inicial", nombre: "Asesoría inicial (1 sesión de 45 min)", precio: 30 },
-	{ id: "plan-4-semanas", nombre: "Plan de 4 semanas (4 sesiones + seguimiento)", precio: 100 },
-	{ id: "productividad", nombre: "Asesoría de productividad y hábitos digitales", precio: 40 },
-];
+// La lista de asesorías que vendes (por ahora una sola, de S/ 30).
+// Es una lista [ ] para que en el futuro puedas agregar otra:
+//   1) copia la línea y cambia el id, el nombre y el precio;
+//   2) en asesorias.html copia la tarjeta y pon el mismo id en data-id="...".
+// El precio está en soles (S/).
+const ASESORIAS = [{ id: "asesoria", nombre: "Asesoría personalizada (1 sesión de 45 min)", precio: 30 }];
 
 // Nombre con el que se guarda el carrito en localStorage
 const CLAVE_CARRITO = "carritoAsesorias";
 
 // 2. LEER Y GUARDAR EL CARRITO ----------------------------------------
-// El carrito es una lista de objetos así: [{ id: "inicial", cantidad: 1 }, ...]
+// El carrito es una lista de objetos así: [{ id: "asesoria", cantidad: 1 }]
 // localStorage solo guarda TEXTO, por eso usamos JSON.stringify (lista -> texto)
 // y JSON.parse (texto -> lista).
 
@@ -45,7 +42,7 @@ function guardarCarrito(carrito) {
 	actualizarContadorCarrito(); // cada vez que guardamos, el numerito del menú se actualiza
 }
 
-// Busca una asesoría de la lista por su id (por ejemplo "inicial")
+// Busca una asesoría de la lista por su id (por ejemplo "asesoria")
 function buscarAsesoria(id) {
 	return ASESORIAS.find(function (asesoria) {
 		return asesoria.id === id;
@@ -63,7 +60,7 @@ function actualizarContadorCarrito() {
 	const contador = document.getElementById("contador-carrito");
 	if (!contador) return; // si la página no tiene el numerito, no hacemos nada
 
-	// Sumamos las cantidades: 2 iniciales + 1 plan = 3
+	// Sumamos las cantidades (por ejemplo, 2 sesiones = 2)
 	let total = 0;
 	leerCarrito().forEach(function (item) {
 		total += item.cantidad;
@@ -219,7 +216,7 @@ if (formularioPedido) {
 		const nombreCliente = document.getElementById("pedido-nombre").value.trim();
 		const metodo = document.getElementById("pedido-pago").value;
 
-		let mensaje = "¡Hola! Quiero contratar estas asesorías de Enfócate:\n\n";
+		let mensaje = "¡Hola! Quiero contratar la asesoría de Enfócate:\n\n";
 		carrito.forEach(function (item) {
 			const asesoria = buscarAsesoria(item.id);
 			if (!asesoria) return;

@@ -868,10 +868,11 @@ body {
 	max-width: 750px;
 }
 
-/* TARJETAS: se acomodan solas en columnas de al menos 240px (grid automático) */
+/* TARJETAS: se acomodan solas en columnas de 240px a 420px (grid automático).
+   Hoy hay una sola tarjeta; si agregas más, se ponen al lado y en celular bajan. */
 .tarjetas-asesorias {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* en PC 3 columnas, en celular 1 */
+	grid-template-columns: repeat(auto-fit, minmax(240px, 420px)); /* máximo 420px: una sola tarjeta no se estira a todo el ancho */
 	gap: 20px;
 	margin: 24px 0 32px;
 }
