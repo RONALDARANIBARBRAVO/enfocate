@@ -116,6 +116,25 @@ body > header nav a:hover {
 .proposito p {
 	line-height: 1.6;
 }
+.proposito img:not(.mascota) {
+	float: left;              /* la pega a la izquierda; el texto la rodea por la derecha */
+	width: 45%;               /* ocupa casi la mitad de la franja */
+	max-width: 450px;         /* pero nunca más de 450px */
+	height: auto;             /* no se deforma */
+	margin: 0 24px 16px 0;    /* aire a la derecha y abajo para que el texto no la toque */
+	border-radius: 8px;
+	clear: left;
+}
+
+/* En celular no hay espacio para texto al costado: la imagen va sola, a todo el ancho */
+@media (max-width: 600px) {
+	.proposito img:not(.mascota) {
+		float: none;
+		display: block;
+		width: 100%;
+		margin: 16px 0;
+	}
+}
 aside ul {
 	list-style: none; /* quita las viñetas */
 	padding-left: 0; /* sangría de la lista */
