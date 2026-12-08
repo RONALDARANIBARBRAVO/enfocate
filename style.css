@@ -115,15 +115,22 @@ body > header nav a:hover {
 /* Los párrafos van de largo, a todo el ancho de la franja, uno debajo del otro (como en Word) */
 .proposito p {
 	line-height: 1.6;
+
 }
+.subtitulo {
+  margin-bottom: 2rem; /* espacio debajo del subtítulo */
+}
+
 .proposito img:not(.mascota) {
 	float: left;              /* la pega a la izquierda; el texto la rodea por la derecha */
-	width: 45%;               /* ocupa casi la mitad de la franja */
+	width: 45%;               /* ocupa casi la miStad de la franja */
 	max-width: 450px;         /* pero nunca más de 450px */
 	height: auto;             /* no se deforma */
 	margin: 0 24px 16px 0;    /* aire a la derecha y abajo para que el texto no la toque */
 	border-radius: 8px;
 	clear: left;
+	position: relative; /* permite desplazar la imagen desde su lugar */
+	top: 12px;          /* positivo = baja, negativo = sube */
 }
 
 /* En celular no hay espacio para texto al costado: la imagen va sola, a todo el ancho */
