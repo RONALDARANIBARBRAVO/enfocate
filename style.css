@@ -165,12 +165,38 @@ aside li {
 }
 aside a {
 	color: white; /* color de los títulos de las noticias */
-	text-decoration: none; /* quita el subrayado (opcional) */
+	text-decoration: none; /* sin subrayado, ni siquiera al pasar el mouse */
 }
 
-aside a:hover {
-	color: white; /* color al pasar el mouse */
-	text-decoration: underline;
+/* NOTICIA COMPLETA: el título y la foto están dentro de UN solo enlace
+   (<a class="noticia">), así que un clic en cualquiera de los dos lleva al post. */
+.noticia {
+	display: block; /* el enlace ocupa todo el ancho: título + foto son una sola zona de clic */
+	border-radius: 6px; /* para que el contorno de Tab tenga esquinas suaves */
+}
+.noticia-titulo {
+	font-weight: 700; /* título en negrita, como en tu referencia */
+	transition: color 0.3s ease; /* el cambio de color dura 0.3 s, no es de golpe */
+}
+.noticia img {
+	transition: filter 0.3s ease;
+}
+
+/* AL PASAR EL MOUSE por CUALQUIER parte de la noticia (título o foto):
+   el título se pone dorado y la foto se aclara un 15% */
+.noticia:hover .noticia-titulo,
+.noticia:focus-visible .noticia-titulo {
+	color: #e0b34a; /* dorado de la marca */
+}
+.noticia:hover img,
+.noticia:focus-visible img {
+	filter: brightness(1.15); /* 1 = normal; 1.15 = 15% más clara */
+}
+
+/* Contorno visible cuando llegas con la tecla Tab (accesibilidad) */
+.noticia:focus-visible {
+	outline: 2px solid #e0b34a;
+	outline-offset: 4px;
 }
 
 main a {
@@ -1088,6 +1114,8 @@ body > header nav a.activo::after {
 	}
 	.logo,
 	.tarjeta,
+	.noticia-titulo,
+	.noticia img,
 	.volver-arriba,
 	body > header nav a::after {
 		transition: none;
