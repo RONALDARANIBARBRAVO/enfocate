@@ -864,3 +864,84 @@ body {
 		width: 96px;
 	}
 }
+
+/* =====================================================================
+   POSTS: NOTICIAS QUE ACOMPAÑAN AL LECTOR + BOTÓN "VOLVER ARRIBA"
+   ===================================================================== */
+
+/* 1) ASIDE "PEGAJOSO" (sticky)
+   position: sticky hace que el aside se comporte normal hasta que llega
+   a 20px del borde de arriba de la ventana; desde ahí se queda "pegado"
+   mientras el artículo sigue bajando. Se suelta solo cuando se acaba
+   su contenedor (.contenedor-post), así nunca tapa el pie de página. */
+.contenedor-post .lateral-post {
+	position: sticky;
+	top: 20px; /* distancia al borde de arriba cuando se queda pegado */
+	max-height: calc(100vh - 40px); /* nunca más alto que la ventana (100vh) menos 40px de aire */
+	overflow-y: auto; /* si las noticias no caben (pantalla baja), el aside tiene su propia barra para bajar */
+}
+
+/* 2) BOTÓN "VOLVER ARRIBA"
+   position: fixed lo clava a la ventana (no a la página): siempre está
+   en la esquina de abajo a la derecha, aunque bajes. */
+.volver-arriba {
+	position: fixed;
+	right: 24px; /* separado del borde derecho */
+	bottom: 24px; /* separado del borde de abajo */
+	z-index: 10; /* por encima del resto del contenido */
+	width: 52px;
+	height: 52px;
+	border: none;
+	border-radius: 50%; /* 50% convierte el cuadrado en un círculo */
+	background-color: #e0b34a; /* dorado de la marca */
+	color: #2f4a6b; /* flecha en el azul de la marca */
+	font-size: 26px;
+	font-weight: bold;
+	line-height: 1;
+	cursor: pointer; /* manito al pasar el mouse */
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* sombra suave para que "flote" */
+
+	/* Empieza ESCONDIDO. volver-arriba.js le agrega la clase "visible" al bajar */
+	opacity: 0; /* totalmente transparente */
+	visibility: hidden; /* además no se puede hacer clic ni llegar con el teclado */
+	transform: translateY(12px); /* un poquito más abajo de su sitio */
+	transition: opacity 0.3s, transform 0.3s, visibility 0.3s; /* el cambio dura 0.3 segundos: aparece suave */
+}
+
+/* Cuando JavaScript le pone la clase "visible", aparece y sube a su sitio */
+.volver-arriba.visible {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.volver-arriba:hover {
+	background-color: #f0c766; /* dorado un poco más claro al pasar el mouse */
+}
+
+/* Borde visible cuando se llega con la tecla Tab (accesibilidad) */
+.volver-arriba:focus-visible {
+	outline: 3px solid white;
+	outline-offset: 3px;
+}
+
+/* TABLET Y CELULAR: el aside ya va DEBAJO del artículo (ver .contenedor en
+   @media 900px), así que no tiene sentido que sea pegajoso */
+@media (max-width: 900px) {
+	.contenedor-post .lateral-post {
+		position: static; /* vuelve a su comportamiento normal */
+		max-height: none;
+		overflow-y: visible;
+	}
+}
+
+/* CELULAR: botón un poco más pequeño y más pegado a la esquina */
+@media (max-width: 600px) {
+	.volver-arriba {
+		right: 16px;
+		bottom: 16px;
+		width: 46px;
+		height: 46px;
+		font-size: 22px;
+	}
+}

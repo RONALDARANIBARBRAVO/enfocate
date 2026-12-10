@@ -32,7 +32,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
-		<link rel="stylesheet" href="../style.css?v=10" />
+		<link rel="stylesheet" href="../style.css?v=14" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="../imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -69,6 +69,8 @@
 		<!--====== (MAIIN)=========-->
 		<!--====== (MAIIN)=========-->
 		<div class="fondo-contenido">
+			<!-- CONTENEDOR: pone el artículo (main) y las noticias (aside) lado a lado -->
+			<div class="contenedor contenedor-post">
 			<main>
 				<!-----AQUI INICIA EL POST----->
 				<!-----AQUI INICIA EL POST----->
@@ -129,6 +131,24 @@
 					<a href="../blog.html">← Volver al inicio</a>
 				</article>
 			</main>
+
+				<!-- PANEL DERECHO: NOTICIAS (el mismo de index.html y blog.html).
+				     La clase "lateral-post" lo hace "pegajoso" (sticky): acompaña al lector mientras baja.
+				     Si cambias estas noticias, cámbialas también en index.html y blog.html. -->
+				<aside class="lateral-derecho lateral-post" aria-label="Noticias destacadas">
+					<h2>Noticias destacadas</h2>
+					<ul>
+						<li>
+							<a href="post2.html">¿Cuánto tiempo pasamos en el celular?<br />Entrevista a una estudiante de Enfermería</a>
+							<img src="../imagenes/post2/uch.jpg" alt="Universidad de Ciencias y Humanidades" />
+						</li>
+						<li>
+							<a href="post1.html">El viaje que me cambió: <br />Un poco de mi historia</a>
+							<img src="../imagenes/post1/ronald.jpg" alt="Ronald, fundador de Enfócate, sobre un puente" />
+						</li>
+					</ul>
+				</aside>
+			</div>
 		</div>
 
 		<!-------- PIE DE PAGINA ------->
@@ -143,5 +163,8 @@
 			</nav>
 			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
 		</footer>
+		<!-- BOTÓN "VOLVER ARRIBA": empieza invisible; volver-arriba.js lo muestra al bajar -->
+		<button type="button" id="volver-arriba" class="volver-arriba" aria-label="Volver arriba" title="Volver arriba">↑</button>
+		<script src="../volver-arriba.js"></script>
 	</body>
 </html>
