@@ -32,7 +32,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
-		<link rel="stylesheet" href="../style.css?v=17" />
+		<link rel="stylesheet" href="../style.css?v=18" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="../imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -137,12 +137,18 @@
 					<h2>Noticias destacadas</h2>
 					<ul>
 						<li>
-							<a href="post2.html">¿Cuánto tiempo pasamos en el celular?<br />Entrevista a una estudiante de Enfermería</a>
-							<img src="../imagenes/post2/uch.jpg" alt="Universidad de Ciencias y Humanidades" />
+							<!-- Toda la noticia (título + foto) es UN solo enlace -->
+							<a href="post2.html" class="noticia">
+								<span class="noticia-titulo">¿Cuánto tiempo pasamos en el celular?<br />Entrevista a una estudiante de Enfermería</span>
+								<img src="../imagenes/post2/uch.jpg" alt="Universidad de Ciencias y Humanidades" />
+							</a>
 						</li>
 						<li>
-							<a href="post1.html">El viaje que me cambió: <br />Un poco de mi historia</a>
-							<img src="../imagenes/post1/ronald.jpg" alt="Ronald, fundador de Enfócate, sobre un puente" />
+							<!-- Toda la noticia (título + foto) es UN solo enlace -->
+							<a href="post1.html" class="noticia">
+								<span class="noticia-titulo">El viaje que me cambió: <br />Un poco de mi historia</span>
+								<img src="../imagenes/post1/ronald.jpg" alt="Ronald, fundador de Enfócate, sobre un puente" />
+							</a>
 						</li>
 					</ul>
 				</aside>
