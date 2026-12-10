@@ -3,13 +3,20 @@
 // por eso lleva "posts/" delante.
 const posts = [
 	{ titulo: "El viaje que me cambió: Un poco de mi historia", archivo: "posts/post1.html" },
-	{ titulo: "Elon Musk: El empresario que anticipa el futuro", archivo: "posts/post2.html" },
+	{ titulo: "¿Cuánto tiempo pasamos en el celular? Entrevista a una estudiante de Enfermería", archivo: "posts/post2.html" },
 ];
 
 // 2. BUSCAR LOS ELEMENTOS DE LA PÁGINA
 const caja = document.getElementById("busqueda");
 const lista = document.getElementById("resultados");
 const mensaje = document.getElementById("sin-resultados");
+
+// 2b. ¿ESTAMOS DENTRO DE LA CARPETA "posts"?
+// Las rutas de la lista están escritas desde la carpeta principal ("posts/post1.html").
+// Pero si el lector está en posts/post2.html, esa ruta lo mandaría a "posts/posts/post1.html",
+// que no existe. Por eso, si la dirección de la página incluye "/posts/", le ponemos "../"
+// delante (subir una carpeta). Si no, no le ponemos nada ("").
+const prefijo = window.location.pathname.includes("/posts/") ? "../" : "";
 
 // 3. FUNCIÓN QUE DIBUJA LA LISTA
 function mostrarPosts(textoBuscado) {
@@ -22,7 +29,7 @@ function mostrarPosts(textoBuscado) {
 	encontrados.forEach(function (post) {
 		const li = document.createElement("li");
 		const enlace = document.createElement("a");
-		enlace.href = post.archivo;
+		enlace.href = prefijo + post.archivo; // ver el paso 2b
 		enlace.textContent = post.titulo;
 		li.appendChild(enlace);
 		lista.appendChild(li);

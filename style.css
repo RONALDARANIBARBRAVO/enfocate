@@ -18,6 +18,17 @@ body > header h1 {
 	margin: 0 auto 0 0; /* sin margen, salvo "auto" a la derecha: empuja el menú y el buscador hacia la derecha */
 }
 
+/* ENLACE DEL LOGO: el logo está dentro de un <a> que lleva al inicio */
+.logo-enlace {
+	display: block; /* el enlace mide justo lo que mide el logo */
+	border-radius: 6px; /* esquinas suaves para el contorno de abajo */
+}
+/* Contorno visible cuando llegas al logo con la tecla Tab (accesibilidad) */
+.logo-enlace:focus-visible {
+	outline: 2px solid #e0b34a;
+	outline-offset: 4px;
+}
+
 /* LOGO dentro del h1 del header (versión horizontal: escudo + nombre) */
 .logo {
 	display: block; /* quita el espacio extra que deja una imagen dentro de una línea de texto */

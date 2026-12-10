@@ -32,7 +32,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
-		<link rel="stylesheet" href="../style.css?v=15" />
+		<link rel="stylesheet" href="../style.css?v=16" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="../imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -55,14 +55,28 @@
 	<body>
 			<!--CABEZERA Y LOGO-->
 		<header>
-			<h1><img src="../imagenes/logo/logo-horizontal.svg" alt="Enfócate" class="logo" width="192" height="56" /></h1>
+			<!-- El logo es un ENLACE: al hacer clic te lleva al inicio -->
+			<h1>
+				<a href="../index.html" class="logo-enlace">
+					<img src="../imagenes/logo/logo-horizontal.svg" alt="Enfócate - ir al inicio" class="logo" width="192" height="56" />
+				</a>
+			</h1>
 
 			<nav aria-label="Navegación principal">
 				<ul>
 					<li><a href="../index.html">Inicio</a></li>
 					<li><a href="../blog.html">Blog</a></li>
+					<li><a href="../contacto.html">Contacto</a></li>
 				</ul>
 			</nav>
+
+			<!-- BUSCADOR: igual que en index, blog y contacto (lo hace funcionar script.js) -->
+			<section id="buscador">
+				<label for="busqueda">Buscar</label>
+				<input type="search" id="busqueda" placeholder="Escribe un título o tema..." />
+				<ul id="resultados"></ul>
+				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
+			</section>
 		</header>
 
 		<!--CONTENIDO PRINCIPAL (MAIIN)-->
@@ -149,6 +163,7 @@
 		</footer>
 		<!-- BOTÓN "VOLVER ARRIBA": empieza invisible; volver-arriba.js lo muestra al bajar -->
 		<button type="button" id="volver-arriba" class="volver-arriba" aria-label="Volver arriba" title="Volver arriba">↑</button>
+		<script src="../script.js?v=6"></script>
 		<script src="../volver-arriba.js"></script>
 	</body>
 </html>
