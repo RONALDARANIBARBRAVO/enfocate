@@ -211,7 +211,7 @@ main article img.grande {
 
 main article p {
 	font-size: 22px; /* JUSTO AQUI, LOS PIXELES */
-	line-height: 1.5; /*para que este compacto*/
+	line-height: 1.8; /* espacio entre líneas: 1.8 veces el tamaño de la letra (antes 1.5). Más aire = lectura más cómoda */
 }
 
 .galeria {
