@@ -1131,3 +1131,16 @@ body > header nav a.activo::after {
 		animation: none;
 	}
 }
+
+/* ===== FUENTES AL FINAL DE UN POST (post3) =====
+   Lista de enlaces a las noticias originales: letra un poco más pequeña que el texto,
+   pero fácil de leer y con espacio entre cada fuente. */
+.post .fuentes {
+	font-size: 0.95rem;
+	line-height: 1.6;
+	padding-left: 1.2em;
+}
+
+.post .fuentes li {
+	margin-bottom: 0.5em;
+}

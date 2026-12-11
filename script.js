@@ -4,6 +4,7 @@
 const posts = [
 	{ titulo: "El viaje que me cambió: Un poco de mi historia", archivo: "posts/post1.html" },
 	{ titulo: "¿Cuánto tiempo pasamos en el celular? Entrevista a una estudiante de Enfermería", archivo: "posts/post2.html" },
+	{ titulo: "Reino Unido prohibirá las redes sociales a menores de 16 años", archivo: "posts/post3.html" },
 ];
 
 // 2. BUSCAR LOS ELEMENTOS DE LA PÁGINA

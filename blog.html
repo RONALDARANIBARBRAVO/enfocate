@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=18" />
+		<link rel="stylesheet" href="style.css?v=19" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -95,12 +95,25 @@
 						<p>20 de noviembre de 2026</p>
 						<a href="posts/post2.html">Leer más →</a>
 					</article>
+
+					<article class="post tarjeta">
+						<h2><a href="posts/post3.html">Reino Unido prohibirá las redes sociales a menores de 16 años</a></h2>
+						<p>11 de diciembre de 2026</p>
+						<a href="posts/post3.html">Leer más →</a>
+					</article>
 				</main>
 
 				<!-- PANEL DERECHO: NOTICIAS -->
 				<aside aria-label="Noticias destacadas">
 					<h2>Noticias destacadas</h2>
 					<ul>
+						<li>
+							<!-- Toda la noticia (título + foto) es UN solo enlace -->
+							<a href="posts/post3.html" class="noticia">
+								<span class="noticia-titulo">Reino Unido prohibirá las redes<br />a menores de 16 años</span>
+								<img src="imagenes/post3/personas-usando-celular.jpg" alt="Jóvenes mirando sus celulares" />
+							</a>
+						</li>
 						<li>
 							<!-- Toda la noticia (título + foto) es UN solo enlace -->
 							<a href="posts/post2.html" class="noticia">
@@ -155,7 +168,7 @@
 			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
 		</footer>
 
-		<script src="script.js?v=6"></script>
+		<script src="script.js?v=7"></script>
 		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
 		<script src="animaciones.js?v=1"></script>
 	</body>
