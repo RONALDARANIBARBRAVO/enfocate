@@ -1,0 +1,215 @@
+<!doctype html>
+<!--
+	╔══════════════════════════════════════════════════════════════╗
+	║  PLANTILLA PARA UN POST NUEVO DE ENFÓCATE                    ║
+	╚══════════════════════════════════════════════════════════════╝
+
+	Esta página NO es un post: es un molde. No la borres ni la edites;
+	haz una COPIA cada vez que quieras escribir un post nuevo.
+
+	Solo tienes que cambiar lo que está marcado con ✏️ CAMBIA AQUÍ.
+	Todo lo demás (Analytics, favicon, menú, buscador, noticias, pie de
+	página, botón ↑ y scripts) ya está listo y es igual en todos los posts.
+
+	PASOS PARA PUBLICAR UN POST NUEVO
+	1. Duplica este archivo dentro de la carpeta "posts" y renómbralo,
+	   por ejemplo: post3.html
+	2. Crea la carpeta imagenes/post3/ y guarda ahí la foto del post.
+	3. En la copia, cambia todo lo que diga ✏️ CAMBIA AQUÍ.
+	4. BORRA la línea <meta name="robots" content="noindex" /> (abajo,
+	   en el head). Está solo para que Google no muestre esta plantilla.
+	5. BORRA este comentario grande (desde <!- - hasta - ->) si quieres.
+	6. script.js → agrega el post a la lista "posts" (al inicio del archivo),
+	   para que aparezca en el buscador:
+	   { titulo: "Título del post", archivo: "posts/post3.html" },
+	7. blog.html → copia una tarjeta <article class="post tarjeta"> y
+	   cambia título, fecha y los dos enlaces a posts/post3.html.
+	8. (Opcional) Noticias destacadas → si quieres que salga a la derecha,
+	   agrega la noticia en los 4 lugares donde está copiada:
+	   index.html, blog.html, posts/post1.html y posts/post2.html
+	   (y también en tu post nuevo). Recuerda: en posts las rutas llevan ../
+	9. sitemap.xml → agrega un bloque <url> con la dirección del post nuevo.
+-->
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- ⚠️ BORRA ESTA LÍNEA en tu post nuevo: solo evita que Google muestre la plantilla -->
+		<meta name="robots" content="noindex" />
+
+		<!-- ✏️ CAMBIA AQUÍ: título de la pestaña. Deja " | Enfócate" al final -->
+		<title>Título de tu post | Enfócate</title>
+
+		<!-- SEO: lo que Google muestra en sus resultados -->
+		<!-- ✏️ CAMBIA AQUÍ: resumen del post (corto, menos de ~150 caracteres) -->
+		<meta name="description" content="Resumen corto de tu post." />
+		<!-- ✏️ CAMBIA AQUÍ: cambia "post3.html" por el nombre de tu archivo -->
+		<link rel="canonical" href="https://enfocate.pe/posts/post3.html" />
+
+		<!-- OPEN GRAPH: vista previa al compartir en WhatsApp, Facebook, LinkedIn... -->
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="Enfócate" />
+		<meta property="og:locale" content="es_PE" />
+		<!-- ✏️ CAMBIA AQUÍ: título y resumen (pueden ser los mismos de arriba, sin " | Enfócate") -->
+		<meta property="og:title" content="Título de tu post" />
+		<meta property="og:description" content="Resumen corto de tu post." />
+		<!-- ✏️ CAMBIA AQUÍ: la misma dirección que pusiste en canonical -->
+		<meta property="og:url" content="https://enfocate.pe/posts/post3.html" />
+		<!-- ✏️ CAMBIA AQUÍ: la foto del post (las dos líneas llevan la misma dirección) -->
+		<meta property="og:image" content="https://enfocate.pe/imagenes/post3/foto.jpg" />
+		<meta property="og:image:secure_url" content="https://enfocate.pe/imagenes/post3/foto.jpg" />
+		<!-- ✏️ CAMBIA AQUÍ: "image/jpeg" si es .jpg, "image/png" si es .png -->
+		<meta property="og:image:type" content="image/jpeg" />
+		<!-- ✏️ CAMBIA AQUÍ: ancho y alto REALES de la foto en píxeles
+		     (en Windows: clic derecho en la foto → Propiedades → Detalles) -->
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<!-- ✏️ CAMBIA AQUÍ: describe la foto con palabras (para personas que no pueden verla) -->
+		<meta property="og:image:alt" content="Descripción de la foto" />
+
+		<!-- TWITTER / X: tarjeta grande con imagen -->
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<!-- TIPO DE LETRA DE TODA LA PÁGINA -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+
+		<link rel="stylesheet" href="../style.css?v=18" />
+		<!-- ICONO DE LA PESTAÑA (favicon) -->
+		<link rel="icon" href="../imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
+
+		<!-- GOOGLE ANALYTICS -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-E9CRWGMM7E"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'G-E9CRWGMM7E');
+		</script>
+	</head>
+
+	<body>
+		<!-- CABECERA: logo, menú y buscador (igual en todas las páginas, no lo cambies) -->
+		<header>
+			<!-- El logo es un ENLACE: al hacer clic te lleva al inicio -->
+			<h1>
+				<a href="../index.html" class="logo-enlace">
+					<img src="../imagenes/logo/logo-horizontal.svg" alt="Enfócate - ir al inicio" class="logo" width="192" height="56" />
+				</a>
+			</h1>
+
+			<nav aria-label="Navegación principal">
+				<ul>
+					<li><a href="../index.html">Inicio</a></li>
+					<li><a href="../blog.html">Blog</a></li>
+					<li><a href="../contacto.html">Contacto</a></li>
+				</ul>
+			</nav>
+
+			<!-- BUSCADOR: igual que en index, blog y contacto (lo hace funcionar script.js) -->
+			<section id="buscador">
+				<label for="busqueda">Buscar</label>
+				<input type="search" id="busqueda" placeholder="Escribe un título o tema..." />
+				<ul id="resultados"></ul>
+				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
+			</section>
+		</header>
+
+		<!-- CONTENIDO PRINCIPAL -->
+		<div class="fondo-contenido">
+			<!-- CONTENEDOR: pone el artículo (main) y las noticias (aside) lado a lado -->
+			<div class="contenedor contenedor-post">
+			<main>
+				<!-- ===== AQUÍ EMPIEZA EL POST ===== -->
+				<article class="post">
+					<a href="../index.html">← Volver al inicio</a>
+
+					<!-- ✏️ CAMBIA AQUÍ: título grande del post -->
+					<h2>Título de tu post</h2>
+					<!-- ✏️ CAMBIA AQUÍ: subtítulo (si no quieres subtítulo, borra esta línea) -->
+					<h3>Subtítulo de tu post</h3>
+
+					<!-- ✏️ CAMBIA AQUÍ: la fecha va DOS veces:
+					     - en datetime="AÑO-MES-DÍA" con números (para Google)
+					     - entre las etiquetas, en palabras (para el lector) -->
+					<p><time datetime="2026-12-11">11 de diciembre de 2026</time></p>
+
+					<!-- ✏️ CAMBIA AQUÍ: la foto principal del post.
+					     class="grande" la hace ocupar todo el ancho del artículo. -->
+					<img class="grande" src="../imagenes/post3/foto.jpg" alt="Descripción de la foto" />
+
+					<!-- ✏️ CAMBIA AQUÍ: el texto del post.
+					     Cada párrafo va entre <p> y </p> (¡no olvides cerrar con </p>!).
+					     Cada subtítulo va entre <h3> y </h3>.
+					     Copia y pega un bloque <h3> + <p> tantas veces como necesites. -->
+					<p>
+						Escribe aquí el primer párrafo de tu post.
+					</p>
+
+					<h3>Un subtítulo dentro del post</h3>
+					<p>
+						Escribe aquí otro párrafo.
+					</p>
+
+					<h3>Otro subtítulo</h3>
+					<p>
+						Y aquí otro más.
+					</p>
+					<!-- ✏️ FIN DEL TEXTO DEL POST -->
+
+					<br />
+
+					<a href="../index.html">← Volver al inicio</a>
+				</article>
+			</main>
+
+				<!-- PANEL DERECHO: NOTICIAS (el mismo de index.html, blog.html y los otros posts).
+				     La clase "lateral-post" lo hace "pegajoso" (sticky): acompaña al lector mientras baja.
+				     Si cambias estas noticias, cámbialas en TODAS las páginas que lo tienen. -->
+				<aside class="lateral-derecho lateral-post" aria-label="Noticias destacadas">
+					<h2>Noticias destacadas</h2>
+					<ul>
+						<li>
+							<!-- Toda la noticia (título + foto) es UN solo enlace -->
+							<a href="post2.html" class="noticia">
+								<span class="noticia-titulo">¿Cuánto tiempo pasamos en el celular?<br />Entrevista a una estudiante de Enfermería</span>
+								<img src="../imagenes/post2/uch.jpg" alt="Universidad de Ciencias y Humanidades" />
+							</a>
+						</li>
+						<li>
+							<!-- Toda la noticia (título + foto) es UN solo enlace -->
+							<a href="post1.html" class="noticia">
+								<span class="noticia-titulo">El viaje que me cambió: <br />Un poco de mi historia</span>
+								<img src="../imagenes/post1/ronald.jpg" alt="Ronald, fundador de Enfócate, sobre un puente" />
+							</a>
+						</li>
+					</ul>
+				</aside>
+			</div>
+		</div>
+
+		<!-- PIE DE PÁGINA (igual en todas las páginas, no lo cambies) -->
+		<footer>
+			<p>Enfócate</p>
+			<p>WhatsApp: +51 946 147 814 | Correo: aranibarbravoronald@gmail.com</p>
+			<nav aria-label="Enlaces del pie de página">
+				<a href="#">Términos y condiciones</a>
+				<a href="#">Política de privacidad</a>
+				<a href="#">Libro de Reclamaciones</a>
+			</nav>
+			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
+		</footer>
+
+		<!-- BOTÓN "VOLVER ARRIBA": empieza invisible; volver-arriba.js lo muestra al bajar -->
+		<button type="button" id="volver-arriba" class="volver-arriba" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+		<!-- SCRIPTS: buscador, botón ↑ y animaciones. Si un día sube la versión (?v=)
+		     en los otros posts, súbela aquí también. -->
+		<script src="../script.js?v=6"></script>
+		<script src="../volver-arriba.js"></script>
+		<script src="../animaciones.js?v=1"></script>
+	</body>
+</html>
