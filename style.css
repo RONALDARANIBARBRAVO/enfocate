@@ -151,6 +151,7 @@ body > header nav a:hover {
 		display: block;
 		width: 100%;
 		margin: 16px 0;
+		top: 0; /* en celular no la bajamos: así no se come el espacio de abajo y no queda pegada al texto */
 	}
 }
 aside ul {
