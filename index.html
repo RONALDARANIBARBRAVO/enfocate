@@ -34,7 +34,7 @@
 
 		<!--ENLACE AL ARCHIVO DE STYLE (CSS) -->
 
-		<link rel="stylesheet" href="style.css?v=22" />
+		<link rel="stylesheet" href="style.css?v=23" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -97,8 +97,10 @@
 
 				<!-- FRANJA "EL PROPÓSITO" -->
 				<section id="nosotros" class="proposito">
-					
-					
+					<!-- TEXTO DE LA FRANJA: va dentro de un <div> para que el banner de abajo
+					     pueda estirarse o encogerse y terminar a la altura de las noticias -->
+					<div class="proposito-texto">
+
 					<h2> Estudias, abres el libro y terminas en el celular.</h2>
 					<h3 class="subtitulo"> No necesitas más fuerza de voluntad. Necesitas un mejor plan</h3>
 
@@ -121,6 +123,16 @@
 						Creemos que el verdadero progreso no es un golpe de suerte, es armar una buena estrategia
 						que se ira ajustando en el camino.
 					</p>
+					</div>
+
+					<!-- BANNER MOTIVADOR: cielo de estrellas hecho solo con CSS (no usa imágenes).
+					     La frase es un <blockquote> (una cita) y la firma va en <cite>. -->
+					<figure class="banner-motivador">
+						<blockquote>
+							<p>“Tu espacio para una vida digital más sana”</p>
+						</blockquote>
+						<figcaption>El equipo de <cite>Enfócate</cite></figcaption>
+					</figure>
 
 
 									</section>
