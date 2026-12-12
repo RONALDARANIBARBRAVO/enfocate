@@ -1145,3 +1145,18 @@ body > header nav a.activo::after {
 .post .fuentes li {
 	margin-bottom: 0.5em;
 }
+
+/* ===== AUTOR Y FECHA DE CADA POST =====
+   Como en los diarios: más pequeño y en gris suave que el texto del artículo,
+   para que no compita con el título. El nombre del autor va en negrita (<strong>). */
+.post .autor-fecha {
+	font-size: 0.85rem; /* 0.85 veces el tamaño base (unos 14px), más pequeño que los párrafos (22px) */
+	color: #a8a8a8; /* gris suave: se lee bien sobre el fondo oscuro, pero destaca menos que el texto blanco */
+	line-height: 1.5;
+	margin-top: 0.5em;
+	margin-bottom: 1.5em; /* separación antes de la foto */
+}
+
+.post .autor-fecha strong {
+	color: #e6e6e6; /* el nombre, un poco más claro que el resto para que se note */
+}
