@@ -84,36 +84,21 @@ body > header nav a:hover {
 	border-left: 3px solid #333;
 }
 
-/* ===== INICIO: contador, calendario, "El propósito" y noticias en una CUADRÍCULA (grid) =====
+/* ===== INICIO: la presentación arriba y "Últimos artículos" abajo =====
    Solo se aplica en index.html (clase "contenedor-inicio"), así blog y contacto no cambian.
-   Imagina una tabla de 3 columnas y 2 filas:
-     fila 1:  contador   | calendario | noticias
-     fila 2:  propósito  | propósito  | noticias
-   Así "El propósito" ocupa el espacio vacío que quedaba debajo del calendario. */
+   Antes era una cuadrícula con las noticias a la derecha; ahora el inicio ya no tiene
+   aside, así que todo va en UNA sola columna, a todo el ancho:
+     fila 1:  presentación (título, imagen, texto y banner del lema)
+     fila 2:  últimos artículos (3 tarjetas grandes) */
 .contenedor-inicio {
-	display: grid; /* cambia el "flex" de .contenedor por una cuadrícula */
-	grid-template-columns: auto minmax(0, 1fr) auto; /* columna izquierda y derecha a su medida, la del centro toma el resto */
-	grid-template-areas:
-		"contador  calendario noticias"
-		"proposito proposito  noticias"; /* nombres de cada zona de la cuadrícula */
-	grid-template-rows: auto 1fr; /* la fila 1 mide lo que el contador o el calendario; la franja toma el resto */
-	column-gap: 30px; /* mismo espacio entre columnas que antes */
-	row-gap: 0; /* sin hueco entre filas, así la línea gris de la izquierda no se corta */
+	display: block; /* cambia el "flex" de .contenedor: los bloques van uno debajo del otro */
 }
 
-/* Le decimos a cada bloque en qué zona de la cuadrícula va */
-.contenedor-inicio .lateral-izquierdo {
-	grid-area: contador;
-}
-.contenedor-inicio main {
-	grid-area: calendario;
-}
+/* Sin el aside, la línea gris de la izquierda quedaba "colgando": la quitamos
+   y alineamos el texto con la sección de abajo (relleno 0 a los lados) */
 .contenedor-inicio .proposito {
-	grid-area: proposito;
-	align-self: stretch; /* la franja se estira hasta abajo, así su línea gris llega igual de lejos que la de noticias */
-}
-.contenedor-inicio .lateral-derecho {
-	grid-area: noticias;
+	border-left: none;
+	padding: 5px 0 0;
 }
 
 /* ===== FRANJA "EL PROPÓSITO" ===== */
@@ -695,18 +680,6 @@ body {
 		padding-top: 0;
 	}
 
-	/* Inicio: la cuadrícula pasa a UNA sola columna, en este orden:
-	   contador, calendario, propósito y noticias (uno debajo del otro) */
-	.contenedor-inicio {
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas:
-			"contador"
-			"calendario"
-			"proposito"
-			"noticias";
-		row-gap: 20px;
-	}
-
 	/* La franja del propósito: sin línea lateral (igual que los paneles en celular) */
 	.proposito {
 		border-left: none;
@@ -1209,9 +1182,7 @@ body > header nav a.activo::after {
    Un cielo nocturno con estrellas y una nebulosa, hecho SOLO con CSS:
    no hay ninguna imagen, así la página carga rápido.
    ===================================================================== */
-/* PASO 1: la franja se vuelve una COLUMNA flexible (texto arriba, banner abajo).
-   Como la franja ya mide lo mismo que la columna de noticias (se estira en la cuadrícula),
-   el banner puede usar justo el espacio que sobra y terminar donde termina el aside. */
+/* PASO 1: la franja es una COLUMNA (texto arriba, banner abajo). */
 .contenedor-inicio .proposito {
 	display: flex;
 	flex-direction: column;
@@ -1224,12 +1195,14 @@ body > header nav a.activo::after {
 }
 
 .banner-motivador {
-	flex: 1; /* PASO 2: el banner toma TODO el alto que sobra en la franja, ni más ni menos */
+	/* PASO 2: antes el banner se estiraba (flex: 1) para terminar a la altura de las noticias.
+	   Ya no hay noticias al lado, así que le damos un ALTO FIJO más bajito: queda "recortado". */
+	height: 240px; /* alto total del banner en computadora (incluye el relleno) */
+	box-sizing: border-box; /* el padding se cuenta DENTRO de los 240px, no se suma */
 	position: relative; /* las capas de estrellas (::before y ::after) se ubican respecto a este bloque */
 	overflow: hidden; /* lo que se salga del recuadro no se ve */
-	margin: 30px 0 0; /* aire arriba para separarlo del texto; abajo nada, así termina a la altura de "Ver todos los artículos" */
+	margin: 30px 0 0; /* aire arriba para separarlo del texto */
 	padding: 40px 30px; /* espacio interno: la frase no toca los bordes */
-	min-height: 160px; /* PASO 3: nunca más bajito que esto (más el relleno = unos 240px), aunque las noticias sean cortas */
 	display: flex; /* flex + column + center = frase y firma centradas en el medio */
 	flex-direction: column;
 	justify-content: center;
@@ -1314,8 +1287,8 @@ body > header nav a.activo::after {
 /* En celular: menos relleno y menos alto */
 @media (max-width: 600px) {
 	.banner-motivador {
-		padding: 50px 20px;
-		min-height: 140px;
+		height: 170px; /* en celular, todavía más bajito */
+		padding: 20px;
 		margin-top: 30px;
 	}
 }
@@ -1350,4 +1323,117 @@ body > header nav a.activo::after {
 		margin: 20px auto;
 		padding: 0;
 	}
+}
+
+/* =====================================================================
+   ÚLTIMOS ARTÍCULOS (solo en index.html, debajo de la presentación)
+   Reemplaza al aside "Noticias destacadas" del inicio: los 3 posts más
+   recientes en tarjetas grandes (foto, título, fecha, resumen y "Leer más").
+   Usa la clase "tarjeta" del blog, así se levanta al pasar el mouse y
+   aparece suave al bajar (animaciones.js), sin escribir nada nuevo para eso.
+   ===================================================================== */
+.ultimos-articulos {
+	margin-top: 40px; /* aire para separarla del banner del lema */
+	padding-top: 20px;
+	border-top: 3px solid #333; /* misma línea gris que separa las otras secciones */
+}
+
+/* Fila del título: "Últimos artículos" a la izquierda y "Ver todos" a la derecha */
+.ultimos-cabecera {
+	display: flex;
+	justify-content: space-between; /* uno a cada extremo */
+	align-items: baseline; /* alinea las dos letras por su línea de base */
+	flex-wrap: wrap; /* en celular, si no caben, "Ver todos" baja a otra línea */
+	gap: 8px 20px;
+	margin-bottom: 20px;
+}
+
+.ultimos-cabecera h2 {
+	margin: 0;
+}
+
+/* LA CUADRÍCULA DE TARJETAS:
+   repeat(auto-fit, minmax(280px, 1fr)) significa "mete todas las columnas que quepan,
+   cada una de mínimo 280px". En PC caben 3; en tablet 2; en celular 1.
+   ¡Sin escribir ningún @media! */
+.ultimos-grilla {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 24px;
+}
+
+/* Cada tarjeta: la foto pega con los bordes, por eso quitamos el relleno de .tarjeta
+   y se lo ponemos solo al texto (.articulo-cuerpo) */
+.articulo {
+	padding: 0;
+	margin-bottom: 0; /* la separación la pone el "gap" de la cuadrícula */
+	overflow: hidden; /* la foto respeta las esquinas redondeadas de la tarjeta */
+	display: flex; /* foto arriba y texto abajo, en columna */
+	flex-direction: column;
+}
+
+.articulo-foto img {
+	display: block; /* quita el espacio extra debajo de la imagen */
+	width: 100%;
+	aspect-ratio: 16 / 10; /* todas las fotos con la MISMA forma, aunque los archivos sean distintos */
+	object-fit: cover; /* recorta la foto para llenar ese espacio sin deformarla */
+	transition: filter 0.4s ease;
+}
+
+/* Al pasar el mouse por la tarjeta, la foto se aclara un poco (igual que en las noticias) */
+.articulo:hover .articulo-foto img {
+	filter: brightness(1.15);
+}
+
+.articulo-cuerpo {
+	padding: 16px 20px 20px;
+	display: flex;
+	flex-direction: column;
+	flex: 1; /* el cuerpo ocupa el resto del alto: así los "Leer más" quedan todos abajo, alineados */
+}
+
+.articulo-cuerpo h3 {
+	margin: 0 0 6px;
+	font-size: 1.2rem;
+	line-height: 1.4;
+}
+
+.articulo-cuerpo h3 a {
+	color: white;
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+
+.articulo:hover h3 a {
+	color: #e0b34a; /* título dorado al pasar el mouse */
+}
+
+/* Fecha: pequeña y gris, como .autor-fecha de los posts */
+.articulo-fecha {
+	margin: 0 0 10px;
+	font-size: 0.85rem;
+	color: #a8a8a8;
+}
+
+.articulo-resumen {
+	margin: 0 0 16px;
+	line-height: 1.6;
+	color: #dcdcdc;
+}
+
+/* "Leer más →" y "Ver todos los artículos →" en dorado */
+.articulo-leer,
+.ultimos-cabecera .ver-todos {
+	color: #e0b34a;
+	text-decoration: none;
+}
+
+.articulo-leer {
+	margin-top: auto; /* lo empuja al fondo de la tarjeta */
+	font-weight: 700;
+}
+
+.articulo-leer:hover,
+.ultimos-cabecera .ver-todos:hover {
+	text-decoration: underline;
 }
