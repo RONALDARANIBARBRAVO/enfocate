@@ -885,7 +885,7 @@ body {
 	width: 90px;
 }
 
-/* 2) "El propósito": la mascota celebrando flota a la derecha del texto */
+/* 2) "El propósito" (nosotros.html): la mascota celebrando flota a la derecha del texto */
 .mascota-proposito {
 	float: right; /* el texto la rodea por la izquierda */
 	width: 130px;
@@ -1177,7 +1177,7 @@ body > header nav a.activo::after {
 }
 
 /* =====================================================================
-   BANNER MOTIVADOR DEL INICIO (index.html, debajo de "EL PROPÓSITO")
+   BANNER MOTIVADOR DEL INICIO (index.html, debajo del texto de Tristan Harris)
    Un cielo nocturno con estrellas y una nebulosa, hecho SOLO con CSS:
    no hay ninguna imagen, así la página carga rápido.
    ===================================================================== */
@@ -1297,5 +1297,29 @@ body > header nav a.activo::after {
 	.banner-motivador::after {
 		animation: none;
 		opacity: 0.8;
+	}
+}
+
+/* =====================================================================
+   PÁGINA NOSOTROS (nosotros.html): la sección "EL PROPÓSITO"
+   Sin aside de noticias: es una página corta sobre quiénes somos,
+   así el lector se concentra solo en el texto (igual que en Contacto).
+   ===================================================================== */
+.nosotros {
+	max-width: 800px; /* que las líneas no sean demasiado largas */
+	margin: 40px auto; /* centrado, con aire arriba y abajo */
+	padding: 0 20px;
+	display: flow-root; /* la caja crece hasta cubrir a la mascota (que flota a la derecha) */
+}
+
+.nosotros p {
+	line-height: 1.8; /* mismo interlineado que los artículos */
+}
+
+/* En celular: menos aire arriba y abajo */
+@media (max-width: 600px) {
+	.nosotros {
+		margin: 20px auto;
+		padding: 0;
 	}
 }
