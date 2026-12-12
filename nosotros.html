@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Nosotros | Enfócate</title>
+
+		<!-- SEO: lo que Google muestra en sus resultados -->
+		<meta name="description" content="Conoce el propósito de Enfócate y cómo te acompañamos hacia una vida digital más sana." />
+		<link rel="canonical" href="https://enfocate.pe/nosotros.html" />
+
+		<!-- OPEN GRAPH: vista previa al compartir en WhatsApp, Facebook, LinkedIn... -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Enfócate" />
+		<meta property="og:locale" content="es_PE" />
+		<meta property="og:title" content="Nosotros | Enfócate" />
+		<meta property="og:description" content="Conoce el propósito de Enfócate y cómo te acompañamos hacia una vida digital más sana." />
+		<meta property="og:url" content="https://enfocate.pe/nosotros.html" />
+		<meta property="og:image" content="https://enfocate.pe/imagenes/logo/compartir-1200x630.jpg?v=2" />
+		<meta property="og:image:secure_url" content="https://enfocate.pe/imagenes/logo/compartir-1200x630.jpg?v=2" />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Logo de Enfócate: escudo dorado con la letra E" />
+
+		<!-- TWITTER / X: tarjeta grande con imagen -->
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<!-- TIPO DE LETRA DE TODA LA PÁGINA -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+
+		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
+		<link rel="stylesheet" href="style.css?v=25" />
+		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
+		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
+
+		<!-- GOOGLE ANALYTICS -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-E9CRWGMM7E"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'G-E9CRWGMM7E');
+		</script>
+	</head>
+
+	<body>
+		<!-- CABECERA -->
+		<header>
+			<!-- El logo es un ENLACE: al hacer clic te lleva al inicio -->
+			<h1>
+				<a href="index.html" class="logo-enlace">
+					<img src="imagenes/logo/logo-horizontal.svg" alt="Enfócate - ir al inicio" class="logo" width="192" height="56" />
+				</a>
+			</h1>
+
+			<nav aria-label="Navegación principal">
+				<ul>
+					<li><a href="index.html">Inicio</a></li>
+					<li><a href="blog.html">Blog</a></li>
+					<li><a href="nosotros.html" class="activo">Nosotros</a></li>
+					<li><a href="contacto.html">Contacto</a></li>
+				</ul>
+			</nav>
+
+			<section id="buscador">
+				<label for="busqueda">Buscar</label>
+				<input type="search" id="busqueda" placeholder="Escribe un título o tema..." />
+				<ul id="resultados"></ul>
+				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
+			</section>
+		</header>
+
+		<!-- CONTENIDO PRINCIPAL -->
+		<div class="fondo-contenido">
+			<div class="contenedor">
+				<main>
+					<!-- NOSOTROS: la sección "EL PROPÓSITO" que antes estaba en el inicio (index.html) -->
+					<section class="nosotros">
+						<h2>EL PROPÓSITO</h2>
+						<!-- MASCOTA: el escudo celebrando, flota a la derecha del texto -->
+						<img src="imagenes/mascota/escudo3-celebrando.svg" alt="" class="mascota mascota-proposito" width="130" height="136" />
+						<p>
+							Enfócate es un espacio para dejar atrás los malos hábitos, asumir un compromiso diario y reconstruirte hacia una vida digital más sana.
+						</p>
+						<p>
+							Creemos que el verdadero progreso no es un golpe de suerte, es armar una buena estrategia
+							que se irá ajustando en el camino.
+						</p>
+					</section>
+				</main>
+			</div>
+		</div>
+
+		<!-- FRANJA DE APOYO (prueba social): quién respalda a Enfócate -->
+		<section class="respaldo" aria-label="Instituciones que nos apoyan">
+			<h2 class="respaldo-titulo">Con el apoyo de</h2>
+			<div class="respaldo-logos">
+				<!-- El logo es un ENLACE: al hacer clic abre la web oficial de la UCH en una pestaña nueva -->
+				<a
+					href="https://www.uch.edu.pe/"
+					target="_blank"
+					rel="noopener"
+					class="respaldo-enlace"
+					title="Universidad de Ciencias y Humanidades"
+				>
+					<img
+						src="imagenes/respaldo/logo-uch.jpg"
+						alt="Universidad de Ciencias y Humanidades (abre su web oficial)"
+						class="respaldo-logo"
+						width="300"
+						height="300"
+					/>
+				</a>
+			</div>
+		</section>
+
+		<!-- PIE DE PÁGINA -->
+		<footer>
+			<p>Enfócate</p>
+			<p>WhatsApp: +51 946 147 814 | Correo: aranibarbravoronald@gmail.com</p>
+			<nav aria-label="Enlaces del pie de página">
+				<a href="#">Términos y condiciones</a>
+				<a href="#">Política de privacidad</a>
+				<a href="#">Libro de Reclamaciones</a>
+			</nav>
+			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
+		</footer>
+
+		<script src="script.js?v=8"></script>
+		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
+		<script src="animaciones.js?v=1"></script>
+	</body>
+</html>
