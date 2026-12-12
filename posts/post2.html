@@ -32,7 +32,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
-		<link rel="stylesheet" href="../style.css?v=21" />
+		<link rel="stylesheet" href="../style.css?v=22" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="../imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -136,6 +136,7 @@
 				     Si cambias estas noticias, cámbialas también en index.html y blog.html. -->
 				<aside class="lateral-derecho lateral-post" aria-label="Noticias destacadas">
 					<h2>Noticias destacadas</h2>
+					<!-- Solo las 3 noticias MÁS RECIENTES. Post nuevo: agrégalo ARRIBA y borra el último <li> -->
 					<ul>
 						<li>
 							<!-- Toda la noticia (título + foto) es UN solo enlace -->
@@ -158,14 +159,9 @@
 								<img src="../imagenes/post2/uch.jpg" alt="Universidad de Ciencias y Humanidades" />
 							</a>
 						</li>
-						<li>
-							<!-- Toda la noticia (título + foto) es UN solo enlace -->
-							<a href="post1.html" class="noticia">
-								<span class="noticia-titulo">El viaje que me cambió: <br />Un poco de mi historia</span>
-								<img src="../imagenes/post1/ronald.jpg" alt="Ronald, fundador de Enfócate, sobre un puente" />
-							</a>
-						</li>
 					</ul>
+					<!-- Enlace al blog, donde están TODOS los artículos -->
+					<a href="../blog.html" class="ver-todos">Ver todos los artículos →</a>
 				</aside>
 			</div>
 		</div>

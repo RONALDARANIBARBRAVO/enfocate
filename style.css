@@ -200,6 +200,21 @@ aside a {
 	outline-offset: 4px;
 }
 
+/* ENLACE "VER TODOS LOS ARTÍCULOS →" al final de Noticias destacadas.
+   El aside solo muestra 3 noticias; este enlace lleva al blog con la lista completa. */
+aside a.ver-todos {
+	display: inline-block; /* así respeta el margin de arriba */
+	margin-top: 8px; /* un poco de aire después de la última noticia */
+	font-weight: 700;
+	color: #e0b34a; /* dorado de la marca: se ve que es un enlace */
+	transition: color 0.3s ease;
+}
+aside a.ver-todos:hover,
+aside a.ver-todos:focus-visible {
+	color: white; /* al pasar el mouse cambia a blanco (lo contrario de las noticias) */
+	text-decoration: underline;
+}
+
 main a {
 	color: white; /* color de los títulos y "Leer más" */
 	text-decoration: none; /* quita el subrayado (opcional) */
