@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=25" />
+		<link rel="stylesheet" href="style.css?v=26" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -67,7 +67,15 @@
 			</nav>
 
 			<section id="buscador">
-				<label for="busqueda">Buscar</label>
+				<label for="busqueda" class="lupa">
+					<!-- Ícono de lupa dibujado con SVG (aria-hidden: los lectores de pantalla lo ignoran) -->
+					<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+						<circle cx="10.5" cy="10.5" r="6.5" />
+						<line x1="15.5" y1="15.5" x2="21" y2="21" />
+					</svg>
+					<!-- La palabra sigue aquí para lectores de pantalla, pero no se ve -->
+					<span class="solo-lectores">Buscar</span>
+				</label>
 				<input type="search" id="busqueda" placeholder="Escribe un título o tema..." />
 				<ul id="resultados"></ul>
 				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
