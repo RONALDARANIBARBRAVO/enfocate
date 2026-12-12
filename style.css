@@ -1181,13 +1181,27 @@ body > header nav a.activo::after {
    Un cielo nocturno con estrellas y una nebulosa, hecho SOLO con CSS:
    no hay ninguna imagen, así la página carga rápido.
    ===================================================================== */
+/* PASO 1: la franja se vuelve una COLUMNA flexible (texto arriba, banner abajo).
+   Como la franja ya mide lo mismo que la columna de noticias (se estira en la cuadrícula),
+   el banner puede usar justo el espacio que sobra y terminar donde termina el aside. */
+.contenedor-inicio .proposito {
+	display: flex;
+	flex-direction: column;
+}
+
+/* El texto va en su propia caja. "flow-root" hace que la caja crezca hasta cubrir
+   a la mascota y a la foto (que flotan), en vez de dejarlas "colgando" afuera. */
+.proposito-texto {
+	display: flow-root;
+}
+
 .banner-motivador {
-	clear: both; /* empieza DEBAJO de la mascota (que flota a la derecha) */
+	flex: 1; /* PASO 2: el banner toma TODO el alto que sobra en la franja, ni más ni menos */
 	position: relative; /* las capas de estrellas (::before y ::after) se ubican respecto a este bloque */
 	overflow: hidden; /* lo que se salga del recuadro no se ve */
-	margin: 40px 0 10px; /* aire arriba para separarlo del texto */
-	padding: 70px 30px; /* espacio interno: la frase no toca los bordes */
-	min-height: 300px;
+	margin: 30px 0 0; /* aire arriba para separarlo del texto; abajo nada, así termina a la altura de "Ver todos los artículos" */
+	padding: 40px 30px; /* espacio interno: la frase no toca los bordes */
+	min-height: 160px; /* PASO 3: nunca más bajito que esto (más el relleno = unos 240px), aunque las noticias sean cortas */
 	display: flex; /* flex + column + center = frase y firma centradas en el medio */
 	flex-direction: column;
 	justify-content: center;
@@ -1292,7 +1306,7 @@ body > header nav a.activo::after {
 @media (max-width: 600px) {
 	.banner-motivador {
 		padding: 50px 20px;
-		min-height: 220px;
+		min-height: 140px;
 		margin-top: 30px;
 	}
 }
