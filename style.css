@@ -1175,3 +1175,132 @@ body > header nav a.activo::after {
 .post .autor-fecha strong {
 	color: #e6e6e6; /* el nombre, un poco más claro que el resto para que se note */
 }
+
+/* =====================================================================
+   BANNER MOTIVADOR DEL INICIO (index.html, debajo de "EL PROPÓSITO")
+   Un cielo nocturno con estrellas y una nebulosa, hecho SOLO con CSS:
+   no hay ninguna imagen, así la página carga rápido.
+   ===================================================================== */
+.banner-motivador {
+	clear: both; /* empieza DEBAJO de la mascota (que flota a la derecha) */
+	position: relative; /* las capas de estrellas (::before y ::after) se ubican respecto a este bloque */
+	overflow: hidden; /* lo que se salga del recuadro no se ve */
+	margin: 40px 0 10px; /* aire arriba para separarlo del texto */
+	padding: 70px 30px; /* espacio interno: la frase no toca los bordes */
+	min-height: 300px;
+	display: flex; /* flex + column + center = frase y firma centradas en el medio */
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	border-radius: 12px;
+	border: 1px solid rgba(224, 179, 74, 0.35); /* borde dorado muy suave */
+
+	/* FONDO: varias "manchas" de color difuminadas (radial-gradient) una encima de otra.
+	   La primera de la lista queda arriba de todo. */
+	background:
+		/* polvo de estrellas: puntitos MUY pequeños repetidos en dos patrones de distinto tamaño
+		   (137px y 211px) para que no se note que se repiten */
+		radial-gradient(1px 1px at 10px 20px, rgba(255, 255, 255, 0.7), transparent) 0 0 / 137px 137px,
+		radial-gradient(1px 1px at 70px 95px, rgba(255, 255, 255, 0.5), transparent) 0 0 / 137px 137px,
+		radial-gradient(1px 1px at 120px 40px, rgba(255, 255, 255, 0.6), transparent) 0 0 / 137px 137px,
+		radial-gradient(1px 1px at 40px 150px, rgba(255, 255, 255, 0.6), transparent) 0 0 / 211px 211px,
+		radial-gradient(1px 1px at 180px 70px, rgba(255, 255, 255, 0.5), transparent) 0 0 / 211px 211px,
+		radial-gradient(ellipse at 20% 25%, rgba(94, 160, 220, 0.55), transparent 55%), /* nube celeste arriba a la izquierda */
+		radial-gradient(ellipse at 80% 70%, rgba(120, 80, 170, 0.45), transparent 55%), /* nube morada abajo a la derecha */
+		radial-gradient(ellipse at 60% 15%, rgba(224, 179, 74, 0.18), transparent 45%), /* brillo dorado (color de la marca) */
+		linear-gradient(135deg, #2f4a6b 0%, #142236 50%, #0a1220 100%); /* base: del azul del header a casi negro */
+}
+
+/* CAPA 1 DE ESTRELLAS: puntitos pequeños repetidos como un patrón.
+   Cada radial-gradient dibuja UN punto; background-size hace que el patrón se repita. */
+.banner-motivador::before,
+.banner-motivador::after {
+	content: ""; /* obligatorio para que el pseudo-elemento exista */
+	position: absolute;
+	inset: 0; /* ocupa todo el banner (arriba, derecha, abajo e izquierda = 0) */
+	pointer-events: none; /* no estorba al seleccionar el texto */
+}
+
+.banner-motivador::before {
+	background-image:
+		radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+		radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+		radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
+		radial-gradient(1px 1px at 230px 170px, #dfe8ff, transparent),
+		radial-gradient(1px 1px at 50px 190px, #fff, transparent),
+		radial-gradient(1.5px 1.5px at 130px 220px, #ffe9b0, transparent), /* estrella dorada */
+		radial-gradient(1px 1px at 200px 10px, #fff, transparent);
+	background-size: 250px 250px; /* el patrón de 7 estrellas se repite cada 250px */
+	opacity: 0.8;
+}
+
+/* CAPA 2: estrellas más grandes y menos, que "titilan" (brillan y se apagan) */
+.banner-motivador::after {
+	background-image:
+		radial-gradient(2px 2px at 70px 80px, #fff, transparent),
+		radial-gradient(2.5px 2.5px at 300px 40px, #fff, transparent),
+		radial-gradient(2px 2px at 220px 260px, #ffe9b0, transparent),
+		radial-gradient(2px 2px at 360px 200px, #dfe8ff, transparent);
+	background-size: 400px 320px;
+	animation: titilar 4s ease-in-out infinite alternate; /* va y vuelve sin parar */
+}
+
+@keyframes titilar {
+	from {
+		opacity: 0.3;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+/* La frase y la firma van por ENCIMA de las estrellas (z-index mayor) */
+.banner-motivador blockquote,
+.banner-motivador figcaption {
+	position: relative;
+	z-index: 1;
+	margin: 0;
+}
+
+/* LA FRASE: grande, blanca y en negrita */
+.banner-motivador blockquote p {
+	font-size: clamp(1.5rem, 3.2vw, 2.6rem); /* mínimo 1.5rem en celular, crece con la pantalla, máximo 2.6rem */
+	font-weight: 700;
+	line-height: 1.35;
+	color: #fff;
+	max-width: 22ch; /* unas 22 letras por línea: la frase se parte en 2-3 líneas bonitas */
+	margin: 0 auto;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); /* sombra suave para que se lea sobre las nubes claras */
+	text-wrap: balance; /* reparte las palabras parejo entre las líneas (navegadores nuevos) */
+}
+
+/* LA FIRMA: pequeña y en el dorado de la marca */
+.banner-motivador figcaption {
+	margin-top: 24px;
+	font-size: 1rem;
+	color: #e0b34a;
+	letter-spacing: 0.03em;
+}
+
+.banner-motivador cite {
+	font-style: normal; /* <cite> sale en cursiva por defecto; aquí la queremos normal */
+	font-weight: 700;
+}
+
+/* En celular: menos relleno y menos alto */
+@media (max-width: 600px) {
+	.banner-motivador {
+		padding: 50px 20px;
+		min-height: 220px;
+		margin-top: 30px;
+	}
+}
+
+/* Si la persona activó "reducir movimiento", las estrellas no titilan */
+@media (prefers-reduced-motion: reduce) {
+	.banner-motivador::after {
+		animation: none;
+		opacity: 0.8;
+	}
+}
