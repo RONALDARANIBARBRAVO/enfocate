@@ -591,7 +591,7 @@ body {
 /* ===== BUSCADOR ===== */
 #buscador {
 	position: relative; /* sirve de "punto de referencia" para la lista de resultados */
-	display: flex; /* pone "Buscar" y la caja en la misma línea */
+	display: flex; /* pone la lupa y la caja en la misma línea */
 	align-items: center;
 	gap: 8px;
 }
@@ -630,6 +630,34 @@ body {
 	max-width: 100%; /* la caja de búsqueda nunca será más ancha que la pantalla */
 	padding: 6px 10px;
 	font-family: inherit;
+}
+
+/* ÍCONO DE LUPA: reemplaza a la palabra "Buscar" junto a la caja */
+.lupa {
+	display: flex; /* centra el dibujo dentro de la etiqueta */
+	color: #e0b34a; /* dorado de la marca; el SVG toma este color con "currentColor" */
+	cursor: pointer; /* manito al pasar el mouse: al hacer clic se activa la caja */
+}
+.lupa svg {
+	fill: none; /* el círculo va hueco, solo con borde */
+	stroke: currentColor; /* las líneas usan el color de .lupa (dorado) */
+	stroke-width: 2.5; /* grosor de las líneas */
+	stroke-linecap: round; /* puntas redondeadas en el mango */
+}
+
+/* TEXTO SOLO PARA LECTORES DE PANTALLA:
+   está en la página (lo leen las personas ciegas con su lector),
+   pero se reduce a 1 píxel invisible para que no se vea. */
+.solo-lectores {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }
 
 /* =====================================================================
