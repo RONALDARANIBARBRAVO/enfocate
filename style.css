@@ -1269,16 +1269,10 @@ body > header nav a.activo::after {
 	}
 }
 
-/* La frase y la firma van por ENCIMA de las estrellas (z-index mayor) */
-.banner-motivador blockquote,
-.banner-motivador figcaption {
+/* EL LEMA: grande, blanco y en negrita, por ENCIMA de las estrellas (z-index mayor) */
+.banner-motivador .banner-lema {
 	position: relative;
 	z-index: 1;
-	margin: 0;
-}
-
-/* LA FRASE: grande, blanca y en negrita */
-.banner-motivador blockquote p {
 	font-size: clamp(1.5rem, 3.2vw, 2.6rem); /* mínimo 1.5rem en celular, crece con la pantalla, máximo 2.6rem */
 	font-weight: 700;
 	line-height: 1.35;
@@ -1287,19 +1281,6 @@ body > header nav a.activo::after {
 	margin: 0 auto;
 	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); /* sombra suave para que se lea sobre las nubes claras */
 	text-wrap: balance; /* reparte las palabras parejo entre las líneas (navegadores nuevos) */
-}
-
-/* LA FIRMA: pequeña y en el dorado de la marca */
-.banner-motivador figcaption {
-	margin-top: 24px;
-	font-size: 1rem;
-	color: #e0b34a;
-	letter-spacing: 0.03em;
-}
-
-.banner-motivador cite {
-	font-style: normal; /* <cite> sale en cursiva por defecto; aquí la queremos normal */
-	font-weight: 700;
 }
 
 /* En celular: menos relleno y menos alto */
