@@ -1437,3 +1437,91 @@ body > header nav a.activo::after {
 .ultimos-cabecera .ver-todos:hover {
 	text-decoration: underline;
 }
+
+/* =====================================================================
+   DATOS QUE IMPACTAN (index.html, debajo de los párrafos de Tristan Harris)
+   3 tarjetas con número grande en dorado, ícono y fuente pequeña.
+   "display: grid" hace que la lista se acomode AL LADO de la foto que flota,
+   sin meterse debajo de ella.
+   ===================================================================== */
+.datos-impacto {
+	list-style: none;
+	padding: 0;
+	margin: 20px 0 0;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+	gap: 14px;
+}
+
+.dato {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 18px 16px 14px;
+	border-radius: 12px;
+	border: 1px solid rgba(224, 179, 74, 0.35); /* mismo borde dorado suave del banner */
+	background: linear-gradient(160deg, #22344d 0%, #141f2f 100%); /* azul de la marca a casi negro */
+}
+
+.dato-icono {
+	width: 30px;
+	height: 30px;
+	fill: none;
+	stroke: #e0b34a; /* dorado de la marca */
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.dato-numero {
+	font-size: 1.6rem;
+	line-height: 1.2;
+	color: #e0b34a;
+}
+
+.dato-texto {
+	font-size: 0.9rem;
+	line-height: 1.45;
+	color: #e6e6e6;
+	flex: 1; /* empuja la fuente hacia abajo: las 3 fuentes quedan alineadas */
+}
+
+.dato-fuente {
+	font-size: 0.72rem;
+	color: #9fb3c8;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.dato-fuente:hover,
+.dato-fuente:focus-visible {
+	color: #e0b34a;
+}
+
+/* Tablet: si el espacio al lado de la foto es angosto, las tarjetas pasan a 1 columna */
+@media (max-width: 1000px) and (min-width: 601px) {
+	.datos-impacto {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Celular: una tarjeta debajo de otra, con el ícono a la izquierda */
+@media (max-width: 600px) {
+	.datos-impacto {
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+	.dato {
+		display: grid;
+		grid-template-columns: 34px 1fr;
+		column-gap: 12px;
+		row-gap: 2px;
+		padding: 14px;
+	}
+	.dato-icono {
+		grid-row: span 3; /* el ícono ocupa la altura de las 3 líneas */
+		align-self: start;
+	}
+	.dato-numero {
+		font-size: 1.35rem;
+	}
+}
