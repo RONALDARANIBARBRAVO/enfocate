@@ -1643,6 +1643,12 @@ main .entrada-foto img {
 	transition: filter 0.4s ease;
 }
 
+/* En el blog la tarjeta sube y su sombra crece al pasar el mouse, pero el borde
+   NO se pone dorado: se queda gris como siempre */
+.entrada.tarjeta:hover {
+	border-color: #333;
+}
+
 /* Al pasar el mouse por la tarjeta, la foto se aclara un 15% (igual que en el inicio) */
 .entrada:hover .entrada-foto img {
 	filter: brightness(1.15);
