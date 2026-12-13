@@ -1583,3 +1583,229 @@ body > header nav a.activo::after {
 		grid-template-columns: repeat(3, 1fr);
 	}
 }
+
+/* =====================================================================
+   BLOG EN LISTA (blog.html): una fila por artículo
+   Imagen a la izquierda; a la derecha la fecha en dorado, el título
+   grande, un resumen corto y "Leer más".
+   Cada artículo es una tarjeta que se levanta al pasar el mouse.
+   En celular la imagen va arriba y el texto debajo.
+   Pensado para leer con calma: mucho aire entre artículos
+   y 6 artículos como máximo por sección
+   (el resto con el botón "Ver más", ver blog.js).
+   ===================================================================== */
+
+/* Sin panel a la derecha: una sola columna, centrada y no demasiado ancha */
+.contenedor-blog {
+	display: block;
+	padding-bottom: 40px; /* aire antes de la franja "Con el apoyo de" */
+}
+.contenedor-blog main {
+	max-width: 1040px;
+	margin: 0 auto;
+}
+
+.seccion-blog {
+	margin-top: 40px;
+}
+.seccion-blog:first-of-type {
+	margin-top: 16px; /* la primera sección empieza arriba, sin título encima */
+}
+.seccion-blog-titulo + .entrada {
+	margin-top: 24px; /* aire entre "Noticias destacadas" y su primera tarjeta */
+}
+.seccion-blog-titulo {
+	margin: 0;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #3a3a3a;
+	font-size: 1.5rem;
+}
+
+/* CADA ARTÍCULO: una tarjeta (clase "tarjeta", la de siempre del blog) con dos columnas:
+   imagen | texto. Al pasar el mouse sube 4px, su sombra crece y el borde se pone dorado.
+   Son <article> dentro de <main>: anulamos el ancho de los artículos de los posts. */
+main .entrada {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); /* la imagen un poco más angosta que el texto */
+	gap: 48px;
+	align-items: center; /* el texto queda centrado a la altura de la imagen */
+	max-width: none;
+	margin: 0 0 32px; /* aire entre una tarjeta y otra */
+	padding: 24px;
+}
+main .entrada[hidden] {
+	display: none;
+}
+
+/* FOTO: siempre con la misma forma, recortada sin deformarse, con sus colores reales */
+.entrada-foto {
+	display: block;
+	border-radius: 4px;
+	overflow: hidden;
+	background-color: #22344d; /* se ve solo mientras la foto carga */
+}
+main .entrada-foto img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	transition: filter 0.4s ease;
+}
+
+/* Al pasar el mouse por la tarjeta, la foto se aclara un 15% (igual que en el inicio) */
+.entrada:hover .entrada-foto img {
+	filter: brightness(1.15);
+}
+
+/* ARTÍCULO SIN IMAGEN: un recuadro sobrio con el escudo de Enfócate */
+.entrada-foto-vacia {
+	display: block;
+	aspect-ratio: 3 / 2;
+	background:
+		url("imagenes/logo/favicon.svg") center / 64px no-repeat,
+		linear-gradient(160deg, #22344d 0%, #141f2f 100%);
+	opacity: 0.85;
+}
+
+/* FECHA en dorado (el color de acento de la marca) y el tema en gris */
+.entrada-fecha {
+	margin: 0 0 12px;
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: #e0b34a;
+}
+.entrada-tema {
+	font-weight: 400;
+	color: #a8a8a8;
+}
+
+/* TÍTULO: grande y en serif, lo más importante */
+main .entrada-titulo {
+	margin: 0 0 16px;
+	font-size: 1.7rem;
+	line-height: 1.35;
+}
+.entrada-titulo a {
+	color: white;
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+main .entrada-titulo a:hover,
+.entrada:hover .entrada-titulo a {
+	color: #e0b34a;
+	text-decoration: none;
+}
+
+/* MEDIO de la noticia: pequeño y gris, debajo del título */
+.entrada-medio {
+	margin: -6px 0 12px;
+	font-size: 0.85rem;
+	color: #a8a8a8;
+}
+
+/* RESUMEN: 3 líneas como máximo (si es más largo, termina en "…") */
+.entrada-resumen {
+	margin: 0 0 20px;
+	font-size: 1.05rem;
+	line-height: 1.8;
+	color: #c9d0d8;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: hidden;
+}
+
+/* "LEER MÁS": en mayúsculas, sin flecha ni color chillón */
+main a.entrada-leer {
+	display: inline-block;
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: white;
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+main a.entrada-leer:hover {
+	color: #e0b34a;
+	text-decoration: none;
+}
+
+/* Contorno visible al llegar con la tecla Tab (accesibilidad) */
+.entrada-titulo a:focus-visible,
+.entrada-leer:focus-visible {
+	outline: 2px solid #e0b34a;
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+/* NOTICIAS DESTACADAS: el mismo estilo, más compacto (imagen más chica, menos aire) */
+main .seccion-noticias .entrada {
+	grid-template-columns: 260px minmax(0, 1fr);
+	gap: 36px;
+	padding: 20px;
+}
+main .seccion-noticias .entrada-titulo {
+	font-size: 1.3rem;
+	margin-bottom: 12px;
+}
+.seccion-noticias .entrada-resumen {
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	font-size: 1rem;
+	margin-bottom: 14px;
+}
+
+/* BOTÓN "VER MÁS": discreto, con borde dorado */
+.ver-mas {
+	display: block;
+	margin: 36px auto 0;
+	padding: 10px 24px;
+	background: transparent;
+	color: #e0b34a;
+	border: 1px solid #e0b34a;
+	border-radius: 6px;
+	font-family: inherit;
+	font-size: 0.95rem;
+	cursor: pointer;
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+.ver-mas:hover,
+.ver-mas:focus-visible {
+	background-color: #e0b34a;
+	color: #1a1a1a;
+}
+.ver-mas[hidden] {
+	display: none;
+}
+
+/* Tablet: un poco menos de aire entre la imagen y el texto */
+@media (max-width: 900px) {
+	main .entrada {
+		gap: 32px;
+	}
+	main .entrada-titulo {
+		font-size: 1.45rem;
+	}
+}
+
+/* Celular: la imagen arriba y el texto debajo */
+@media (max-width: 700px) {
+	main .entrada,
+	main .seccion-noticias .entrada {
+		grid-template-columns: 1fr;
+		gap: 18px;
+		padding: 16px 16px 20px;
+		margin-bottom: 24px;
+	}
+	main .entrada-titulo,
+	main .seccion-noticias .entrada-titulo {
+		font-size: 1.35rem;
+	}
+	.entrada-resumen {
+		font-size: 1rem;
+		line-height: 1.7;
+	}
+}

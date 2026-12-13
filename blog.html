@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=30" />
+		<link rel="stylesheet" href="style.css?v=31" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -84,68 +84,82 @@
 
 		<!-- CONTENIDO PRINCIPAL -->
 		<div class="fondo-contenido">
-			<div class="contenedor">
-				<!-- CENTRO: LISTA DE POSTS -->
+			<!-- "contenedor-blog": una sola columna (ya no hay panel de noticias a la derecha) -->
+			<div class="contenedor contenedor-blog">
 				<main>
-					<h2 class="titulo-blog">
-						<!-- MASCOTA: el escudo con el pulgar arriba te anima a leer -->
-						<img src="imagenes/mascota/escudo4-pulgar-arriba.svg" alt="" class="mascota mascota-blog" width="90" height="94" />
-						Blog
-					</h2>
+					<!-- Título de la página: no se ve, pero lo leen Google y los lectores de pantalla -->
+					<h2 class="solo-lectores">Blog</h2>
+					<!-- ============ MIS ARTÍCULOS ============
+					     Una fila por artículo: imagen a la izquierda; a la derecha fecha (dorada),
+					     título, resumen corto y "Leer más". En celular la imagen va arriba.
+					     Post nuevo: copia un bloque "entrada" y pégalo ARRIBA (el más reciente primero).
+					     Se muestran 6 como máximo; si hay más, aparece el botón "Ver más" (blog.js).
+					     ¿Un artículo sin imagen? Cambia la etiqueta img por: span class="entrada-foto-vacia" -->
+					<section class="seccion-blog" aria-labelledby="titulo-articulos">
+						<!-- "Mis artículos" no se ve (ya se entiende), pero lo leen los lectores de pantalla -->
+						<h2 id="titulo-articulos" class="solo-lectores">Mis artículos</h2>
 
-					<article class="post tarjeta">
-						<h2><a href="posts/post1.html">El viaje que me cambió: Un poco de mi historia</a></h2>
-						<p>18 de noviembre de 2026</p>
-						<a href="posts/post1.html">Leer más →</a>
-					</article>
+						<article class="entrada tarjeta">
+							<a href="posts/post4.html" class="entrada-foto" tabindex="-1" aria-hidden="true">
+								<img src="imagenes/post4/pantalla-contenido-adulto.jpg" alt="" loading="lazy" width="1200" height="800" />
+							</a>
+							<div class="entrada-texto">
+								<p class="entrada-fecha"><time datetime="2026-12-12">12 de diciembre de 2026</time> <span class="entrada-tema">· Adicciones</span></p>
+								<h3 class="entrada-titulo"><a href="posts/post4.html">¿Mirar pornografía es malo?</a></h3>
+								<p class="entrada-resumen">Qué pasa en el cerebro, cuándo puede volverse un problema y qué te recomendamos, sin culpas.</p>
+								<a href="posts/post4.html" class="entrada-leer" aria-label="Leer más: ¿Mirar pornografía es malo?">Leer más</a>
+							</div>
+						</article>
 
-					<article class="post tarjeta">
-						<h2><a href="posts/post2.html">¿Cuánto tiempo pasamos en el celular?</a></h2>
-						<p>20 de noviembre de 2026</p>
-						<a href="posts/post2.html">Leer más →</a>
-					</article>
+						<article class="entrada tarjeta">
+							<a href="posts/post2.html" class="entrada-foto" tabindex="-1" aria-hidden="true">
+								<img src="imagenes/post2/uch.jpg" alt="" loading="lazy" />
+							</a>
+							<div class="entrada-texto">
+								<p class="entrada-fecha"><time datetime="2026-11-20">20 de noviembre de 2026</time> <span class="entrada-tema">· Hábitos digitales</span></p>
+								<h3 class="entrada-titulo"><a href="posts/post2.html">¿Cuánto tiempo pasamos en el celular? Entrevista a una estudiante de Enfermería</a></h3>
+								<p class="entrada-resumen">Cuántas horas pasa en el celular, las apps que más usa y cómo afecta su concentración al estudiar.</p>
+								<a href="posts/post2.html" class="entrada-leer" aria-label="Leer más: ¿Cuánto tiempo pasamos en el celular?">Leer más</a>
+							</div>
+						</article>
 
-					<article class="post tarjeta">
-						<h2><a href="posts/post3.html">Reino Unido prohibirá las redes sociales a menores de 16 años</a></h2>
-						<p>11 de diciembre de 2026</p>
-						<a href="posts/post3.html">Leer más →</a>
-					</article>
+						<article class="entrada tarjeta">
+							<a href="posts/post1.html" class="entrada-foto" tabindex="-1" aria-hidden="true">
+								<img src="imagenes/post1/ronald.jpg" alt="" loading="lazy" />
+							</a>
+							<div class="entrada-texto">
+								<p class="entrada-fecha"><time datetime="2026-11-18">18 de noviembre de 2026</time> <span class="entrada-tema">· Mi historia</span></p>
+								<h3 class="entrada-titulo"><a href="posts/post1.html">El viaje que me cambió: un poco de mi historia</a></h3>
+								<p class="entrada-resumen">Cómo la adicción al celular me desconectó del mundo real y cómo encontré un propósito en el software.</p>
+								<a href="posts/post1.html" class="entrada-leer" aria-label="Leer más: El viaje que me cambió">Leer más</a>
+							</div>
+						</article>
 
-					<article class="post tarjeta">
-						<h2><a href="posts/post4.html">¿Mirar pornografía es malo?</a></h2>
-						<p>12 de diciembre de 2026</p>
-						<a href="posts/post4.html">Leer más →</a>
-					</article>
+						<!-- blog.js lo muestra solo si hay más de 6 artículos; cada clic enseña 6 más -->
+						<button type="button" class="ver-mas" hidden>Ver más artículos</button>
+					</section>
+
+					<!-- ============ NOTICIAS DESTACADAS ============
+					     Mismo estilo, más compacto. Debajo del título va el MEDIO de donde sale la noticia. -->
+					<section class="seccion-blog seccion-noticias" aria-labelledby="titulo-noticias">
+						<h2 id="titulo-noticias" class="seccion-blog-titulo">Noticias destacadas</h2>
+
+						<article class="entrada tarjeta">
+							<a href="posts/post3.html" class="entrada-foto" tabindex="-1" aria-hidden="true">
+								<img src="imagenes/post3/personas-usando-celular.jpg" alt="" loading="lazy" width="1200" height="800" />
+							</a>
+							<div class="entrada-texto">
+								<p class="entrada-fecha"><time datetime="2026-12-11">11 de diciembre de 2026</time> <span class="entrada-tema">· Redes y menores</span></p>
+								<h3 class="entrada-titulo"><a href="posts/post3.html">Reino Unido prohibirá las redes sociales a menores de 16 años</a></h3>
+								<p class="entrada-medio">Fuente: Proceso (AP) y France 24</p>
+								<p class="entrada-resumen">Qué cambia con la nueva ley y qué pueden hacer las familias en América Latina.</p>
+								<a href="posts/post3.html" class="entrada-leer" aria-label="Leer más: Reino Unido prohibirá las redes sociales a menores de 16 años">Leer más</a>
+							</div>
+						</article>
+
+						<button type="button" class="ver-mas" hidden>Ver más noticias</button>
+					</section>
 				</main>
-
-				<!-- PANEL DERECHO: NOTICIAS -->
-				<aside aria-label="Noticias destacadas">
-					<h2>Noticias destacadas</h2>
-					<!-- Solo las 3 noticias MÁS RECIENTES. Post nuevo: agrégalo ARRIBA y borra el último <li> -->
-					<ul>
-						<li>
-							<!-- Toda la noticia (título + foto) es UN solo enlace -->
-							<a href="posts/post4.html" class="noticia">
-								<span class="noticia-titulo">¿Mirar pornografía es malo?</span>
-								<img src="imagenes/post4/pantalla-contenido-adulto.jpg" alt="Pantalla que pide confirmar la edad" />
-							</a>
-						</li>
-						<li>
-							<!-- Toda la noticia (título + foto) es UN solo enlace -->
-							<a href="posts/post3.html" class="noticia">
-								<span class="noticia-titulo">Reino Unido prohibirá las redes<br />a menores de 16 años</span>
-								<img src="imagenes/post3/personas-usando-celular.jpg" alt="Jóvenes mirando sus celulares" />
-							</a>
-						</li>
-						<li>
-							<!-- Toda la noticia (título + foto) es UN solo enlace -->
-							<a href="posts/post2.html" class="noticia">
-								<span class="noticia-titulo">¿Cuánto tiempo pasamos en el celular?<br />Entrevista a una estudiante de Enfermería</span>
-								<img src="imagenes/post2/uch.jpg" alt="Universidad de Ciencias y Humanidades" />
-							</a>
-						</li>
-					</ul>
-				</aside>
 			</div>
 		</div>
 
@@ -186,6 +200,8 @@
 
 		<script src="script.js?v=8"></script>
 		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
-		<script src="animaciones.js?v=1"></script>
+		<script src="animaciones.js?v=2"></script>
+		<!-- BLOG: muestra 6 tarjetas por sección y el botón "Ver más" si hay más -->
+		<script src="blog.js?v=1"></script>
 	</body>
 </html>
