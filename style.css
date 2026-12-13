@@ -1604,15 +1604,11 @@ body > header nav a.activo::after {
 	margin: 0 auto;
 }
 
-.blog-intro {
-	max-width: 60ch; /* línea corta: se lee de un vistazo */
-	margin: 0 0 8px;
-	color: #b9c4d0;
-	line-height: 1.7;
-}
-
 .seccion-blog {
 	margin-top: 40px;
+}
+.seccion-blog:first-of-type {
+	margin-top: 16px; /* la primera sección empieza arriba, sin título de página encima */
 }
 .seccion-blog-titulo {
 	margin: 0;
