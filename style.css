@@ -1589,8 +1589,8 @@ body > header nav a.activo::after {
    Imagen a la izquierda; a la derecha la fecha en dorado, el título
    grande, un resumen corto y "Leer más". Una línea fina separa cada
    artículo. En celular la imagen va arriba y el texto debajo.
-   Pensado para leer con calma: imágenes apagadas en azul, mucho aire,
-   nada que salte o parpadee, y 6 artículos como máximo por sección
+   Pensado para leer con calma: mucho aire entre artículos
+   y 6 artículos como máximo por sección
    (el resto con el botón "Ver más", ver blog.js).
    ===================================================================== */
 
@@ -1633,14 +1633,12 @@ main .entrada[hidden] {
 	display: none;
 }
 
-/* FOTO: siempre con la misma forma, recortada sin deformarse,
-   y con los colores apagados y teñidos de azul (nada chillón) */
+/* FOTO: siempre con la misma forma, recortada sin deformarse, con sus colores reales */
 .entrada-foto {
-	position: relative;
 	display: block;
 	border-radius: 4px;
 	overflow: hidden;
-	background-color: #22344d;
+	background-color: #22344d; /* se ve solo mientras la foto carga */
 }
 main .entrada-foto img {
 	display: block;
@@ -1648,22 +1646,6 @@ main .entrada-foto img {
 	height: auto;
 	aspect-ratio: 3 / 2;
 	object-fit: cover;
-	filter: saturate(0.55) brightness(0.88); /* menos color y un poco más oscura */
-	transition: filter 0.4s ease;
-}
-/* Velo azul de la marca encima de la foto */
-.entrada-foto::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background-color: #2f4a6b;
-	mix-blend-mode: color; /* tiñe de azul sin tapar la foto */
-	opacity: 0.28;
-	pointer-events: none;
-}
-/* Al pasar el mouse, la foto recupera un poco de color (sin moverse ni crecer) */
-.entrada:hover .entrada-foto img {
-	filter: saturate(0.75) brightness(0.95);
 }
 
 /* ARTÍCULO SIN IMAGEN: un recuadro sobrio con el escudo de Enfócate */
