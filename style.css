@@ -1043,7 +1043,7 @@ body {
 /* ---------- 3) TARJETAS DEL BLOG QUE SE LEVANTAN ----------
    Cada post de la lista del blog ahora es una "tarjeta" (fondo un poco
    más claro, esquinas redondeadas). Al pasar el mouse sube 4px y su
-   sombra crece, como si se despegara del fondo. */
+   sombra crece, como si se despegara del fondo (el borde no cambia). */
 .tarjeta {
 	background-color: #222; /* apenas más claro que el fondo, para que se note la tarjeta */
 	border: 1px solid #333;
@@ -1060,7 +1060,7 @@ body {
 .tarjeta:hover {
 	transform: translateY(-4px); /* sube 4px (negativo = hacia arriba) */
 	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); /* sombra más grande y difusa: "flota" */
-	border-color: #e0b34a; /* borde dorado de la marca */
+	/* el borde se queda gris: sin borde dorado al pasar el mouse */
 }
 /* Si la tarjeta también está "apareciendo" (animación 1), el hover manda:
    ".aparecer.visible" pone translateY(0), así que repetimos el -4px aquí */
