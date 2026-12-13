@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=30" />
+		<link rel="stylesheet" href="style.css?v=31" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -84,68 +84,76 @@
 
 		<!-- CONTENIDO PRINCIPAL -->
 		<div class="fondo-contenido">
-			<div class="contenedor">
-				<!-- CENTRO: LISTA DE POSTS -->
+			<!-- "contenedor-blog": una sola columna a todo el ancho (ya no hay panel de noticias a la derecha) -->
+			<div class="contenedor contenedor-blog">
 				<main>
 					<h2 class="titulo-blog">
 						<!-- MASCOTA: el escudo con el pulgar arriba te anima a leer -->
 						<img src="imagenes/mascota/escudo4-pulgar-arriba.svg" alt="" class="mascota mascota-blog" width="90" height="94" />
 						Blog
 					</h2>
+					<p class="blog-intro">Lecturas para recuperar tu atención, sin prisa. Lee una, guarda el celular y piénsala con calma.</p>
 
-					<article class="post tarjeta">
-						<h2><a href="posts/post1.html">El viaje que me cambió: Un poco de mi historia</a></h2>
-						<p>18 de noviembre de 2026</p>
-						<a href="posts/post1.html">Leer más →</a>
-					</article>
+					<!-- ============ MIS ARTÍCULOS ============
+					     Cuadrícula de tarjetas tipo diario: imagen, etiqueta, título y autor/fecha.
+					     Post nuevo: copia una <article class="nota"> y pégala ARRIBA (el más reciente primero).
+					     Se muestran 6 como máximo; si hay más, aparece el botón "Ver más" (blog.js).
+					     ¿Un artículo sin imagen? Cambia el <img> por: <span class="nota-foto-vacia"></span> -->
+					<section class="seccion-notas" aria-labelledby="titulo-articulos">
+						<h2 id="titulo-articulos" class="seccion-notas-titulo">Mis artículos</h2>
 
-					<article class="post tarjeta">
-						<h2><a href="posts/post2.html">¿Cuánto tiempo pasamos en el celular?</a></h2>
-						<p>20 de noviembre de 2026</p>
-						<a href="posts/post2.html">Leer más →</a>
-					</article>
+						<div class="notas-grilla">
+							<article class="nota">
+								<a href="posts/post4.html" class="nota-foto" tabindex="-1" aria-hidden="true">
+									<img src="imagenes/post4/celular-boca-abajo-y-libro.jpg" alt="" loading="lazy" width="1200" height="800" />
+								</a>
+								<p class="nota-etiqueta">Adicciones</p>
+								<h3 class="nota-titulo"><a href="posts/post4.html">¿Mirar pornografía es malo?</a></h3>
+								<p class="nota-meta">Por Ronald Araníbar · <time datetime="2026-12-12">12 de diciembre de 2026</time></p>
+							</article>
 
-					<article class="post tarjeta">
-						<h2><a href="posts/post3.html">Reino Unido prohibirá las redes sociales a menores de 16 años</a></h2>
-						<p>11 de diciembre de 2026</p>
-						<a href="posts/post3.html">Leer más →</a>
-					</article>
+							<article class="nota">
+								<a href="posts/post2.html" class="nota-foto" tabindex="-1" aria-hidden="true">
+									<img src="imagenes/post2/uch.jpg" alt="" loading="lazy" />
+								</a>
+								<p class="nota-etiqueta">Hábitos digitales</p>
+								<h3 class="nota-titulo"><a href="posts/post2.html">¿Cuánto tiempo pasamos en el celular? Entrevista a una estudiante de Enfermería</a></h3>
+								<p class="nota-meta">Por Ronald Araníbar · <time datetime="2026-11-20">20 de noviembre de 2026</time></p>
+							</article>
 
-					<article class="post tarjeta">
-						<h2><a href="posts/post4.html">¿Mirar pornografía es malo?</a></h2>
-						<p>12 de diciembre de 2026</p>
-						<a href="posts/post4.html">Leer más →</a>
-					</article>
+							<article class="nota">
+								<a href="posts/post1.html" class="nota-foto" tabindex="-1" aria-hidden="true">
+									<img src="imagenes/post1/ronald.jpg" alt="" loading="lazy" />
+								</a>
+								<p class="nota-etiqueta">Mi historia</p>
+								<h3 class="nota-titulo"><a href="posts/post1.html">El viaje que me cambió: un poco de mi historia</a></h3>
+								<p class="nota-meta">Por Ronald Araníbar · <time datetime="2026-11-18">18 de noviembre de 2026</time></p>
+							</article>
+						</div>
+
+						<!-- blog.js lo muestra solo si hay más de 6 tarjetas; cada clic enseña 6 más -->
+						<button type="button" class="ver-mas" hidden>Ver más artículos</button>
+					</section>
+
+					<!-- ============ NOTICIAS DESTACADAS ============
+					     Mismo estilo de tarjeta, pero abajo va el MEDIO de donde sale la noticia (no el autor). -->
+					<section class="seccion-notas" aria-labelledby="titulo-noticias">
+						<h2 id="titulo-noticias" class="seccion-notas-titulo">Noticias destacadas</h2>
+
+						<div class="notas-grilla">
+							<article class="nota">
+								<a href="posts/post3.html" class="nota-foto" tabindex="-1" aria-hidden="true">
+									<img src="imagenes/post3/personas-usando-celular.jpg" alt="" loading="lazy" width="1200" height="800" />
+								</a>
+								<p class="nota-etiqueta">Redes y menores</p>
+								<h3 class="nota-titulo"><a href="posts/post3.html">Reino Unido prohibirá las redes sociales a menores de 16 años</a></h3>
+								<p class="nota-meta">Fuente: Proceso (AP) y France 24 · <time datetime="2026-12-11">11 de diciembre de 2026</time></p>
+							</article>
+						</div>
+
+						<button type="button" class="ver-mas" hidden>Ver más noticias</button>
+					</section>
 				</main>
-
-				<!-- PANEL DERECHO: NOTICIAS -->
-				<aside aria-label="Noticias destacadas">
-					<h2>Noticias destacadas</h2>
-					<!-- Solo las 3 noticias MÁS RECIENTES. Post nuevo: agrégalo ARRIBA y borra el último <li> -->
-					<ul>
-						<li>
-							<!-- Toda la noticia (título + foto) es UN solo enlace -->
-							<a href="posts/post4.html" class="noticia">
-								<span class="noticia-titulo">¿Mirar pornografía es malo?</span>
-								<img src="imagenes/post4/pantalla-contenido-adulto.jpg" alt="Pantalla que pide confirmar la edad" />
-							</a>
-						</li>
-						<li>
-							<!-- Toda la noticia (título + foto) es UN solo enlace -->
-							<a href="posts/post3.html" class="noticia">
-								<span class="noticia-titulo">Reino Unido prohibirá las redes<br />a menores de 16 años</span>
-								<img src="imagenes/post3/personas-usando-celular.jpg" alt="Jóvenes mirando sus celulares" />
-							</a>
-						</li>
-						<li>
-							<!-- Toda la noticia (título + foto) es UN solo enlace -->
-							<a href="posts/post2.html" class="noticia">
-								<span class="noticia-titulo">¿Cuánto tiempo pasamos en el celular?<br />Entrevista a una estudiante de Enfermería</span>
-								<img src="imagenes/post2/uch.jpg" alt="Universidad de Ciencias y Humanidades" />
-							</a>
-						</li>
-					</ul>
-				</aside>
 			</div>
 		</div>
 
@@ -186,6 +194,8 @@
 
 		<script src="script.js?v=8"></script>
 		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
-		<script src="animaciones.js?v=1"></script>
+		<script src="animaciones.js?v=2"></script>
+		<!-- BLOG: muestra 6 tarjetas por sección y el botón "Ver más" si hay más -->
+		<script src="blog.js?v=1"></script>
 	</body>
 </html>

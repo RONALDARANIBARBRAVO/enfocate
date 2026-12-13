@@ -1583,3 +1583,185 @@ body > header nav a.activo::after {
 		grid-template-columns: repeat(3, 1fr);
 	}
 }
+
+/* =====================================================================
+   BLOG EN CUADRÍCULA (blog.html): tarjetas tipo diario
+   Imagen arriba, etiqueta pequeña, título grande en serif y abajo
+   autor (o medio de la noticia) y fecha, en gris.
+   Pensado para leer con calma: imágenes apagadas en azul, mucho aire
+   entre tarjetas, nada que salte o parpadee, y 6 tarjetas como máximo
+   por sección (el resto con el botón "Ver más", ver blog.js).
+   ===================================================================== */
+
+/* Sin panel a la derecha: una sola columna a todo el ancho */
+.contenedor-blog {
+	display: block;
+	padding-bottom: 40px; /* aire antes de la franja "Con el apoyo de" */
+}
+
+.blog-intro {
+	max-width: 60ch; /* línea corta: se lee de un vistazo */
+	margin: 0 0 8px;
+	color: #b9c4d0;
+	line-height: 1.7;
+}
+
+/* Cada sección ("Mis artículos" y "Noticias destacadas") empieza con una línea fina,
+   como las secciones de un diario */
+.seccion-notas {
+	margin-top: 48px;
+	padding-top: 20px;
+	border-top: 1px solid #3a3a3a;
+}
+
+.seccion-notas-titulo {
+	margin: 0 0 28px;
+	font-size: 1.5rem;
+}
+
+/* LA CUADRÍCULA: 3 columnas en computadora, 2 en tablet, 1 en celular.
+   El espacio entre tarjetas es grande a propósito: cada una respira. */
+.notas-grilla {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 56px 40px; /* 56px entre filas, 40px entre columnas */
+}
+
+/* Las tarjetas son <article> dentro de <main>: anulamos el ancho y relleno
+   que tienen los artículos de los posts */
+main .notas-grilla .nota {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+.nota[hidden] {
+	display: none;
+}
+
+/* FOTO: siempre con la misma forma, recortada sin deformarse,
+   y con los colores apagados y teñidos de azul (nada chillón) */
+.nota-foto {
+	position: relative;
+	display: block;
+	border-radius: 6px;
+	overflow: hidden;
+	background-color: #22344d;
+}
+main .nota-foto img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	filter: saturate(0.55) brightness(0.88); /* menos color y un poco más oscura */
+	transition: filter 0.4s ease;
+}
+/* Velo azul de la marca encima de la foto */
+.nota-foto::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: #2f4a6b;
+	mix-blend-mode: color; /* tiñe de azul sin tapar la foto */
+	opacity: 0.28;
+	pointer-events: none;
+}
+/* Al pasar el mouse, la foto recupera un poco de color (sin moverse ni crecer) */
+.nota:hover .nota-foto img {
+	filter: saturate(0.75) brightness(0.95);
+}
+
+/* ARTÍCULO SIN IMAGEN: un recuadro sobrio con el escudo de Enfócate, apagado */
+.nota-foto-vacia {
+	display: block;
+	aspect-ratio: 3 / 2;
+	background:
+		url("imagenes/logo/favicon.svg") center / 64px no-repeat,
+		linear-gradient(160deg, #22344d 0%, #141f2f 100%);
+	opacity: 0.85;
+}
+
+/* ETIQUETA: orienta sobre el tema, pequeña y en dorado */
+.nota-etiqueta {
+	margin: 18px 0 8px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #e0b34a;
+}
+
+/* TÍTULO: grande y en serif, lo más importante de la tarjeta */
+main .nota-titulo {
+	margin: 0 0 10px;
+	font-size: 1.3rem;
+	line-height: 1.4;
+}
+.nota-titulo a {
+	color: white;
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+main .nota-titulo a:hover,
+.nota:hover .nota-titulo a {
+	color: #e0b34a;
+	text-decoration: none;
+}
+.nota-titulo a:focus-visible {
+	outline: 2px solid #e0b34a;
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+/* AUTOR (o medio) Y FECHA: pequeño y gris */
+.nota-meta {
+	margin: 0;
+	font-size: 0.82rem;
+	line-height: 1.5;
+	color: #a8a8a8;
+}
+
+/* BOTÓN "VER MÁS": discreto, con borde dorado */
+.ver-mas {
+	display: block;
+	margin: 40px auto 0;
+	padding: 10px 24px;
+	background: transparent;
+	color: #e0b34a;
+	border: 1px solid #e0b34a;
+	border-radius: 6px;
+	font-family: inherit;
+	font-size: 0.95rem;
+	cursor: pointer;
+	transition: background-color 0.3s ease, color 0.3s ease;
+}
+.ver-mas:hover,
+.ver-mas:focus-visible {
+	background-color: #e0b34a;
+	color: #1a1a1a;
+}
+.ver-mas[hidden] {
+	display: none;
+}
+
+/* Tablet: 2 columnas */
+@media (max-width: 900px) {
+	.notas-grilla {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 48px 32px;
+	}
+}
+
+/* Celular: 1 columna, un poco menos de aire */
+@media (max-width: 600px) {
+	.notas-grilla {
+		grid-template-columns: 1fr;
+		gap: 44px;
+	}
+	.seccion-notas {
+		margin-top: 36px;
+	}
+	main .nota-titulo {
+		font-size: 1.25rem;
+	}
+}

@@ -12,13 +12,14 @@ const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").
 //    Si es uno muy antiguo, tampoco animamos, para no esconder nada.
 if (!reducirMovimiento && "IntersectionObserver" in window) {
 	// 3. Elegimos QUÉ se anima, con selectores de CSS separados por comas:
-	//    - .tarjeta               → cada post de la lista del blog
+	//    - .tarjeta               → las tarjetas de "Últimos artículos" del inicio
+	//    - .nota                  → cada tarjeta de la cuadrícula del blog
 	//    - main article img       → las fotos dentro de los artículos
 	//    - .proposito img         → la foto y la mascota del inicio
-	//    - aside li               → cada noticia destacada
+	//    - aside li               → cada noticia destacada (panel de los posts)
 	//    - .respaldo-logos        → el logo de la UCH
 	const elementos = document.querySelectorAll(
-		".tarjeta, main article img, .proposito img, aside li, .respaldo-logos"
+		".tarjeta, .nota, main article:not(.nota) img, .proposito img, aside li, .respaldo-logos"
 	);
 
 	// 4. Creamos un "observador": una función que el navegador llama sola
