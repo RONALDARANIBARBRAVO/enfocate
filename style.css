@@ -1646,6 +1646,22 @@ main .entrada-foto img {
 	height: auto;
 	aspect-ratio: 3 / 2;
 	object-fit: cover;
+	transition: filter 0.4s ease;
+}
+
+/* AL PASAR EL MOUSE (como las tarjetas del inicio): la foto sube 4px,
+   su sombra crece y se aclara un 15%; el título se pone dorado */
+.entrada-foto {
+	transition:
+		transform 0.3s ease,
+		box-shadow 0.3s ease;
+}
+.entrada:hover .entrada-foto {
+	transform: translateY(-4px); /* sube 4px (negativo = hacia arriba) */
+	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); /* sombra más grande: "flota" */
+}
+.entrada:hover .entrada-foto img {
+	filter: brightness(1.15); /* 1 = normal; 1.15 = 15% más clara */
 }
 
 /* ARTÍCULO SIN IMAGEN: un recuadro sobrio con el escudo de Enfócate */
