@@ -126,7 +126,7 @@ body > header nav a:hover {
 	border-radius: 8px;
 	clear: left;
 	position: relative; /* permite desplazar la imagen desde su lugar */
-	top: 17px;          /* positivo = baja, negativo = sube */
+	top: 5px;           /* positivo = baja, negativo = sube. 5px = el borde de arriba queda a ras de la primera línea del texto */
 }
 
 /* En celular no hay espacio para texto al costado: la imagen va sola, a todo el ancho */
