@@ -1611,16 +1611,6 @@ body > header nav a.activo::after {
 .seccion-blog:first-of-type {
 	margin-top: 16px; /* la primera sección empieza arriba, sin título encima */
 }
-.seccion-blog-titulo + .entrada {
-	margin-top: 24px; /* aire entre "Noticias destacadas" y su primera tarjeta */
-}
-.seccion-blog-titulo {
-	margin: 0;
-	padding-bottom: 12px;
-	border-bottom: 1px solid #3a3a3a;
-	font-size: 1.5rem;
-}
-
 /* CADA ARTÍCULO: una tarjeta (clase "tarjeta", la de siempre del blog) con dos columnas:
    imagen | texto. Al pasar el mouse sube 4px, su sombra crece y el borde se pone dorado.
    Son <article> dentro de <main>: anulamos el ancho de los artículos de los posts. */
@@ -1697,7 +1687,7 @@ main .entrada-titulo a:hover,
 	text-decoration: none;
 }
 
-/* MEDIO de la noticia: pequeño y gris, debajo del título */
+/* FUENTE de una noticia: pequeña y gris, debajo del título */
 .entrada-medio {
 	margin: -6px 0 12px;
 	font-size: 0.85rem;
@@ -1741,23 +1731,6 @@ main a.entrada-leer:hover {
 	border-radius: 2px;
 }
 
-/* NOTICIAS DESTACADAS: el mismo estilo, más compacto (imagen más chica, menos aire) */
-main .seccion-noticias .entrada {
-	grid-template-columns: 260px minmax(0, 1fr);
-	gap: 36px;
-	padding: 20px;
-}
-main .seccion-noticias .entrada-titulo {
-	font-size: 1.3rem;
-	margin-bottom: 12px;
-}
-.seccion-noticias .entrada-resumen {
-	-webkit-line-clamp: 2;
-	line-clamp: 2;
-	font-size: 1rem;
-	margin-bottom: 14px;
-}
-
 /* BOTÓN "VER MÁS": discreto, con borde dorado */
 .ver-mas {
 	display: block;
@@ -1793,15 +1766,13 @@ main .seccion-noticias .entrada-titulo {
 
 /* Celular: la imagen arriba y el texto debajo */
 @media (max-width: 700px) {
-	main .entrada,
-	main .seccion-noticias .entrada {
+	main .entrada {
 		grid-template-columns: 1fr;
 		gap: 18px;
 		padding: 16px 16px 20px;
 		margin-bottom: 24px;
 	}
-	main .entrada-titulo,
-	main .seccion-noticias .entrada-titulo {
+	main .entrada-titulo {
 		font-size: 1.35rem;
 	}
 	.entrada-resumen {
