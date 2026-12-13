@@ -126,7 +126,7 @@ body > header nav a:hover {
 	border-radius: 8px;
 	clear: left;
 	position: relative; /* permite desplazar la imagen desde su lugar */
-	top: 17px;          /* positivo = baja, negativo = sube */
+	top: 5px;           /* positivo = baja, negativo = sube. 5px = el borde de arriba queda a ras de la primera línea del texto */
 }
 
 /* En celular no hay espacio para texto al costado: la imagen va sola, a todo el ancho */
@@ -1523,5 +1523,63 @@ body > header nav a.activo::after {
 	}
 	.dato-numero {
 		font-size: 1.35rem;
+	}
+}
+
+/* =====================================================================
+   INICIO: ILUSTRACIÓN CENTRADA AL LADO DEL TEXTO Y LOS DATOS
+   (solo computadora y tablet; en celular la imagen va sola, a todo el ancho)
+   La caja de texto se vuelve una GRILLA de 2 columnas:
+     fila 1 y 2: título y subtítulo, a todo el ancho
+     columna izquierda: la ilustración, centrada de arriba a abajo
+     columna derecha: los 2 párrafos y las 3 tarjetas de datos
+   Así queda el MISMO espacio arriba y abajo de la imagen.
+   ===================================================================== */
+@media (min-width: 601px) {
+	.contenedor-inicio .proposito-texto {
+		display: grid;
+		grid-template-columns: min(45%, 450px) 1fr; /* imagen: 45% del ancho, máximo 450px */
+		column-gap: 24px;
+		align-items: start;
+	}
+	.contenedor-inicio .proposito-texto > h2,
+	.contenedor-inicio .proposito-texto > h3 {
+		grid-column: 1 / -1; /* los títulos ocupan las 2 columnas */
+	}
+	.contenedor-inicio .proposito-texto > img {
+		grid-column: 1;
+		grid-row: 3 / span 3; /* al lado de los 2 párrafos y las tarjetas */
+		align-self: center; /* centrada: mismo espacio arriba y abajo */
+		float: none;
+		width: 100%;
+		margin: 0;
+		top: 0;
+	}
+	.contenedor-inicio .proposito-texto > p,
+	.contenedor-inicio .proposito-texto > .datos-impacto {
+		grid-column: 2;
+	}
+	/* En una grilla los márgenes de arriba y abajo SE SUMAN (fuera de ella se "funden" en uno solo).
+	   Quitamos uno de cada par para que los espacios queden iguales que antes. */
+	.contenedor-inicio .proposito-texto > h2 {
+		margin-bottom: 0;
+	}
+	.contenedor-inicio .proposito-texto > p {
+		margin-bottom: 0;
+	}
+	.contenedor-inicio .proposito-texto > p:first-of-type {
+		margin-top: 0; /* la columna de la derecha empieza justo con el texto */
+	}
+}
+
+/* Tablet (601px a 1000px): la columna de la derecha es angosta, así que las tarjetas
+   bajan a todo el ancho (3 columnas) y la imagen se centra solo junto a los párrafos */
+@media (min-width: 601px) and (max-width: 1000px) {
+	.contenedor-inicio .proposito-texto > img {
+		grid-row: 3 / span 2;
+	}
+	.contenedor-inicio .proposito-texto > .datos-impacto {
+		grid-column: 1 / -1;
+		grid-template-columns: repeat(3, 1fr);
 	}
 }
