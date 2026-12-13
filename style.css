@@ -1658,18 +1658,13 @@ main .entrada-foto img {
 	opacity: 0.85;
 }
 
-/* FECHA en dorado (el color de acento de la marca) y el tema en gris */
+/* FECHA en dorado (el color de acento de la marca) */
 .entrada-fecha {
 	margin: 0 0 12px;
 	font-size: 0.9rem;
 	font-weight: 700;
 	color: #e0b34a;
 }
-.entrada-tema {
-	font-weight: 400;
-	color: #a8a8a8;
-}
-
 /* TÍTULO: grande y en serif, lo más importante */
 main .entrada-titulo {
 	margin: 0 0 16px;
