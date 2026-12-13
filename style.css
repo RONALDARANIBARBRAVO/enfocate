@@ -1587,8 +1587,9 @@ body > header nav a.activo::after {
 /* =====================================================================
    BLOG EN LISTA (blog.html): una fila por artículo
    Imagen a la izquierda; a la derecha la fecha en dorado, el título
-   grande, un resumen corto y "Leer más". Una línea fina separa cada
-   artículo. En celular la imagen va arriba y el texto debajo.
+   grande, un resumen corto y "Leer más".
+   Cada artículo es una tarjeta que se levanta al pasar el mouse.
+   En celular la imagen va arriba y el texto debajo.
    Pensado para leer con calma: mucho aire entre artículos
    y 6 artículos como máximo por sección
    (el resto con el botón "Ver más", ver blog.js).
@@ -1608,7 +1609,10 @@ body > header nav a.activo::after {
 	margin-top: 40px;
 }
 .seccion-blog:first-of-type {
-	margin-top: 16px; /* la primera sección empieza arriba, sin título de página encima */
+	margin-top: 16px; /* la primera sección empieza arriba, sin título encima */
+}
+.seccion-blog-titulo + .entrada {
+	margin-top: 24px; /* aire entre "Noticias destacadas" y su primera tarjeta */
 }
 .seccion-blog-titulo {
 	margin: 0;
@@ -1617,17 +1621,17 @@ body > header nav a.activo::after {
 	font-size: 1.5rem;
 }
 
-/* CADA ARTÍCULO: dos columnas (imagen | texto) y una línea fina debajo.
-   Son <article> dentro de <main>: anulamos el ancho y el relleno de los posts. */
+/* CADA ARTÍCULO: una tarjeta (clase "tarjeta", la de siempre del blog) con dos columnas:
+   imagen | texto. Al pasar el mouse sube 4px, su sombra crece y el borde se pone dorado.
+   Son <article> dentro de <main>: anulamos el ancho de los artículos de los posts. */
 main .entrada {
 	display: grid;
 	grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); /* la imagen un poco más angosta que el texto */
-	gap: 56px;
+	gap: 48px;
 	align-items: center; /* el texto queda centrado a la altura de la imagen */
 	max-width: none;
-	margin: 0;
-	padding: 48px 0;
-	border-bottom: 1px solid #333;
+	margin: 0 0 32px; /* aire entre una tarjeta y otra */
+	padding: 24px;
 }
 main .entrada[hidden] {
 	display: none;
@@ -1649,19 +1653,9 @@ main .entrada-foto img {
 	transition: filter 0.4s ease;
 }
 
-/* AL PASAR EL MOUSE (como las tarjetas del inicio): la foto sube 4px,
-   su sombra crece y se aclara un 15%; el título se pone dorado */
-.entrada-foto {
-	transition:
-		transform 0.3s ease,
-		box-shadow 0.3s ease;
-}
-.entrada:hover .entrada-foto {
-	transform: translateY(-4px); /* sube 4px (negativo = hacia arriba) */
-	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); /* sombra más grande: "flota" */
-}
+/* Al pasar el mouse por la tarjeta, la foto se aclara un 15% (igual que en el inicio) */
 .entrada:hover .entrada-foto img {
-	filter: brightness(1.15); /* 1 = normal; 1.15 = 15% más clara */
+	filter: brightness(1.15);
 }
 
 /* ARTÍCULO SIN IMAGEN: un recuadro sobrio con el escudo de Enfócate */
@@ -1751,7 +1745,7 @@ main a.entrada-leer:hover {
 main .seccion-noticias .entrada {
 	grid-template-columns: 260px minmax(0, 1fr);
 	gap: 36px;
-	padding: 32px 0;
+	padding: 20px;
 }
 main .seccion-noticias .entrada-titulo {
 	font-size: 1.3rem;
@@ -1803,7 +1797,8 @@ main .seccion-noticias .entrada-titulo {
 	main .seccion-noticias .entrada {
 		grid-template-columns: 1fr;
 		gap: 18px;
-		padding: 36px 0;
+		padding: 16px 16px 20px;
+		margin-bottom: 24px;
 	}
 	main .entrada-titulo,
 	main .seccion-noticias .entrada-titulo {

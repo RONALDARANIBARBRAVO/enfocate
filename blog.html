@@ -96,9 +96,10 @@
 					     Se muestran 6 como máximo; si hay más, aparece el botón "Ver más" (blog.js).
 					     ¿Un artículo sin imagen? Cambia la etiqueta img por: span class="entrada-foto-vacia" -->
 					<section class="seccion-blog" aria-labelledby="titulo-articulos">
-						<h2 id="titulo-articulos" class="seccion-blog-titulo">Mis artículos</h2>
+						<!-- "Mis artículos" no se ve (ya se entiende), pero lo leen los lectores de pantalla -->
+						<h2 id="titulo-articulos" class="solo-lectores">Mis artículos</h2>
 
-						<article class="entrada">
+						<article class="entrada tarjeta">
 							<a href="posts/post4.html" class="entrada-foto" tabindex="-1" aria-hidden="true">
 								<img src="imagenes/post4/pantalla-contenido-adulto.jpg" alt="" loading="lazy" width="1200" height="800" />
 							</a>
@@ -110,7 +111,7 @@
 							</div>
 						</article>
 
-						<article class="entrada">
+						<article class="entrada tarjeta">
 							<a href="posts/post2.html" class="entrada-foto" tabindex="-1" aria-hidden="true">
 								<img src="imagenes/post2/uch.jpg" alt="" loading="lazy" />
 							</a>
@@ -122,7 +123,7 @@
 							</div>
 						</article>
 
-						<article class="entrada">
+						<article class="entrada tarjeta">
 							<a href="posts/post1.html" class="entrada-foto" tabindex="-1" aria-hidden="true">
 								<img src="imagenes/post1/ronald.jpg" alt="" loading="lazy" />
 							</a>
@@ -143,7 +144,7 @@
 					<section class="seccion-blog seccion-noticias" aria-labelledby="titulo-noticias">
 						<h2 id="titulo-noticias" class="seccion-blog-titulo">Noticias destacadas</h2>
 
-						<article class="entrada">
+						<article class="entrada tarjeta">
 							<a href="posts/post3.html" class="entrada-foto" tabindex="-1" aria-hidden="true">
 								<img src="imagenes/post3/personas-usando-celular.jpg" alt="" loading="lazy" width="1200" height="800" />
 							</a>
