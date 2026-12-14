@@ -1,0 +1,108 @@
+/* PANTALLA DE PAUSA: aparece en lugar del sitio bloqueado */
+
+body {
+	min-height: 100vh;
+	background: linear-gradient(180deg, var(--azul-noche) 0%, var(--azul-oscuro) 55%, var(--azul) 100%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 32px 20px;
+}
+
+.pausa {
+	width: 100%;
+	max-width: 560px;
+	text-align: center;
+}
+
+.pausa-logo {
+	height: 48px;
+	width: auto;
+	margin-bottom: 36px;
+}
+
+.pausa h1 {
+	font-size: 2rem;
+	margin: 0 0 14px;
+}
+
+.mensaje {
+	color: var(--texto-suave);
+	font-size: 1.05rem;
+	margin: 0 0 30px;
+}
+.mensaje strong {
+	color: var(--texto);
+}
+
+.acciones {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+}
+
+/* ----- Respiración: 4 s inhalar, 4 s exhalar ----- */
+.respiracion {
+	position: relative;
+	width: 170px;
+	height: 170px;
+	margin: 0 auto 30px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.circulo {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 1px solid rgba(224, 179, 74, 0.55);
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 70%);
+	transform: scale(0.6);
+	animation: respirar 8s ease-in-out infinite;
+}
+.respiracion-texto {
+	position: relative;
+	font-size: 0.95rem;
+	color: var(--texto-suave);
+	letter-spacing: 0.05em;
+}
+@keyframes respirar {
+	0%,
+	100% {
+		transform: scale(0.6);
+	}
+	50% {
+		transform: scale(1);
+	}
+}
+
+/* ----- Pausa consciente ----- */
+.pregunta {
+	display: block;
+	text-align: left;
+	color: var(--texto-suave);
+	margin: 0 0 8px;
+}
+#intencion {
+	background: rgba(0, 0, 0, 0.25);
+	margin-bottom: 18px;
+}
+.cuenta {
+	color: var(--texto-suave);
+	font-size: 0.95rem;
+	min-height: 1.6em;
+	margin: 0 0 18px;
+}
+
+.regresos {
+	margin: 40px 0 0;
+	color: var(--gris);
+	font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+	.pausa h1 {
+		font-size: 1.6rem;
+	}
+}

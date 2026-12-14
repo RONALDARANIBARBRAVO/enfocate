@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Mis sitios y horarios · Enfócate</title>
+		<link rel="icon" href="../imagenes/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="estilos.css" />
+		<link rel="stylesheet" href="ajustes.css" />
+	</head>
+	<body>
+		<header class="cabecera">
+			<img src="../imagenes/logo-horizontal.svg" alt="Enfócate" class="cabecera-logo" />
+		</header>
+
+		<main class="ajustes">
+			<h1>Tu espacio para enfocarte</h1>
+			<p class="intro">
+				Elige los sitios que te quitan tiempo o atención. Cuando entres a uno, Enfócate te mostrará una pausa
+				para respirar en lugar del sitio. Tú decides si entras.
+			</p>
+
+			<!-- 1. SITIOS -->
+			<section class="bloque">
+				<h2>1. Sitios que quieres pausar</h2>
+				<form id="formulario-sitio" class="agregar">
+					<label class="oculto-visual" for="nuevo-sitio">Sitio web</label>
+					<input
+						type="text"
+						id="nuevo-sitio"
+						placeholder="Escribe un sitio, p. ej. instagram.com"
+						autocomplete="off"
+					/>
+					<button class="boton" type="submit">Añadir</button>
+				</form>
+				<p class="aviso" id="aviso-sitio" aria-live="polite"></p>
+				<ul class="lista" id="lista-sitios"></ul>
+				<p class="vacio" id="lista-vacia">Tu lista está vacía.</p>
+				<div class="sugerencias">
+					<span>Sugerencias:</span>
+					<span id="sugerencias"></span>
+				</div>
+			</section>
+
+			<!-- 2. CUÁNDO -->
+			<section class="bloque">
+				<h2>2. ¿Cuándo?</h2>
+				<label class="opcion"><input type="radio" name="modo" value="siempre" /> Siempre</label>
+				<label class="opcion"
+					><input type="radio" name="modo" value="horario" /> Solo en mi horario de enfoque</label
+				>
+				<div id="horario" class="horario">
+					<div class="dias" id="dias"></div>
+					<div class="horas">
+						<label>Desde <input type="time" id="desde" /></label>
+						<label>hasta <input type="time" id="hasta" /></label>
+					</div>
+				</div>
+			</section>
+
+			<!-- 3. PAUSA CONSCIENTE -->
+			<section class="bloque">
+				<h2>3. Pausa consciente</h2>
+				<p class="explica">
+					Si de verdad necesitas entrar, primero respiras unos segundos y escribes para qué. Luego el sitio se
+					abre por un rato.
+				</p>
+				<div class="horas">
+					<label
+						>Respirar durante
+						<select id="espera">
+							<option value="10">10 segundos</option>
+							<option value="20">20 segundos</option>
+							<option value="30">30 segundos</option>
+							<option value="60">1 minuto</option>
+						</select>
+					</label>
+					<label
+						>y luego entrar por
+						<select id="minutos">
+							<option value="5">5 minutos</option>
+							<option value="10">10 minutos</option>
+							<option value="15">15 minutos</option>
+							<option value="30">30 minutos</option>
+						</select>
+					</label>
+				</div>
+			</section>
+
+			<p class="guardado" id="guardado" aria-live="polite"></p>
+			<p class="privacidad">
+				Tus ajustes se guardan solo en tu navegador. Enfócate no ve ni envía tu historial a ningún lado.
+			</p>
+		</main>
+
+		<script src="../comun.js"></script>
+		<script src="ajustes.js"></script>
+	</body>
+</html>

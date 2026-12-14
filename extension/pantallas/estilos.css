@@ -1,0 +1,135 @@
+/* ==========================================================
+   ESTILOS de la extensión: los mismos colores y letra del sitio
+   (azul #2f4a6b, dorado #e0b34a, Merriweather), sin brillos.
+   ========================================================== */
+
+@font-face {
+	font-family: "Merriweather";
+	src: url("../fuentes/merriweather.woff2") format("woff2");
+	font-weight: 300 900;
+	font-display: swap;
+}
+
+:root {
+	--azul: #2f4a6b;
+	--azul-oscuro: #22385a;
+	--azul-noche: #172a45;
+	--dorado: #e0b34a;
+	--fondo: #1a1a1a;
+	--tarjeta: #222;
+	--texto: #ffffff;
+	--texto-suave: #c9d3e0;
+	--gris: #9aa7b8;
+	--linea: #3a4b62;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--fondo);
+	color: var(--texto);
+	font-family: "Merriweather", Georgia, serif;
+	line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+a {
+	color: var(--dorado);
+}
+
+/* ----- Botones ----- */
+.boton {
+	display: inline-block;
+	border: 1px solid var(--dorado);
+	border-radius: 999px;
+	padding: 10px 22px;
+	background: var(--dorado);
+	color: #1a1a1a;
+	font: inherit;
+	font-size: 0.95rem;
+	font-weight: 700;
+	cursor: pointer;
+	text-decoration: none;
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease;
+}
+.boton:hover {
+	background: #e8c36b;
+}
+.boton-suave {
+	background: transparent;
+	color: var(--texto);
+	border-color: var(--linea);
+	font-weight: 400;
+}
+.boton-suave:hover {
+	background: rgba(255, 255, 255, 0.06);
+}
+.boton:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+.boton:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.enlace:focus-visible {
+	outline: 2px solid var(--dorado);
+	outline-offset: 3px;
+}
+
+.enlace {
+	background: none;
+	border: 0;
+	padding: 0;
+	color: var(--texto-suave);
+	font: inherit;
+	font-size: 0.9rem;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.enlace:hover {
+	color: var(--texto);
+}
+
+/* ----- Campos ----- */
+input[type="text"],
+input[type="time"],
+select,
+textarea {
+	background: #111;
+	color: var(--texto);
+	border: 1px solid var(--linea);
+	border-radius: 8px;
+	padding: 9px 12px;
+	font: inherit;
+	font-size: 0.95rem;
+}
+textarea {
+	width: 100%;
+	resize: vertical;
+}
+
+.oculto {
+	display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
