@@ -1,0 +1,66 @@
+/* VENTANITA: lo que se abre al tocar el ícono de Enfócate */
+
+body {
+	width: 340px;
+	padding: 0 0 16px;
+	font-size: 0.92rem;
+}
+
+.cabecera {
+	background: var(--azul);
+	padding: 14px 18px;
+	border-bottom: 1px solid #333;
+}
+.cabecera-logo {
+	display: block;
+	height: 34px;
+	width: auto;
+}
+
+.estado {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 16px 18px 12px;
+	font-weight: 700;
+}
+.punto {
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--dorado);
+	flex: none;
+}
+.estado.descanso .punto {
+	background: var(--gris);
+}
+
+.tarjeta {
+	margin: 0 18px 14px;
+	padding: 14px 16px;
+	background: var(--tarjeta);
+	border-radius: 10px;
+}
+.tarjeta-titulo {
+	margin: 0 0 10px;
+}
+.tarjeta-detalle {
+	margin: -4px 0 12px;
+	color: var(--texto-suave);
+	font-size: 0.85rem;
+}
+.tarjeta .boton {
+	width: 100%;
+}
+
+.resumen {
+	margin: 0 18px 6px;
+	color: var(--texto-suave);
+	font-size: 0.85rem;
+}
+
+.pie {
+	margin: 14px 18px 0;
+	padding-top: 12px;
+	border-top: 1px solid #333;
+}

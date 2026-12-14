@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Un momento para ti · Enfócate</title>
+		<link rel="icon" href="../imagenes/favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="estilos.css" />
+		<link rel="stylesheet" href="pausa.css" />
+	</head>
+	<body>
+		<main class="pausa">
+			<img class="pausa-logo" src="../imagenes/logo-horizontal.svg" alt="Enfócate" />
+
+			<!-- La respiración: un círculo que crece y se encoge despacio -->
+			<div class="respiracion" aria-hidden="true">
+				<div class="circulo"></div>
+				<span class="respiracion-texto" id="respiracion-texto">Inhala</span>
+			</div>
+
+			<!-- PASO 1: lo primero que se ve -->
+			<section id="paso-inicio">
+				<h1>Un momento para ti</h1>
+				<p class="mensaje">
+					Elegiste pausar <strong id="sitio">este sitio</strong> para cuidar tu atención<span
+						id="hasta"
+					></span
+					>.
+				</p>
+				<div class="acciones">
+					<button class="boton" id="volver">Volver a lo importante</button>
+					<button class="enlace" id="quiero-entrar">Necesito entrar un momento</button>
+				</div>
+			</section>
+
+			<!-- PASO 2: la pausa consciente antes de entrar -->
+			<section id="paso-intencion" class="oculto">
+				<h1>Antes de entrar, respira</h1>
+				<label class="pregunta" for="intencion">¿Para qué vas a entrar?</label>
+				<textarea
+					id="intencion"
+					rows="2"
+					maxlength="140"
+					placeholder="Por ejemplo: responder el mensaje de mi hermana"
+				></textarea>
+				<p class="cuenta" id="cuenta" aria-live="polite"></p>
+				<div class="acciones">
+					<button class="boton" id="entrar" disabled>Entrar</button>
+					<button class="enlace" id="mejor-no">Mejor no, vuelvo a lo mío</button>
+				</div>
+			</section>
+
+			<!-- PASO 3: cuando la persona decide volver -->
+			<section id="paso-regreso" class="oculto">
+				<h1>Bien hecho</h1>
+				<p class="mensaje">Tu atención es tuya. Ya puedes cerrar esta pestaña.</p>
+			</section>
+
+			<p class="regresos" id="regresos"></p>
+		</main>
+		<script src="../comun.js"></script>
+		<script src="pausa.js"></script>
+	</body>
+</html>

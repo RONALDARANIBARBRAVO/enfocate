@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<title>Enfócate</title>
+		<link rel="stylesheet" href="estilos.css" />
+		<link rel="stylesheet" href="ventana.css" />
+	</head>
+	<body>
+		<header class="cabecera">
+			<img src="../imagenes/logo-horizontal.svg" alt="Enfócate" class="cabecera-logo" />
+		</header>
+
+		<p class="estado" id="estado"><span class="punto"></span><span id="estado-texto"></span></p>
+
+		<!-- El sitio de la pestaña actual -->
+		<section class="tarjeta oculto" id="sitio-actual">
+			<p class="tarjeta-titulo" id="sitio-texto"></p>
+			<p class="tarjeta-detalle oculto" id="sitio-detalle"></p>
+			<button class="boton" id="pausar-sitio">Pausar este sitio</button>
+			<button class="boton boton-suave oculto" id="terminar-pausa">Terminar mi pausa ahora</button>
+		</section>
+
+		<p class="resumen" id="resumen"></p>
+		<p class="resumen" id="regresos"></p>
+
+		<footer class="pie">
+			<button class="enlace" id="abrir-ajustes">Mis sitios y horarios</button>
+		</footer>
+
+		<script src="../comun.js"></script>
+		<script src="ventana.js"></script>
+	</body>
+</html>

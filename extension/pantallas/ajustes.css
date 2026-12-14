@@ -1,0 +1,186 @@
+/* AJUSTES: la lista de sitios, el horario y la pausa consciente */
+
+.cabecera {
+	background: var(--azul);
+	padding: 12px 32px;
+	border-bottom: 1px solid #333;
+}
+.cabecera-logo {
+	display: block;
+	height: 56px;
+	width: auto;
+}
+
+.ajustes {
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 36px 20px 60px;
+}
+.ajustes h1 {
+	font-size: 1.9rem;
+	margin: 0 0 10px;
+}
+.intro,
+.explica {
+	color: var(--texto-suave);
+}
+.intro {
+	margin: 0 0 30px;
+}
+.explica {
+	margin: 0 0 14px;
+	font-size: 0.92rem;
+}
+
+.bloque {
+	background: var(--tarjeta);
+	border-radius: 12px;
+	padding: 22px 24px;
+	margin-bottom: 20px;
+}
+.bloque h2 {
+	font-size: 1.15rem;
+	margin: 0 0 14px;
+}
+
+/* ----- Sitios ----- */
+.agregar {
+	display: flex;
+	gap: 10px;
+}
+.agregar input {
+	flex: 1;
+	min-width: 0;
+}
+.aviso {
+	min-height: 1.4em;
+	margin: 6px 0;
+	font-size: 0.85rem;
+	color: var(--dorado);
+}
+
+.lista {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.lista li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 0;
+	border-bottom: 1px solid #333;
+}
+.lista li:last-child {
+	border-bottom: 0;
+}
+.vacio {
+	color: var(--gris);
+	font-size: 0.9rem;
+	margin: 4px 0;
+}
+
+.sugerencias {
+	margin-top: 14px;
+	color: var(--gris);
+	font-size: 0.85rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+.sugerencia {
+	border: 1px solid var(--linea);
+	background: transparent;
+	color: var(--texto-suave);
+	border-radius: 999px;
+	padding: 4px 12px;
+	font: inherit;
+	font-size: 0.82rem;
+	cursor: pointer;
+	margin: 0 6px 6px 0;
+}
+.sugerencia:hover {
+	color: var(--texto);
+	border-color: var(--gris);
+}
+
+/* ----- Horario ----- */
+.opcion {
+	display: block;
+	margin: 0 0 8px;
+	cursor: pointer;
+}
+input[type="radio"],
+input[type="checkbox"] {
+	accent-color: var(--dorado);
+}
+.horario {
+	margin: 12px 0 0 26px;
+}
+.horario.apagado {
+	opacity: 0.45;
+	pointer-events: none;
+}
+.dias {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+.dia {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border: 1px solid var(--linea);
+	border-radius: 999px;
+	padding: 4px 12px;
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+.horas {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 22px;
+	color: var(--texto-suave);
+	font-size: 0.92rem;
+}
+.horas input,
+.horas select {
+	margin-left: 6px;
+}
+input[type="time"] {
+	color-scheme: dark;
+}
+
+.guardado {
+	min-height: 1.4em;
+	color: var(--dorado);
+	font-size: 0.9rem;
+	margin: 0 0 6px;
+}
+.privacidad {
+	color: var(--gris);
+	font-size: 0.85rem;
+}
+
+.oculto-visual {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+@media (max-width: 600px) {
+	.cabecera {
+		padding: 12px 20px;
+	}
+	.bloque {
+		padding: 18px;
+	}
+	.horario {
+		margin-left: 0;
+	}
+}

@@ -1,0 +1,43 @@
+{
+	"manifest_version": 3,
+	"name": "Enfócate",
+	"short_name": "Enfócate",
+	"version": "0.1.0",
+	"description": "Bloquea los sitios que tú elijas y te regala una pausa para respirar antes de entrar.",
+	"icons": {
+		"16": "iconos/icono-16.png",
+		"32": "iconos/icono-32.png",
+		"48": "iconos/icono-48.png",
+		"128": "iconos/icono-128.png"
+	},
+	"action": {
+		"default_title": "Enfócate",
+		"default_popup": "pantallas/ventana.html",
+		"default_icon": {
+			"16": "iconos/icono-16.png",
+			"32": "iconos/icono-32.png"
+		}
+	},
+	"options_ui": {
+		"page": "pantallas/ajustes.html",
+		"open_in_tab": true
+	},
+	"background": {
+		"service_worker": "fondo.js",
+		"scripts": ["comun.js", "fondo.js"]
+	},
+	"permissions": ["storage", "declarativeNetRequest", "alarms", "tabs"],
+	"host_permissions": ["<all_urls>"],
+	"web_accessible_resources": [
+		{
+			"resources": ["pantallas/pausa.html"],
+			"matches": ["<all_urls>"]
+		}
+	],
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "extension@enfocate.pe",
+			"strict_min_version": "128.0"
+		}
+	}
+}
