@@ -1854,7 +1854,8 @@ main a.entrada-leer:hover {
 	display: inline-block;
 	padding: 14px 28px;
 	border-radius: 8px;
-	font-weight: 700;
+	font-family: "Montserrat", sans-serif; /* igual que el título de la portada */
+	font-weight: 600;
 	text-decoration: none;
 	border: 2px solid #e0b34a;
 	transition: background-color 0.3s ease, color 0.3s ease; /* cambio de color lento y tranquilo */
