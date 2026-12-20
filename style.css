@@ -1829,6 +1829,9 @@ main a.entrada-leer:hover {
 }
 
 .portada-titulo {
+	font-family: "Montserrat", sans-serif; /* elegida por Ronald: más limpia y liviana que Merriweather (se carga en index.html) */
+	font-weight: 500;
+	letter-spacing: -0.01em;
 	font-size: clamp(2.4rem, 6.5vw, 5rem); /* crece con la pantalla: 2.4rem en celular, 5rem en computadora */
 	line-height: 1.1;
 	margin: 0 0 36px; /* aire antes de los botones (ya no hay frase debajo: esa va en el banner de estrellas) */
