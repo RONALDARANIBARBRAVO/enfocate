@@ -1831,7 +1831,7 @@ main a.entrada-leer:hover {
 .portada-titulo {
 	font-size: clamp(2.4rem, 6.5vw, 5rem); /* crece con la pantalla: 2.4rem en celular, 5rem en computadora */
 	line-height: 1.1;
-	margin: 0 0 20px;
+	margin: 0 0 36px; /* aire antes de los botones (ya no hay frase debajo: esa va en el banner de estrellas) */
 	max-width: 13ch; /* el título se parte en 2 líneas: "Bienvenido a" / "Enfócate" */
 	color: #fff;
 	text-wrap: balance;
@@ -1839,14 +1839,6 @@ main a.entrada-leer:hover {
 /* el nombre "Enfócate" va en el dorado de la marca */
 .portada-titulo span {
 	color: #e0b34a;
-}
-
-.portada-texto {
-	font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-	line-height: 1.6;
-	max-width: 34ch;
-	margin: 0 0 32px;
-	color: rgba(255, 255, 255, 0.9);
 }
 
 /* LOS DOS BOTONES: uno sólido (acción principal) y otro solo con borde */
@@ -1919,14 +1911,96 @@ main a.entrada-leer:hover {
 		text-align: center;
 	}
 	.portada-titulo,
-	.portada-texto {
-		margin-left: auto;
-		margin-right: auto;
-	}
 	.portada-botones {
 		flex-direction: column;
 	}
 	.boton-portada {
 		text-align: center;
 	}
+}
+
+/* =====================================================================
+   COMPARTIR ESTE ARTÍCULO (al final de cada post; lo hace funcionar compartir.js)
+   Discreto a propósito: íconos y letras en gris, sin colores de marca de
+   WhatsApp ni de X, para que el sitio siga tranquilo. Al pasar el mouse
+   el botón solo se aclara a blanco.
+   ===================================================================== */
+.compartir {
+	margin: 2.5em 0 1.5em;
+	padding-top: 1.2em;
+	border-top: 1px solid #333; /* línea fina que lo separa del texto */
+}
+
+.post .compartir-titulo {
+	font-size: 0.85rem; /* pequeño, como .autor-fecha */
+	font-weight: 400;
+	color: #a8a8a8;
+	margin: 0 0 0.8em;
+}
+
+.compartir-botones {
+	display: flex;
+	flex-wrap: wrap; /* si no caben en una fila, bajan a la siguiente */
+	gap: 10px;
+}
+
+.compartir-boton {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border: 1px solid #444;
+	border-radius: 999px; /* forma de píldora */
+	background: transparent;
+	color: #a8a8a8;
+	font-family: inherit;
+	font-size: 0.85rem;
+	line-height: 1;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent; /* sin el recuadro azul al tocarlo en el celular */
+	transition: color 0.2s, border-color 0.2s;
+}
+
+.compartir-boton svg {
+	flex-shrink: 0;
+	fill: currentColor; /* el ícono toma el mismo gris que el texto */
+}
+
+/* Íconos de línea (enlace y compartir): se dibujan con trazo, no con relleno */
+.compartir-boton svg.trazo {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.compartir-boton:hover,
+.compartir-boton:focus-visible {
+	color: #fff;
+	border-color: #888;
+	text-decoration: none; /* sin subrayado, aunque los demás enlaces lo tengan */
+	background: transparent;
+}
+
+.compartir-boton:focus-visible {
+	outline: 2px solid #e0b34a; /* contorno al llegar con la tecla Tab */
+	outline-offset: 2px;
+}
+
+/* En el celular (compartir.js añade .compartir-movil) solo queda el botón "Compartir" */
+.compartir-movil .compartir-boton:not([data-compartir="menu"]) {
+	display: none;
+}
+
+.compartir-boton[hidden] {
+	display: none;
+}
+
+.compartir-aviso {
+	min-height: 1.2em; /* reserva el espacio para que nada salte al aparecer el aviso */
+	margin: 0.6em 0 0;
+	font-size: 0.8rem;
+	color: #a8a8a8;
 }
