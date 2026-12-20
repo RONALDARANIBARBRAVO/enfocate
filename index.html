@@ -34,7 +34,7 @@
 
 		<!--ENLACE AL ARCHIVO DE STYLE (CSS) -->
 
-		<link rel="stylesheet" href="style.css?v=35" />
+		<link rel="stylesheet" href="style.css?v=36" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -97,6 +97,35 @@
 				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
 			</section>
 		</header>
+
+		<!-- PORTADA (hero): foto a todo el ancho con un filtro del azul de la marca,
+		     título grande, dos botones y ondas suaves abajo.
+		     Para cambiar la foto: reemplaza el src de la <img>. El filtro de color se aplica solo (CSS). -->
+		<section class="portada" aria-labelledby="titulo-portada">
+			<img
+				class="portada-foto"
+				src="imagenes/inicio/antabamba.jpeg"
+				alt=""
+				width="1600"
+				height="1200"
+				fetchpriority="high"
+			/>
+			<div class="portada-contenido">
+				<h2 id="titulo-portada" class="portada-titulo">Recupera tu <span>atención</span></h2>
+				<p class="portada-texto">Herramientas y artículos para una vida digital más sana, a tu ritmo y sin culpas.</p>
+				<div class="portada-botones">
+					<a href="blog.html" class="boton-portada boton-solido">Leer el blog</a>
+					<a href="nosotros.html" class="boton-portada boton-borde">Conócenos</a>
+				</div>
+			</div>
+			<!-- ONDAS: tres capas SVG con transparencia. La última tiene el color del fondo
+			     de abajo (#1a1a1a), así la portada "se funde" con el contenido. -->
+			<svg class="portada-ondas" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+				<path class="onda onda-1" d="M0,70 C240,20 480,120 720,80 C960,40 1200,110 1440,60 L1440,160 L0,160 Z" />
+				<path class="onda onda-2" d="M0,110 C300,60 520,150 820,105 C1080,70 1260,130 1440,100 L1440,160 L0,160 Z" />
+				<path class="onda onda-3" d="M0,135 C260,110 560,160 860,130 C1120,108 1300,150 1440,128 L1440,160 L0,160 Z" />
+			</svg>
+		</section>
 
 		<!--CONTENIDO PRINCIPAL (MAIN)-->
 		<div class="fondo-contenido">	

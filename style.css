@@ -1775,3 +1775,158 @@ main a.entrada-leer:hover {
 		line-height: 1.7;
 	}
 }
+
+/* =====================================================================
+   PORTADA DEL INICIO (hero) — solo en index.html
+   Foto a todo el ancho + filtro "duotono" con el azul de la marca,
+   título grande, dos botones y ondas suaves abajo.
+   ===================================================================== */
+.portada {
+	position: relative; /* la foto, el velo y las ondas se ubican respecto a esta caja */
+	overflow: hidden;
+	min-height: clamp(460px, 78vh, 720px); /* alto: casi toda la pantalla, sin exagerar */
+	display: flex;
+	align-items: center;
+	background-color: #2f4a6b; /* el AZUL de la marca: es el color del duotono */
+	isolation: isolate; /* la mezcla de colores queda solo dentro de la portada */
+}
+
+/* LA FOTO: en blanco y negro y "mezclada" con el azul de fondo.
+   mix-blend-mode: luminosity = usa las luces y sombras de la foto, pero los colores del fondo.
+   Resultado: una foto en tonos azules que combina con el sitio (efecto duotono). */
+.portada-foto {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover; /* llena la caja sin deformarse (recorta lo que sobra) */
+	object-position: center 35%; /* muestra más las montañas */
+	filter: grayscale(1) contrast(1.05);
+	mix-blend-mode: luminosity;
+	opacity: 0.6;
+	z-index: -2;
+}
+
+/* VELO: oscurece suavemente la izquierda (donde va el texto) para que se lea bien,
+   y agrega un brillo dorado MUY tenue arriba a la derecha (el sol de la marca). */
+.portada::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		radial-gradient(ellipse at 85% 15%, rgba(224, 179, 74, 0.22), transparent 50%),
+		linear-gradient(90deg, rgba(10, 18, 32, 0.78) 0%, rgba(10, 18, 32, 0.45) 55%, rgba(10, 18, 32, 0.15) 100%);
+}
+
+.portada-contenido {
+	position: relative;
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 60px 20px 140px; /* abajo más espacio: ahí van las ondas */
+	box-sizing: border-box;
+}
+
+.portada-titulo {
+	font-size: clamp(2.4rem, 6.5vw, 5rem); /* crece con la pantalla: 2.4rem en celular, 5rem en computadora */
+	line-height: 1.1;
+	margin: 0 0 20px;
+	max-width: 12ch; /* el título se parte en 2 líneas */
+	color: #fff;
+	text-wrap: balance;
+}
+/* la palabra clave va en el dorado de la marca */
+.portada-titulo span {
+	color: #e0b34a;
+}
+
+.portada-texto {
+	font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+	line-height: 1.6;
+	max-width: 34ch;
+	margin: 0 0 32px;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+/* LOS DOS BOTONES: uno sólido (acción principal) y otro solo con borde */
+.portada-botones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+.boton-portada {
+	display: inline-block;
+	padding: 14px 28px;
+	border-radius: 8px;
+	font-weight: 700;
+	text-decoration: none;
+	border: 2px solid #e0b34a;
+	transition: background-color 0.3s ease, color 0.3s ease; /* cambio de color lento y tranquilo */
+}
+.boton-solido {
+	background-color: #e0b34a;
+	color: #142236;
+}
+.boton-solido:hover {
+	background-color: #ecc66a;
+	border-color: #ecc66a;
+}
+.boton-borde {
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.8);
+}
+.boton-borde:hover {
+	background-color: rgba(255, 255, 255, 0.12);
+}
+.boton-portada:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+
+/* LAS ONDAS: tres capas, de la más transparente (atrás) a la sólida (adelante).
+   La sólida tiene el color del fondo de la página (#1a1a1a). */
+.portada-ondas {
+	position: absolute;
+	left: 0;
+	bottom: -1px; /* -1px evita una rayita entre la onda y el contenido */
+	width: 100%;
+	height: clamp(70px, 11vw, 160px);
+	display: block;
+}
+.onda-1 {
+	fill: rgba(224, 179, 74, 0.12); /* dorado muy suave */
+}
+.onda-2 {
+	fill: rgba(255, 255, 255, 0.1);
+}
+.onda-3 {
+	fill: #1a1a1a;
+}
+
+/* En celular: el texto centrado y los botones a todo el ancho */
+@media (max-width: 600px) {
+	.portada {
+		min-height: 0;
+	}
+	.portada::before {
+		background:
+			radial-gradient(ellipse at 85% 10%, rgba(224, 179, 74, 0.2), transparent 50%),
+			rgba(10, 18, 32, 0.55);
+	}
+	.portada-contenido {
+		padding: 50px 20px 110px;
+		text-align: center;
+	}
+	.portada-titulo,
+	.portada-texto {
+		margin-left: auto;
+		margin-right: auto;
+	}
+	.portada-botones {
+		flex-direction: column;
+	}
+	.boton-portada {
+		text-align: center;
+	}
+}
