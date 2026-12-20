@@ -1800,10 +1800,10 @@ main a.entrada-leer:hover {
 	width: 100%;
 	height: 100%;
 	object-fit: cover; /* llena la caja sin deformarse (recorta lo que sobra) */
-	object-position: center 35%; /* muestra más las montañas */
+	object-position: center 60%; /* muestra el cielo, la orilla y la persona caminando */
 	filter: grayscale(1) contrast(1.05);
 	mix-blend-mode: luminosity;
-	opacity: 0.6;
+	opacity: 0.8; /* la foto de la playa es oscura: un poco más visible */
 	z-index: -2;
 }
 
