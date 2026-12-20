@@ -2008,3 +2008,31 @@ main a.entrada-leer:hover {
 	font-size: 0.8rem;
 	color: #a8a8a8;
 }
+
+/* =====================================================================
+   TIPOGRAFÍA: MEZCLA MONTSERRAT + MERRIWEATHER (elegida por Ronald)
+   Montserrat (moderna, limpia) en lo que se "escanea": menú, títulos,
+   fechas, enlaces "Leer más" y botones. Merriweather se queda en los
+   textos largos (párrafos de los artículos y resúmenes), porque se lee
+   más cómoda en pantalla. El logo es una imagen y no cambia.
+   Montserrat se carga en el <head> de cada página, junto a Merriweather.
+   ===================================================================== */
+nav,
+h2, h3, h4, h5, h6,
+button,
+input,
+.ver-todos,
+.articulo-fecha,
+.articulo-leer,
+.entrada-fecha,
+.entrada-leer,
+#contador button,
+.cal-cabecera button,
+#busqueda,
+.ver-mas,
+.compartir-boton {
+	font-family: "Montserrat", sans-serif;
+}
+h2, h3 {
+	letter-spacing: -0.01em; /* Montserrat es ancha: un pelito más junta se ve mejor en títulos */
+}
