@@ -37,7 +37,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
 
-		<link rel="stylesheet" href="../style.css?v=35" />
+		<link rel="stylesheet" href="../style.css?v=37" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="../imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -160,6 +160,34 @@
 
 					<br />
 
+					<!-- COMPARTIR ESTE ARTÍCULO: lo hace funcionar compartir.js.
+					     Sin JavaScript, WhatsApp y X siguen funcionando porque son enlaces normales.
+					     En el celular, compartir.js cambia los botones por uno solo, "Compartir",
+					     que abre el menú del propio teléfono. Estilos: .compartir en style.css -->
+					<section class="compartir" aria-labelledby="compartir-titulo">
+						<h3 id="compartir-titulo" class="compartir-titulo">Compartir este artículo</h3>
+						<div class="compartir-botones">
+							<a class="compartir-boton" href="https://wa.me/?text=%C2%BFMirar%20pornograf%C3%ADa%20es%20malo%3F%20https%3A%2F%2Fenfocate.pe%2Fposts%2Fpost4.html" target="_blank" rel="noopener">
+								<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
+								<span>WhatsApp</span>
+							</a>
+							<a class="compartir-boton" href="https://x.com/intent/post?text=%C2%BFMirar%20pornograf%C3%ADa%20es%20malo%3F&amp;url=https%3A%2F%2Fenfocate.pe%2Fposts%2Fpost4.html" target="_blank" rel="noopener">
+								<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" /></svg>
+								<span>X</span>
+							</a>
+							<button type="button" class="compartir-boton" data-compartir="copiar">
+								<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="trazo"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5" /><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" /></svg>
+								<span>Copiar enlace</span>
+							</button>
+							<button type="button" class="compartir-boton" data-compartir="menu" hidden>
+								<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" class="trazo"><path d="M12 15V3" /><path d="M7 8l5-5 5 5" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>
+								<span>Compartir</span>
+							</button>
+						</div>
+						<!-- Aviso "Enlace copiado": role="status" hace que los lectores de pantalla lo anuncien -->
+						<p class="compartir-aviso" role="status"></p>
+					</section>
+
 					<a href="../index.html">← Volver al inicio</a>
 				</article>
 			</main>
@@ -215,6 +243,8 @@
 		<button type="button" id="volver-arriba" class="volver-arriba" aria-label="Volver arriba" title="Volver arriba">↑</button>
 		<script src="../script.js?v=8"></script>
 		<script src="../volver-arriba.js"></script>
+		<!-- BOTONES PARA COMPARTIR el artículo (WhatsApp, X, copiar enlace) -->
+		<script src="../compartir.js"></script>
 		<!-- ANIMACIONES: hace aparecer imágenes y noticias al bajar -->
 		<script src="../animaciones.js?v=2"></script>
 	</body>
