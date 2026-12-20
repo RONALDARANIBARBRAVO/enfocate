@@ -1832,11 +1832,11 @@ main a.entrada-leer:hover {
 	font-size: clamp(2.4rem, 6.5vw, 5rem); /* crece con la pantalla: 2.4rem en celular, 5rem en computadora */
 	line-height: 1.1;
 	margin: 0 0 20px;
-	max-width: 12ch; /* el título se parte en 2 líneas */
+	max-width: 13ch; /* el título se parte en 2 líneas: "Bienvenido a" / "Enfócate" */
 	color: #fff;
 	text-wrap: balance;
 }
-/* la palabra clave va en el dorado de la marca */
+/* el nombre "Enfócate" va en el dorado de la marca */
 .portada-titulo span {
 	color: #e0b34a;
 }
