@@ -1831,7 +1831,7 @@ main a.entrada-leer:hover {
 .portada-titulo {
 	font-size: clamp(2.4rem, 6.5vw, 5rem); /* crece con la pantalla: 2.4rem en celular, 5rem en computadora */
 	line-height: 1.1;
-	margin: 0 0 20px;
+	margin: 0 0 36px; /* aire antes de los botones (ya no hay frase debajo: esa va en el banner de estrellas) */
 	max-width: 13ch; /* el título se parte en 2 líneas: "Bienvenido a" / "Enfócate" */
 	color: #fff;
 	text-wrap: balance;
@@ -1839,14 +1839,6 @@ main a.entrada-leer:hover {
 /* el nombre "Enfócate" va en el dorado de la marca */
 .portada-titulo span {
 	color: #e0b34a;
-}
-
-.portada-texto {
-	font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-	line-height: 1.6;
-	max-width: 34ch;
-	margin: 0 0 32px;
-	color: rgba(255, 255, 255, 0.9);
 }
 
 /* LOS DOS BOTONES: uno sólido (acción principal) y otro solo con borde */
@@ -1919,10 +1911,6 @@ main a.entrada-leer:hover {
 		text-align: center;
 	}
 	.portada-titulo,
-	.portada-texto {
-		margin-left: auto;
-		margin-right: auto;
-	}
 	.portada-botones {
 		flex-direction: column;
 	}
