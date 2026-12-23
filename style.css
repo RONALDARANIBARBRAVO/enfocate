@@ -1207,6 +1207,14 @@ body > header nav a.activo::after {
 	font-weight: 500;
 }
 
+/* Solo en computadora: el título un 25 % más grande (1.5rem -> 1.875rem),
+   para que sea lo primero que se lea en una pantalla ancha */
+@media (min-width: 1001px) {
+	.contenedor-inicio .proposito-texto > h2 {
+		font-size: 1.875rem;
+	}
+}
+
 .banner-motivador {
 	/* PASO 2: antes el banner se estiraba (flex: 1) para terminar a la altura de las noticias.
 	   Ya no hay noticias al lado, así que le damos un ALTO FIJO más bajito: queda "recortado". */
