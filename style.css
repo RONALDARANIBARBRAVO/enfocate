@@ -1200,6 +1200,13 @@ body > header nav a.activo::after {
 	text-align: center;
 }
 
+/* El subtítulo va más delgado y pequeño que el título: así no compiten
+   y se lee como la respuesta (mismo grosor que el título de la portada) */
+.contenedor-inicio .proposito-texto > h3 {
+	font-size: 1.05rem;
+	font-weight: 500;
+}
+
 .banner-motivador {
 	/* PASO 2: antes el banner se estiraba (flex: 1) para terminar a la altura de las noticias.
 	   Ya no hay noticias al lado, así que le damos un ALTO FIJO más bajito: queda "recortado". */
