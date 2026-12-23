@@ -1778,7 +1778,7 @@ main a.entrada-leer:hover {
 
 /* =====================================================================
    PORTADA DEL INICIO (hero) — solo en index.html
-   Foto a todo el ancho + filtro "duotono" con el azul de la marca,
+   Foto a todo el ancho con sus colores reales + velo azul de la marca detrás del texto,
    título grande, dos botones y ondas suaves abajo.
    ===================================================================== */
 .portada {
@@ -1787,13 +1787,11 @@ main a.entrada-leer:hover {
 	min-height: clamp(460px, 78vh, 720px); /* alto: casi toda la pantalla, sin exagerar */
 	display: flex;
 	align-items: center;
-	background-color: #2f4a6b; /* el AZUL de la marca: es el color del duotono */
-	isolation: isolate; /* la mezcla de colores queda solo dentro de la portada */
+	background-color: #2f4a6b; /* el AZUL de la marca: se ve mientras carga la foto */
+	isolation: isolate; /* la foto y el velo quedan detrás del texto, solo dentro de la portada */
 }
 
-/* LA FOTO: en blanco y negro y "mezclada" con el azul de fondo.
-   mix-blend-mode: luminosity = usa las luces y sombras de la foto, pero los colores del fondo.
-   Resultado: una foto en tonos azules que combina con el sitio (efecto duotono). */
+/* LA FOTO: con sus colores originales. El azul lo pone el velo de abajo (.portada::before). */
 .portada-foto {
 	position: absolute;
 	inset: 0;
@@ -1801,22 +1799,23 @@ main a.entrada-leer:hover {
 	height: 100%;
 	object-fit: cover; /* llena la caja sin deformarse (recorta lo que sobra) */
 	object-position: center 60%; /* muestra el cielo, la orilla y la persona caminando */
-	filter: grayscale(1) contrast(1.05);
-	mix-blend-mode: luminosity;
-	opacity: 0.8; /* la foto de la playa es oscura: un poco más visible */
 	z-index: -2;
 }
 
-/* VELO: oscurece suavemente la izquierda (donde va el texto) para que se lea bien,
-   y agrega un brillo dorado MUY tenue arriba a la derecha (el sol de la marca). */
+/* VELO: azul fuerte a la izquierda (donde va el texto) para que se lea bien,
+   y casi transparente a la derecha para que se vean los colores del cielo. */
 .portada::before {
 	content: "";
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background:
-		radial-gradient(ellipse at 85% 15%, rgba(224, 179, 74, 0.22), transparent 50%),
-		linear-gradient(90deg, rgba(10, 18, 32, 0.78) 0%, rgba(10, 18, 32, 0.45) 55%, rgba(10, 18, 32, 0.15) 100%);
+	background: linear-gradient(
+		90deg,
+		rgba(24, 42, 68, 0.88) 0%,
+		rgba(26, 45, 72, 0.81) 38%,
+		rgba(38, 62, 94, 0.4) 64%,
+		rgba(47, 74, 107, 0.12) 100%
+	);
 }
 
 .portada-contenido {
@@ -1906,9 +1905,14 @@ main a.entrada-leer:hover {
 		min-height: 0;
 	}
 	.portada::before {
-		background:
-			radial-gradient(ellipse at 85% 10%, rgba(224, 179, 74, 0.2), transparent 50%),
-			rgba(10, 18, 32, 0.55);
+		/* el texto ocupa todo el ancho: el velo va de arriba a abajo */
+		background: linear-gradient(
+			180deg,
+			rgba(28, 48, 76, 0.5) 0%,
+			rgba(26, 45, 72, 0.7) 28%,
+			rgba(26, 45, 72, 0.66) 70%,
+			rgba(38, 62, 94, 0.3) 100%
+		);
 	}
 	.portada-contenido {
 		padding: 50px 20px 110px;
