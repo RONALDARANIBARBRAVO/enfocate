@@ -1194,6 +1194,12 @@ body > header nav a.activo::after {
 	display: flow-root;
 }
 
+/* Título y subtítulo del Inicio, centrados sobre las tarjetas de datos */
+.contenedor-inicio .proposito-texto > h2,
+.contenedor-inicio .proposito-texto > h3 {
+	text-align: center;
+}
+
 .banner-motivador {
 	/* PASO 2: antes el banner se estiraba (flex: 1) para terminar a la altura de las noticias.
 	   Ya no hay noticias al lado, así que le damos un ALTO FIJO más bajito: queda "recortado". */
