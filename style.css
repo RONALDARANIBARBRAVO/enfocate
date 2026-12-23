@@ -1198,6 +1198,9 @@ body > header nav a.activo::after {
 .contenedor-inicio .proposito-texto > h2,
 .contenedor-inicio .proposito-texto > h3 {
 	text-align: center;
+}
+
+.contenedor-inicio .proposito-texto > h2 {
 	text-wrap: balance; /* reparte las líneas: en celulares angostos no queda una palabra sola abajo */
 }
 
