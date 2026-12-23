@@ -1198,6 +1198,7 @@ body > header nav a.activo::after {
 .contenedor-inicio .proposito-texto > h2,
 .contenedor-inicio .proposito-texto > h3 {
 	text-align: center;
+	text-wrap: balance; /* reparte las líneas: en celulares angostos no queda una palabra sola abajo */
 }
 
 /* El subtítulo va más delgado y pequeño que el título: así no compiten
