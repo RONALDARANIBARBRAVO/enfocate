@@ -1778,7 +1778,7 @@ main a.entrada-leer:hover {
 
 /* =====================================================================
    PORTADA DEL INICIO (hero) — solo en index.html
-   Foto a todo el ancho con sus colores reales + velo azul de la marca detrás del texto,
+   Foto a todo el ancho con sus colores originales, sin filtros,
    título grande, dos botones y ondas suaves abajo.
    ===================================================================== */
 .portada {
@@ -1788,10 +1788,11 @@ main a.entrada-leer:hover {
 	display: flex;
 	align-items: center;
 	background-color: #2f4a6b; /* el AZUL de la marca: se ve mientras carga la foto */
-	isolation: isolate; /* la foto y el velo quedan detrás del texto, solo dentro de la portada */
+	isolation: isolate; /* la foto queda detrás del texto, solo dentro de la portada */
 }
 
-/* LA FOTO: con sus colores originales. El azul lo pone el velo de abajo (.portada::before). */
+/* LA FOTO: con sus colores originales, sin filtros ni velos.
+   Para que el texto se lea, la sombra va en las letras (.portada-titulo), no sobre la foto. */
 .portada-foto {
 	position: absolute;
 	inset: 0;
@@ -1800,22 +1801,6 @@ main a.entrada-leer:hover {
 	object-fit: cover; /* llena la caja sin deformarse (recorta lo que sobra) */
 	object-position: center 60%; /* muestra el cielo, la orilla y la persona caminando */
 	z-index: -2;
-}
-
-/* VELO: azul fuerte a la izquierda (donde va el texto) para que se lea bien,
-   y casi transparente a la derecha para que se vean los colores del cielo. */
-.portada::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: linear-gradient(
-		90deg,
-		rgba(24, 42, 68, 0.88) 0%,
-		rgba(26, 45, 72, 0.81) 38%,
-		rgba(38, 62, 94, 0.4) 64%,
-		rgba(47, 74, 107, 0.12) 100%
-	);
 }
 
 .portada-contenido {
@@ -1836,6 +1821,11 @@ main a.entrada-leer:hover {
 	margin: 0 0 36px; /* aire antes de los botones (ya no hay frase debajo: esa va en el banner de estrellas) */
 	max-width: 13ch; /* el título se parte en 2 líneas: "Bienvenido a" / "Enfócate" */
 	color: #fff;
+	text-shadow: /* sombra suave: separa las letras del cielo claro */
+		0 0 3px rgba(0, 0, 0, 0.6),
+		0 1px 8px rgba(0, 0, 0, 0.6),
+		0 0 22px rgba(0, 0, 0, 0.55),
+		0 0 44px rgba(0, 0, 0, 0.45);
 	text-wrap: balance;
 }
 /* el nombre "Enfócate" va en el dorado de la marca */
@@ -1868,11 +1858,12 @@ main a.entrada-leer:hover {
 	border-color: #ecc66a;
 }
 .boton-borde {
+	background-color: rgba(0, 0, 0, 0.5); /* fondo oscuro transparente: se lee sobre el cielo claro */
 	color: #fff;
 	border-color: rgba(255, 255, 255, 0.8);
 }
 .boton-borde:hover {
-	background-color: rgba(255, 255, 255, 0.12);
+	background-color: rgba(0, 0, 0, 0.65);
 }
 .boton-portada:focus-visible {
 	outline: 2px solid #fff;
@@ -1899,20 +1890,17 @@ main a.entrada-leer:hover {
 	fill: #1a1a1a;
 }
 
+/* En tablet: se muestra el lado izquierdo de la foto, así el sol no queda detrás del título */
+@media (min-width: 601px) and (max-width: 1000px) {
+	.portada-foto {
+		object-position: left 60%;
+	}
+}
+
 /* En celular: el texto centrado y los botones a todo el ancho */
 @media (max-width: 600px) {
 	.portada {
 		min-height: 0;
-	}
-	.portada::before {
-		/* el texto ocupa todo el ancho: el velo va de arriba a abajo */
-		background: linear-gradient(
-			180deg,
-			rgba(28, 48, 76, 0.5) 0%,
-			rgba(26, 45, 72, 0.7) 28%,
-			rgba(26, 45, 72, 0.66) 70%,
-			rgba(38, 62, 94, 0.3) 100%
-		);
 	}
 	.portada-contenido {
 		padding: 50px 20px 110px;
