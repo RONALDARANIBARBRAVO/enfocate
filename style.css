@@ -1803,13 +1803,13 @@ main a.entrada-leer:hover {
 }
 
 /* VELO: el mismo azul en toda la foto, para que el tono se vea parejo de lado a lado.
-   El último número (0.55) es la intensidad: más bajo = más colores de la foto. */
+   El último número (0.4) es la intensidad: más bajo = más colores de la foto. */
 .portada::before {
 	content: "";
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background-color: rgba(30, 51, 80, 0.55);
+	background-color: rgba(30, 51, 80, 0.4);
 }
 
 .portada-contenido {
@@ -1830,7 +1830,10 @@ main a.entrada-leer:hover {
 	margin: 0 0 36px; /* aire antes de los botones (ya no hay frase debajo: esa va en el banner de estrellas) */
 	max-width: 13ch; /* el título se parte en 2 líneas: "Bienvenido a" / "Enfócate" */
 	color: #fff;
-	text-shadow: 0 1px 4px rgba(10, 18, 32, 0.35), 0 0 28px rgba(10, 18, 32, 0.45); /* sombra suave: separa las letras del cielo */
+	text-shadow: /* sombra suave: separa las letras del cielo */
+		0 0 3px rgba(10, 18, 32, 0.4),
+		0 1px 8px rgba(10, 18, 32, 0.45),
+		0 0 28px rgba(10, 18, 32, 0.55);
 	text-wrap: balance;
 }
 /* el nombre "Enfócate" va en el dorado de la marca */
@@ -1863,11 +1866,12 @@ main a.entrada-leer:hover {
 	border-color: #ecc66a;
 }
 .boton-borde {
+	background-color: rgba(10, 18, 32, 0.3); /* fondo oscuro transparente: se lee sobre el cielo claro */
 	color: #fff;
 	border-color: rgba(255, 255, 255, 0.8);
 }
 .boton-borde:hover {
-	background-color: rgba(255, 255, 255, 0.12);
+	background-color: rgba(10, 18, 32, 0.5);
 }
 .boton-portada:focus-visible {
 	outline: 2px solid #fff;
