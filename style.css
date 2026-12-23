@@ -1778,7 +1778,7 @@ main a.entrada-leer:hover {
 
 /* =====================================================================
    PORTADA DEL INICIO (hero) — solo en index.html
-   Foto a todo el ancho con sus colores reales + velo azul de la marca detrás del texto,
+   Foto a todo el ancho con sus colores reales + velo azul parejo,
    título grande, dos botones y ondas suaves abajo.
    ===================================================================== */
 .portada {
@@ -1802,20 +1802,14 @@ main a.entrada-leer:hover {
 	z-index: -2;
 }
 
-/* VELO: azul fuerte a la izquierda (donde va el texto) para que se lea bien,
-   y casi transparente a la derecha para que se vean los colores del cielo. */
+/* VELO: el mismo azul en toda la foto, para que el tono se vea parejo de lado a lado.
+   El último número (0.55) es la intensidad: más bajo = más colores de la foto. */
 .portada::before {
 	content: "";
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background: linear-gradient(
-		90deg,
-		rgba(24, 42, 68, 0.88) 0%,
-		rgba(26, 45, 72, 0.81) 38%,
-		rgba(38, 62, 94, 0.4) 64%,
-		rgba(47, 74, 107, 0.12) 100%
-	);
+	background-color: rgba(30, 51, 80, 0.55);
 }
 
 .portada-contenido {
@@ -1836,6 +1830,7 @@ main a.entrada-leer:hover {
 	margin: 0 0 36px; /* aire antes de los botones (ya no hay frase debajo: esa va en el banner de estrellas) */
 	max-width: 13ch; /* el título se parte en 2 líneas: "Bienvenido a" / "Enfócate" */
 	color: #fff;
+	text-shadow: 0 1px 4px rgba(10, 18, 32, 0.35), 0 0 28px rgba(10, 18, 32, 0.45); /* sombra suave: separa las letras del cielo */
 	text-wrap: balance;
 }
 /* el nombre "Enfócate" va en el dorado de la marca */
@@ -1899,20 +1894,17 @@ main a.entrada-leer:hover {
 	fill: #1a1a1a;
 }
 
+/* En tablet: se muestra el lado izquierdo de la foto, así el sol no queda detrás del título */
+@media (min-width: 601px) and (max-width: 1000px) {
+	.portada-foto {
+		object-position: left 60%;
+	}
+}
+
 /* En celular: el texto centrado y los botones a todo el ancho */
 @media (max-width: 600px) {
 	.portada {
 		min-height: 0;
-	}
-	.portada::before {
-		/* el texto ocupa todo el ancho: el velo va de arriba a abajo */
-		background: linear-gradient(
-			180deg,
-			rgba(28, 48, 76, 0.5) 0%,
-			rgba(26, 45, 72, 0.7) 28%,
-			rgba(26, 45, 72, 0.66) 70%,
-			rgba(38, 62, 94, 0.3) 100%
-		);
 	}
 	.portada-contenido {
 		padding: 50px 20px 110px;
