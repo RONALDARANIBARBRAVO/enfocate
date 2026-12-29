@@ -37,7 +37,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-		<link rel="stylesheet" href="../style.css?v=37" />
+		<link rel="stylesheet" href="../style.css?v=47" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="../imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -67,10 +67,21 @@
 				</a>
 			</h1>
 
-			<nav aria-label="Navegación principal">
+			<!-- BOTÓN DEL MENÚ: solo se ve en celular. Abre y cierra el menú (ver script.js) -->
+			<button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Menú">
+				<svg class="icono-abrir" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+					<path d="M4 7h16M4 12h16M4 17h16" />
+				</svg>
+				<svg class="icono-cerrar" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+					<path d="M6 6l12 12M18 6L6 18" />
+				</svg>
+			</button>
+
+			<nav id="menu-principal" aria-label="Navegación principal">
 				<ul>
 					<li><a href="../index.html">Inicio</a></li>
 					<li><a href="../blog.html">Blog</a></li>
+					<li><a href="../herramientas.html">Herramientas</a></li>
 					<li><a href="../nosotros.html">Nosotros</a></li>
 					<li><a href="../contacto.html">Contacto</a></li>
 				</ul>
@@ -241,7 +252,7 @@
 		</footer>
 		<!-- BOTÓN "VOLVER ARRIBA": empieza invisible; volver-arriba.js lo muestra al bajar -->
 		<button type="button" id="volver-arriba" class="volver-arriba" aria-label="Volver arriba" title="Volver arriba">↑</button>
-		<script src="../script.js?v=8"></script>
+		<script src="../script.js?v=9"></script>
 		<script src="../volver-arriba.js"></script>
 		<!-- BOTONES PARA COMPARTIR el artículo (WhatsApp, X, copiar enlace) -->
 		<script src="../compartir.js"></script>

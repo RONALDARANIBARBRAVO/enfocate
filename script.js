@@ -246,3 +246,27 @@ if (botonAviso) {
 		aviso.close();
 	});
 }
+
+// ===== MENÚ HAMBURGUESA (celular) =====
+// El botón de tres rayas muestra u oculta el menú. El diseño está en style.css.
+const botonMenu = document.querySelector(".boton-menu");
+const menuPrincipal = document.getElementById("menu-principal");
+
+function cambiarMenu(abrir) {
+	menuPrincipal.classList.toggle("abierto", abrir);
+	botonMenu.setAttribute("aria-expanded", String(abrir)); // avisa a los lectores de pantalla
+}
+
+if (botonMenu && menuPrincipal) {
+	botonMenu.addEventListener("click", function () {
+		cambiarMenu(!menuPrincipal.classList.contains("abierto"));
+	});
+
+	// Con la tecla Escape también se cierra
+	document.addEventListener("keydown", function (evento) {
+		if (evento.key === "Escape" && menuPrincipal.classList.contains("abierto")) {
+			cambiarMenu(false);
+			botonMenu.focus();
+		}
+	});
+}

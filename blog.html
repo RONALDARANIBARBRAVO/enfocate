@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=35" />
+		<link rel="stylesheet" href="style.css?v=47" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -57,10 +57,21 @@
 				</a>
 			</h1>
 
-			<nav aria-label="Navegación principal">
+			<!-- BOTÓN DEL MENÚ: solo se ve en celular. Abre y cierra el menú (ver script.js) -->
+			<button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Menú">
+				<svg class="icono-abrir" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+					<path d="M4 7h16M4 12h16M4 17h16" />
+				</svg>
+				<svg class="icono-cerrar" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+					<path d="M6 6l12 12M18 6L6 18" />
+				</svg>
+			</button>
+
+			<nav id="menu-principal" aria-label="Navegación principal">
 				<ul>
 					<li><a href="index.html">Inicio</a></li>
 					<li><a href="blog.html" class="activo">Blog</a></li>
+					<li><a href="herramientas.html">Herramientas</a></li>
 					<li><a href="nosotros.html">Nosotros</a></li>
 					<li><a href="contacto.html">Contacto</a></li>
 				</ul>
@@ -192,7 +203,7 @@
 			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
 		</footer>
 
-		<script src="script.js?v=8"></script>
+		<script src="script.js?v=9"></script>
 		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
 		<script src="animaciones.js?v=2"></script>
 		<!-- BLOG: muestra 6 tarjetas por sección y el botón "Ver más" si hay más -->
