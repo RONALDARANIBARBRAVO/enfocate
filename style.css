@@ -2114,22 +2114,88 @@ main a.libro-enlace:focus-visible {
 	}
 }
 
-/* MENÚ EN CELULAR: con "Herramientas" son 5 enlaces; menos espacio entre ellos para que quepan en una fila */
+/* =====================================================================
+   MENÚ HAMBURGUESA (solo en celular: 600px o menos)
+   Arriba: logo a la izquierda y botón de tres rayas a la derecha.
+   Al tocarlo, script.js le pone la clase "abierto" al menú y se despliega
+   debajo, con un enlace por fila. En tablet y computadora no cambia nada.
+   ===================================================================== */
+.boton-menu {
+	display: none; /* en computadora y tablet no existe */
+}
+
 @media (max-width: 600px) {
+	body > header {
+		flex-direction: row; /* logo y botón en la misma fila; lo demás baja */
+	}
+	body > header h1 {
+		margin: 0 auto 0 0; /* empuja el botón hacia la derecha */
+	}
+
+	.boton-menu {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px; /* tamaño cómodo para el dedo */
+		height: 44px;
+		padding: 0;
+		border: none;
+		border-radius: 6px;
+		background: transparent;
+		color: white;
+		cursor: pointer;
+	}
+	.boton-menu svg {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+	.boton-menu:focus-visible {
+		outline: 2px solid #e0b34a;
+		outline-offset: 2px;
+	}
+	/* Tres rayas cuando está cerrado, una X cuando está abierto */
+	.boton-menu .icono-cerrar,
+	.boton-menu[aria-expanded="true"] .icono-abrir {
+		display: none;
+	}
+	.boton-menu[aria-expanded="true"] .icono-cerrar {
+		display: block;
+	}
+
+	body > header nav {
+		display: none; /* cerrado */
+		flex-basis: 100%; /* ocupa su propia fila, debajo del logo */
+	}
+	body > header nav.abierto {
+		display: block;
+	}
 	body > header nav ul {
-		gap: 12px 14px;
+		flex-direction: column; /* un enlace debajo de otro */
+		gap: 0;
+	}
+	body > header nav li {
+		border-top: 1px solid rgba(255, 255, 255, 0.15);
+		padding: 10px 0;
 	}
 	body > header nav a {
-		font-size: 0.9rem;
+		display: inline-block; /* así el subrayado dorado mide lo mismo que la palabra */
+		padding: 4px 0;
+	}
+
+	#buscador {
+		flex-basis: 100%;
+		justify-content: center;
 	}
 }
 
-/* Celulares angostos (380px o menos): un poco más junto, para que el menú siga en una fila */
-@media (max-width: 380px) {
-	body > header nav ul {
-		gap: 12px 10px;
+/* Si el navegador tiene JavaScript apagado, el botón no serviría: se muestra el menú siempre */
+@media (max-width: 600px) and (scripting: none) {
+	.boton-menu {
+		display: none;
 	}
-	body > header nav a {
-		font-size: 0.82rem;
+	body > header nav {
+		display: block;
 	}
 }

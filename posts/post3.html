@@ -67,7 +67,17 @@
 				</a>
 			</h1>
 
-			<nav aria-label="Navegación principal">
+			<!-- BOTÓN DEL MENÚ: solo se ve en celular. Abre y cierra el menú (ver script.js) -->
+			<button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Menú">
+				<svg class="icono-abrir" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+					<path d="M4 7h16M4 12h16M4 17h16" />
+				</svg>
+				<svg class="icono-cerrar" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+					<path d="M6 6l12 12M18 6L6 18" />
+				</svg>
+			</button>
+
+			<nav id="menu-principal" aria-label="Navegación principal">
 				<ul>
 					<li><a href="../index.html">Inicio</a></li>
 					<li><a href="../blog.html">Blog</a></li>
@@ -244,7 +254,7 @@
 		</footer>
 		<!-- BOTÓN "VOLVER ARRIBA": empieza invisible; volver-arriba.js lo muestra al bajar -->
 		<button type="button" id="volver-arriba" class="volver-arriba" aria-label="Volver arriba" title="Volver arriba">↑</button>
-		<script src="../script.js?v=8"></script>
+		<script src="../script.js?v=9"></script>
 		<script src="../volver-arriba.js"></script>
 		<!-- BOTONES PARA COMPARTIR el artículo (WhatsApp, X, copiar enlace) -->
 		<script src="../compartir.js"></script>
