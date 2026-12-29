@@ -1996,7 +1996,7 @@ h2, h3 {
 }
 
 /* =====================================================================
-   LIBROS RECOMENDADOS (libros.html)
+   HERRAMIENTAS: LIBROS (herramientas.html)
    Una tarjeta por libro: portada sencilla a la izquierda y texto a la derecha.
    Las portadas se dibujan aquí con el azul de la marca (sin imágenes).
    ===================================================================== */
@@ -2114,12 +2114,22 @@ main a.libro-enlace:focus-visible {
 	}
 }
 
-/* MENÚ EN CELULAR: con "Libros" son 5 enlaces; menos espacio entre ellos para que quepan en una fila */
+/* MENÚ EN CELULAR: con "Herramientas" son 5 enlaces; menos espacio entre ellos para que quepan en una fila */
 @media (max-width: 600px) {
 	body > header nav ul {
 		gap: 12px 14px;
 	}
 	body > header nav a {
 		font-size: 0.9rem;
+	}
+}
+
+/* Celulares angostos (380px o menos): un poco más junto, para que el menú siga en una fila */
+@media (max-width: 380px) {
+	body > header nav ul {
+		gap: 12px 10px;
+	}
+	body > header nav a {
+		font-size: 0.82rem;
 	}
 }
