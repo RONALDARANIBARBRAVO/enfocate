@@ -2037,20 +2037,21 @@ main .libro {
 	color: white;
 	font-family: "Montserrat", sans-serif;
 }
-/* UN COLOR POR LIBRO: el color principal de su portada real, en tono sobrio.
+/* COLORES POR LIBRO: un color principal, tomado de su portada real en tono sobrio,
+   y un solo color de detalle en el lomo y las letras.
    Sin ninguna de estas clases, la portada queda en el azul de la marca. */
 .portada-blanca {
 	background-color: #f4f2ec;
-	border-left-color: #cfcabd;
+	border-left-color: #1f5c43; /* detalle: verde */
 	color: #1f5c43; /* verde oscuro, como las letras del libro */
 }
 .portada-roja {
 	background-color: #9c2f2f;
-	border-left-color: #702020;
+	border-left-color: #f4e3dc; /* detalle: blanco cálido */
 }
 .portada-petroleo {
 	background-color: #123240;
-	border-left-color: #0a1f29;
+	border-left-color: #6fb3c4; /* detalle: celeste */
 	color: #cdebf2; /* celeste claro, como la imagen del libro */
 }
 .libro-portada-titulo {
