@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Libros recomendados | Enfócate</title>
+
+		<!-- SEO: lo que Google muestra en sus resultados -->
+		<meta name="description" content="Cinco libros para recuperar tu concentración, crear buenos hábitos y usar mejor el celular." />
+		<link rel="canonical" href="https://enfocate.pe/libros.html" />
+
+		<!-- OPEN GRAPH: vista previa al compartir en WhatsApp, Facebook, LinkedIn... -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Enfócate" />
+		<meta property="og:locale" content="es_PE" />
+		<meta property="og:title" content="Libros recomendados | Enfócate" />
+		<meta property="og:description" content="Cinco libros para recuperar tu concentración, crear buenos hábitos y usar mejor el celular." />
+		<meta property="og:url" content="https://enfocate.pe/libros.html" />
+		<meta property="og:image" content="https://enfocate.pe/imagenes/logo/compartir-1200x630.jpg?v=3" />
+		<meta property="og:image:secure_url" content="https://enfocate.pe/imagenes/logo/compartir-1200x630.jpg?v=3" />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Logo de Enfócate: escudo dorado con la letra E" />
+
+		<!-- TWITTER / X: tarjeta grande con imagen -->
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<!-- TIPO DE LETRA DE TODA LA PÁGINA -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
+		<link rel="stylesheet" href="style.css?v=47" />
+		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
+		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
+
+		<!-- GOOGLE ANALYTICS -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-E9CRWGMM7E"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'G-E9CRWGMM7E');
+		</script>
+	</head>
+
+	<body>
+		<!-- CABECERA -->
+		<header>
+			<!-- El logo es un ENLACE: al hacer clic te lleva al inicio -->
+			<h1>
+				<a href="index.html" class="logo-enlace">
+					<img src="imagenes/logo/logo-horizontal.svg" alt="Enfócate - ir al inicio" class="logo" width="192" height="56" />
+				</a>
+			</h1>
+
+			<nav aria-label="Navegación principal">
+				<ul>
+					<li><a href="index.html">Inicio</a></li>
+					<li><a href="blog.html">Blog</a></li>
+					<li><a href="libros.html" class="activo">Libros</a></li>
+					<li><a href="nosotros.html">Nosotros</a></li>
+					<li><a href="contacto.html">Contacto</a></li>
+				</ul>
+			</nav>
+
+			<section id="buscador">
+				<label for="busqueda" class="lupa">
+					<!-- Ícono de lupa dibujado con SVG (aria-hidden: los lectores de pantalla lo ignoran) -->
+					<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+						<circle cx="10.5" cy="10.5" r="6.5" />
+						<line x1="15.5" y1="15.5" x2="21" y2="21" />
+					</svg>
+					<!-- La palabra sigue aquí para lectores de pantalla, pero no se ve -->
+					<span class="solo-lectores">Buscar</span>
+				</label>
+				<input type="search" id="busqueda" placeholder="Escribe un título o tema..." />
+				<ul id="resultados"></ul>
+				<p id="sin-resultados" hidden>No encontramos posts con esa búsqueda.</p>
+			</section>
+		</header>
+
+		<!-- CONTENIDO PRINCIPAL -->
+		<div class="fondo-contenido">
+			<div class="contenedor contenedor-blog">
+				<main>
+					<!-- ============ LIBROS RECOMENDADOS ============
+					     Libro nuevo: copia un bloque "libro" completo, pégalo y cambia
+					     el título (va dos veces), el autor (dos veces), el texto y el enlace.
+					     Solo enlaces a librerías o editoriales: nunca PDF de libros con derechos de autor. -->
+					<section class="libros" aria-labelledby="titulo-libros">
+						<h2 id="titulo-libros">Libros recomendados</h2>
+						<p class="libros-intro">Cinco lecturas para recuperar tu concentración. Empieza por una sola.</p>
+
+						<article class="libro tarjeta">
+							<!-- Portada propia hecha con CSS: no usa la portada original del libro -->
+							<div class="libro-portada" aria-hidden="true">
+								<span class="libro-portada-titulo">Hábitos atómicos</span>
+								<span class="libro-portada-autor">James Clear</span>
+							</div>
+							<div class="libro-texto">
+								<p class="libro-para">Para crear hábitos que duren</p>
+								<h3 class="libro-titulo">Hábitos atómicos</h3>
+								<p class="libro-autor">James Clear</p>
+								<p class="libro-resumen">Explica cómo los cambios pequeños, repetidos cada día, terminan dando grandes resultados. Un buen punto de partida si quieres estudiar con constancia y no sabes por dónde empezar.</p>
+								<a href="https://www.planetadelibros.com.pe/libro-habitos-atomicos/414290" class="libro-enlace" target="_blank" rel="noopener" aria-label="Ver Hábitos atómicos en Planeta de Libros (se abre en otra pestaña)">Ver en Planeta de Libros</a>
+							</div>
+						</article>
+
+						<article class="libro tarjeta">
+							<!-- Portada propia hecha con CSS: no usa la portada original del libro -->
+							<div class="libro-portada" aria-hidden="true">
+								<span class="libro-portada-titulo">Céntrate (Deep Work)</span>
+								<span class="libro-portada-autor">Cal Newport</span>
+							</div>
+							<div class="libro-texto">
+								<p class="libro-para">Para estudiar sin distracciones</p>
+								<h3 class="libro-titulo">Céntrate (Deep Work)</h3>
+								<p class="libro-autor">Cal Newport</p>
+								<p class="libro-resumen">Defiende el trabajo profundo: concentrarte en una sola tarea difícil, sin interrupciones. Propone cuatro reglas, entre ellas aprender a aburrirte y alejarte de las redes sociales.</p>
+								<a href="https://www.planetadelibros.com.pe/libro-centrate-deep-work/347281" class="libro-enlace" target="_blank" rel="noopener" aria-label="Ver Céntrate (Deep Work) en Planeta de Libros (se abre en otra pestaña)">Ver en Planeta de Libros</a>
+							</div>
+						</article>
+
+						<article class="libro tarjeta">
+							<!-- Portada propia hecha con CSS: no usa la portada original del libro -->
+							<div class="libro-portada" aria-hidden="true">
+								<span class="libro-portada-titulo">Minimalismo digital</span>
+								<span class="libro-portada-autor">Cal Newport</span>
+							</div>
+							<div class="libro-texto">
+								<p class="libro-para">Para usar menos el celular</p>
+								<h3 class="libro-titulo">Minimalismo digital</h3>
+								<p class="libro-autor">Cal Newport</p>
+								<p class="libro-resumen">No pide abandonar la tecnología, sino elegir cuándo usarla y cuándo dejarla de lado, según lo que de verdad te importa. Lo demás es tiempo para conversar, leer o moverte.</p>
+								<a href="https://www.planetadelibros.com.pe/libro-minimalismo-digital/355754" class="libro-enlace" target="_blank" rel="noopener" aria-label="Ver Minimalismo digital en Planeta de Libros (se abre en otra pestaña)">Ver en Planeta de Libros</a>
+							</div>
+						</article>
+
+						<article class="libro tarjeta">
+							<!-- Portada propia hecha con CSS: no usa la portada original del libro -->
+							<div class="libro-portada" aria-hidden="true">
+								<span class="libro-portada-titulo">El valor de la atención</span>
+								<span class="libro-portada-autor">Johann Hari</span>
+							</div>
+							<div class="libro-texto">
+								<p class="libro-para">Para entender por qué te distraes</p>
+								<h3 class="libro-titulo">El valor de la atención</h3>
+								<p class="libro-autor">Johann Hari</p>
+								<p class="libro-resumen">El autor entrevista a especialistas y reúne doce causas de nuestra falta de concentración. Su idea central: no todo es culpa tuya, también influye cómo están hechas las aplicaciones. En Perú está en versión digital y audiolibro.</p>
+								<a href="https://www.planetadelibros.com.pe/libro-el-valor-de-la-atencion/370063" class="libro-enlace" target="_blank" rel="noopener" aria-label="Ver El valor de la atención en Planeta de Libros (se abre en otra pestaña)">Ver en Planeta de Libros</a>
+							</div>
+						</article>
+
+						<article class="libro tarjeta">
+							<!-- Portada propia hecha con CSS: no usa la portada original del libro -->
+							<div class="libro-portada" aria-hidden="true">
+								<span class="libro-portada-titulo">Generación dopamina</span>
+								<span class="libro-portada-autor">Anna Lembke</span>
+							</div>
+							<div class="libro-texto">
+								<p class="libro-para">Para entender los excesos</p>
+								<h3 class="libro-titulo">Generación dopamina</h3>
+								<p class="libro-autor">Anna Lembke</p>
+								<p class="libro-resumen">Una psiquiatra de Stanford, especialista en adicciones, cuenta con casos reales cómo la búsqueda constante de placer, en redes, juegos o pornografía, puede dejarnos peor, y cómo recuperar el equilibrio.</p>
+								<a href="https://www.buscalibre.pe/libro-generacion-dopamina/9786287565845/p/54929030" class="libro-enlace" target="_blank" rel="noopener" aria-label="Ver Generación dopamina en Buscalibre (se abre en otra pestaña)">Ver en Buscalibre</a>
+							</div>
+						</article>
+
+						<p class="libros-nota">Los enlaces llevan a la editorial o a una librería. Enfócate no gana comisión por ellos.</p>
+					</section>
+				</main>
+			</div>
+		</div>
+
+		<!-- FRANJA DE APOYO (prueba social): quién respalda a Enfócate -->
+		<section class="respaldo" aria-label="Instituciones que nos apoyan">
+			<h2 class="respaldo-titulo">Con el apoyo de</h2>
+			<div class="respaldo-logos">
+				<!-- El logo es un ENLACE: al hacer clic abre la web oficial de la UCH en una pestaña nueva -->
+				<a
+					href="https://www.uch.edu.pe/"
+					target="_blank"
+					rel="noopener"
+					class="respaldo-enlace"
+					title="Universidad de Ciencias y Humanidades"
+				>
+					<img
+						src="imagenes/respaldo/logo-uch.jpg"
+						alt="Universidad de Ciencias y Humanidades (abre su web oficial)"
+						class="respaldo-logo"
+						width="300"
+						height="300"
+					/>
+				</a>
+			</div>
+		</section>
+
+		<!-- PIE DE PÁGINA -->
+		<footer>
+			<p>Enfócate</p>
+			<p>WhatsApp: +51 946 147 814 | Correo: aranibarbravoronald@gmail.com</p>
+			<nav aria-label="Enlaces del pie de página">
+				<a href="#">Términos y condiciones</a>
+				<a href="#">Política de privacidad</a>
+				<a href="#">Libro de Reclamaciones</a>
+			</nav>
+			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
+		</footer>
+
+		<script src="script.js?v=8"></script>
+		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
+		<script src="animaciones.js?v=2"></script>
+	</body>
+</html>
