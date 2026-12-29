@@ -1998,7 +1998,7 @@ h2, h3 {
 /* =====================================================================
    HERRAMIENTAS: LIBROS (herramientas.html)
    Una tarjeta por libro: portada sencilla a la izquierda y texto a la derecha.
-   Las portadas se dibujan aquí con el azul de la marca (sin imágenes).
+   Las portadas se dibujan aquí, sin imágenes, cada una con su color.
    ===================================================================== */
 .contenedor-blog .libros {
 	max-width: 860px;
@@ -2037,6 +2037,23 @@ main .libro {
 	color: white;
 	font-family: "Montserrat", sans-serif;
 }
+/* COLORES POR LIBRO: un color principal, tomado de su portada real en tono sobrio,
+   y un solo color de detalle en el lomo y las letras.
+   Sin ninguna de estas clases, la portada queda en el azul de la marca. */
+.portada-blanca {
+	background-color: #f4f2ec;
+	border-left-color: #1f5c43; /* detalle: verde */
+	color: #1f5c43; /* verde oscuro, como las letras del libro */
+}
+.portada-roja {
+	background-color: #9c2f2f;
+	border-left-color: #f4e3dc; /* detalle: blanco cálido */
+}
+.portada-petroleo {
+	background-color: #123240;
+	border-left-color: #6fb3c4; /* detalle: celeste */
+	color: #cdebf2; /* celeste claro, como la imagen del libro */
+}
 .libro-portada-titulo {
 	font-size: 1rem;
 	font-weight: 600;
@@ -2045,6 +2062,12 @@ main .libro {
 .libro-portada-autor {
 	font-size: 0.75rem;
 	color: #c9d6e6;
+}
+.portada-blanca .libro-portada-autor {
+	color: #4d4d4d;
+}
+.portada-roja .libro-portada-autor {
+	color: #f6dcdc;
 }
 .libro .libro-para {
 	margin: 0 0 8px;
