@@ -2019,6 +2019,13 @@ h2, h3 {
 	text-align: center;
 	text-wrap: balance; /* si no cabe en una línea, reparte las palabras parejo */
 }
+.libros-intro-autor {
+	display: block; /* quién la dijo, en su propia línea */
+	margin-top: 8px;
+	font-size: 0.8125rem; /* 13px: discreto, para que la vista siga hacia los libros */
+	font-style: normal; /* el autor va derecho, para que contraste con la frase */
+	color: #8f8f8f;
+}
 @media (max-width: 600px) {
 	.libros-intro {
 		margin-bottom: 28px;
