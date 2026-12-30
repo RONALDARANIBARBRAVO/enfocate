@@ -46,3 +46,80 @@ if (!reducirMovimiento && "IntersectionObserver" in window) {
 		observador.observe(elemento);
 	});
 }
+
+// =====================================================================
+// FRASES DEL INICIO: LAS PALABRAS SE ENCIENDEN AL BAJAR
+// Busca las frases que tengan data-encender (solo están en index.html).
+// Van en orden: una frase no empieza hasta que termina la anterior.
+// Si subes, las palabras se apagan otra vez. El "cómo se ve" está en
+// style.css (busca "PALABRAS QUE SE ENCIENDEN").
+// Si la persona pidió reducir el movimiento, no se tocan: se ven completas.
+// =====================================================================
+const frasesEncender = document.querySelectorAll("[data-encender]");
+
+if (frasesEncender.length > 0 && !reducirMovimiento) {
+	// 1. Separamos cada frase en palabras y metemos cada una en su <span>
+	//    (respetando lo que ya tenga adentro, como el <span class="frase-clave">)
+	const frases = Array.from(frasesEncender).map(function (frase) {
+		const palabras = [];
+		const separar = function (nodo) {
+			if (nodo.nodeType !== Node.TEXT_NODE) {
+				Array.from(nodo.childNodes).forEach(separar);
+				return;
+			}
+			const trozos = document.createDocumentFragment();
+			nodo.textContent.split(/(\s+)/).forEach(function (texto) {
+				if (texto.trim() === "") {
+					trozos.append(texto); // los espacios quedan igual
+					return;
+				}
+				const palabra = document.createElement("span");
+				palabra.className = "palabra";
+				palabra.textContent = texto;
+				palabras.push(palabra);
+				trozos.append(palabra);
+			});
+			nodo.replaceWith(trozos);
+		};
+		separar(frase);
+		return { elemento: frase, palabras: palabras };
+	});
+
+	// 2. Según cuánto se ha bajado, decidimos cuántas palabras van encendidas
+	const encenderPalabras = function () {
+		const alto = window.innerHeight;
+		const bajado = window.scrollY;
+		let finAnterior = 0; // dónde terminó de encenderse la frase de arriba
+
+		frases.forEach(function (frase) {
+			const caja = frase.elemento.getBoundingClientRect();
+			const centro = caja.top + caja.height / 2 + bajado; // lugar de la frase en la página
+
+			// Empieza cuando la frase asoma (90 % de la pantalla) y termina cuando
+			// llega un poco más arriba de la mitad (45 %): ahí ya se lee completa.
+			const inicio = Math.max(finAnterior, centro - alto * 0.9);
+			const fin = Math.max(inicio + 150, centro - alto * 0.45);
+			const avance = (bajado - inicio) / (fin - inicio); // 0 = nada, 1 = todo
+			finAnterior = fin;
+
+			frase.palabras.forEach(function (palabra, i) {
+				palabra.classList.toggle("encendida", avance >= (i + 1) / frase.palabras.length);
+			});
+		});
+	};
+
+	// 3. Lo revisamos al bajar o cambiar el tamaño, una sola vez por cuadro
+	let pendiente = false;
+	const pedirRevision = function () {
+		if (pendiente) return;
+		pendiente = true;
+		requestAnimationFrame(function () {
+			pendiente = false;
+			encenderPalabras();
+		});
+	};
+	window.addEventListener("scroll", pedirRevision, { passive: true });
+	window.addEventListener("resize", pedirRevision);
+	window.addEventListener("load", pedirRevision);
+	encenderPalabras();
+}

@@ -1201,23 +1201,37 @@ body > header nav a.activo::after {
 	text-align: center;
 }
 
-.contenedor-inicio .proposito-texto > h2 {
+.contenedor-inicio .proposito-texto > h2,
+.contenedor-inicio .proposito-texto > h3 {
 	text-wrap: balance; /* reparte las líneas: en celulares angostos no queda una palabra sola abajo */
 }
 
-/* El subtítulo va más delgado y pequeño que el título: así no compiten
-   y se lee como la respuesta (mismo grosor que el título de la portada) */
+/* DOS FRASES GRANDES: el problema y la respuesta, del mismo tamaño porque son
+   igual de importantes, con mucho aire para que se note cómo se encienden.
+   clamp(mínimo, ideal, máximo): crecen con el ancho de la pantalla. */
+.contenedor-inicio .proposito-texto > h2,
 .contenedor-inicio .proposito-texto > h3 {
-	font-size: 1.05rem;
-	font-weight: 500;
+	max-width: 1000px;
+	margin: clamp(48px, 12vh, 104px) auto;
+	font-size: clamp(1.75rem, 3.5vw, 3.25rem);
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
 }
 
-/* Solo en computadora: el título un 25 % más grande (1.5rem -> 1.875rem),
-   para que sea lo primero que se lea en una pantalla ancha */
-@media (min-width: 1001px) {
-	.contenedor-inicio .proposito-texto > h2 {
-		font-size: 1.875rem;
-	}
+/* PALABRAS QUE SE ENCIENDEN: cada palabra de las dos frases empieza casi apagada y
+   animaciones.js le pone "encendida" cuando el lector va bajando. */
+.palabra {
+	opacity: 0.2;
+	transition: opacity 0.35s ease-out;
+}
+.palabra.encendida {
+	opacity: 1;
+}
+
+/* Lo que queremos que recuerden: "mejor plan." en celeste */
+.frase-clave {
+	color: #7db3e8;
 }
 
 .banner-motivador {
