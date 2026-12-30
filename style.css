@@ -1211,9 +1211,9 @@ body > header nav a.activo::after {
    clamp(mínimo, ideal, máximo): crecen con el ancho de la pantalla. */
 .contenedor-inicio .proposito-texto > h2,
 .contenedor-inicio .proposito-texto > h3 {
-	max-width: 1080px;
-	margin: clamp(56px, 14vh, 130px) auto;
-	font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4.75rem);
+	max-width: 1000px;
+	margin: clamp(48px, 12vh, 104px) auto;
+	font-size: clamp(1.75rem, 3.5vw, 3.25rem);
 	font-weight: 700;
 	line-height: 1.15;
 	letter-spacing: -0.02em;
