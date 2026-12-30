@@ -304,7 +304,7 @@ body > footer p {
 }
 /* En los artículos está el botón dorado "volver arriba" en la esquina: dejamos su espacio libre para que no tape el aviso */
 @media (min-width: 601px) {
-	body:has(.volver-arriba) > footer {
+	body:has(.volver-arriba):not(:has(.respaldo)) > footer {
 		padding-right: 96px;
 	}
 }
@@ -817,7 +817,7 @@ body {
 		text-align: center;
 	}
 	/* En los artículos, espacio abajo para el botón "volver arriba" */
-	body:has(.volver-arriba) > footer {
+	body:has(.volver-arriba):not(:has(.respaldo)) > footer {
 		padding-bottom: 74px;
 	}
 
