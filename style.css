@@ -893,7 +893,7 @@ body {
 	width: 90px;
 }
 
-/* 2) "El propósito" (nosotros.html): la mascota celebrando flota a la derecha del texto */
+/* 2) "El propósito" (conocenos.html): la mascota celebrando flota a la derecha del texto */
 .mascota-proposito {
 	float: right; /* el texto la rodea por la izquierda */
 	width: 130px;
@@ -1348,7 +1348,7 @@ body > header nav a.activo::after {
 }
 
 /* =====================================================================
-   PÁGINA NOSOTROS (nosotros.html): la sección "EL PROPÓSITO"
+   PÁGINA CONÓCENOS (conocenos.html): la sección "EL PROPÓSITO"
    Sin aside de noticias: es una página corta sobre quiénes somos,
    así el lector se concentra solo en el texto (igual que en Contacto).
    ===================================================================== */
