@@ -1,4 +1,4 @@
-// BOTÓN "VOLVER ARRIBA" (se usa en los posts)
+// BOTÓN "VOLVER ARRIBA" (se usa en los posts, el Inicio y el Blog)
 
 // 1. Buscamos el botón en la página por su id
 const botonArriba = document.getElementById("volver-arriba");
@@ -18,3 +18,23 @@ window.addEventListener("scroll", function () {
 botonArriba.addEventListener("click", function () {
 	window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+// 4. En el Inicio, el logo grande del final llega hasta el borde de abajo.
+//    Si el botón va a quedar encima del logo, lo subimos para que descanse justo arriba de él.
+const logoFinal = document.querySelector(".logo-final img");
+
+function cuidarLogoFinal() {
+	botonArriba.style.bottom = ""; // volvemos a su sitio normal (el de style.css) antes de medir
+	const logo = logoFinal.getBoundingClientRect();
+	const chocaDeLado = logo.right > botonArriba.offsetLeft; // en pantallas anchas pasa por el costado, sin tocarlo
+	const sitioNormal = parseFloat(getComputedStyle(botonArriba).bottom);
+	const sobreElLogo = document.documentElement.clientHeight - logo.top + 4; // 4px de separación
+	if (chocaDeLado && sobreElLogo > sitioNormal) {
+		botonArriba.style.bottom = sobreElLogo + "px";
+	}
+}
+
+if (logoFinal) {
+	window.addEventListener("scroll", cuidarLogoFinal);
+	window.addEventListener("resize", cuidarLogoFinal);
+}
