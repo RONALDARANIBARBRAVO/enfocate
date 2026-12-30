@@ -1800,7 +1800,7 @@ main a.entrada-leer:hover {
 	letter-spacing: -0.01em;
 	font-size: clamp(2.4rem, 6.5vw, 5rem); /* crece con la pantalla: 2.4rem en celular, 5rem en computadora */
 	line-height: 1.1;
-	margin: 0 0 36px; /* aire antes de los botones (ya no hay frase debajo: esa va en el banner de estrellas) */
+	margin: 0 0 18px; /* aire antes de la línea corta (.portada-frase) */
 	max-width: 13ch; /* el título se parte en 2 líneas: "Bienvenido a" / "Enfócate" */
 	color: #fff;
 	text-shadow: /* sombra suave: separa las letras del cielo */
@@ -1812,6 +1812,21 @@ main a.entrada-leer:hover {
 /* el nombre "Enfócate" va en el dorado de la marca */
 .portada-titulo span {
 	color: #e0b34a;
+}
+
+/* LA LÍNEA CORTA: dice de qué trata el sitio. Elegida por Ronald; el lema del banner de estrellas es otro. */
+.portada-frase {
+	font-family: "Montserrat", sans-serif;
+	font-weight: 500;
+	font-size: clamp(1.15rem, 2vw, 1.6rem);
+	line-height: 1.4;
+	margin: 0 0 32px; /* aire antes de los botones */
+	color: #fff;
+	text-shadow: /* sombra suave: se lee bien sobre las nubes */
+		0 0 3px rgba(10, 18, 32, 0.5),
+		0 1px 8px rgba(10, 18, 32, 0.55),
+		0 0 24px rgba(10, 18, 32, 0.6);
+	text-wrap: balance; /* en celular reparte los dos renglones parejos */
 }
 
 /* LOS DOS BOTONES: uno sólido (acción principal) y otro solo con borde */
