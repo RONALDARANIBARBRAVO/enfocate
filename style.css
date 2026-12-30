@@ -978,6 +978,21 @@ body {
 	top: 20px; /* distancia al borde de arriba cuando se queda pegado */
 	max-height: calc(100vh - 40px); /* nunca más alto que la ventana (100vh) menos 40px de aire */
 	overflow-y: auto; /* si las noticias no caben (pantalla baja), el aside tiene su propia barra para bajar */
+	scrollbar-width: thin; /* barra delgada... */
+	scrollbar-color: #555 transparent; /* ...y gris, sin el fondo blanco que llamaba la atención */
+}
+
+/* FINAL DEL ARTÍCULO: la zona oscura termina en curva sobre el azul del footer,
+   igual que el bloque blanco de las demás páginas, y con más aire antes de la curva */
+.fondo-contenido:has(.contenedor-post) {
+	padding-bottom: 72px;
+	border-radius: 0 0 80px 80px;
+}
+@media (max-width: 600px) {
+	.fondo-contenido:has(.contenedor-post) {
+		padding-bottom: 48px;
+		border-radius: 0 0 40px 40px; /* curva más pequeña */
+	}
 }
 
 /* 2) BOTÓN "VOLVER ARRIBA"
