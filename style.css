@@ -2275,6 +2275,44 @@ main .app {
 	margin: 0;
 	padding: 20px;
 }
+/* Ícono de cada aplicación: cuadrado redondeado, como los del celular.
+   Igual que las portadas de los libros: un color principal y uno de detalle.
+     --fondo: el cuadrado   --linea: el dibujo   --detalle: la parte rellena */
+.app-icono {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 60px;
+	height: 60px;
+	margin-bottom: 16px;
+	border-radius: 14px;
+	background: var(--fondo);
+}
+.app-icono svg {
+	fill: none;
+	stroke: var(--linea);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.app-icono .detalle {
+	fill: var(--detalle);
+}
+.icono-verde { /* Freedom: verde bosque y crema */
+	--fondo: #24563a;
+	--linea: #fbffee;
+	--detalle: #5f9a72;
+}
+.icono-azul { /* AppBlock: celeste y azul noche */
+	--fondo: #2380e0;
+	--linea: white;
+	--detalle: #03173e;
+}
+.icono-blanco { /* StopX: blanco, azul y violeta */
+	--fondo: #f4f3fb;
+	--linea: #2a1fd6;
+	--detalle: #a78bfa;
+}
 .app .libro-para {
 	margin: 0 0 6px;
 	font-family: "Montserrat", sans-serif;
