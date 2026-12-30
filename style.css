@@ -1229,6 +1229,11 @@ body > header nav a.activo::after {
 	opacity: 1;
 }
 
+/* Lo que queremos que recuerden: "un mejor plan." en celeste */
+.frase-clave {
+	color: #7db3e8;
+}
+
 .banner-motivador {
 	/* PASO 2: antes el banner se estiraba (flex: 1) para terminar a la altura de las noticias.
 	   Ya no hay noticias al lado, así que le damos un ALTO FIJO más bajito: queda "recortado". */

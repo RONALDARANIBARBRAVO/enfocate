@@ -59,18 +59,29 @@ const frasesEncender = document.querySelectorAll("[data-encender]");
 
 if (frasesEncender.length > 0 && !reducirMovimiento) {
 	// 1. Separamos cada frase en palabras y metemos cada una en su <span>
+	//    (respetando lo que ya tenga adentro, como el <span class="frase-clave">)
 	const frases = Array.from(frasesEncender).map(function (frase) {
-		const palabras = frase.textContent.trim().split(/\s+/).map(function (texto) {
-			const palabra = document.createElement("span");
-			palabra.className = "palabra";
-			palabra.textContent = texto;
-			return palabra;
-		});
-		frase.textContent = "";
-		palabras.forEach(function (palabra, i) {
-			if (i > 0) frase.append(" "); // el espacio entre palabras
-			frase.append(palabra);
-		});
+		const palabras = [];
+		const separar = function (nodo) {
+			if (nodo.nodeType !== Node.TEXT_NODE) {
+				Array.from(nodo.childNodes).forEach(separar);
+				return;
+			}
+			const trozos = document.createDocumentFragment();
+			nodo.textContent.split(/(\s+)/).forEach(function (texto) {
+				if (texto.trim() === "") {
+					trozos.append(texto); // los espacios quedan igual
+					return;
+				}
+				const palabra = document.createElement("span");
+				palabra.className = "palabra";
+				palabra.textContent = texto;
+				palabras.push(palabra);
+				trozos.append(palabra);
+			});
+			nodo.replaceWith(trozos);
+		};
+		separar(frase);
 		return { elemento: frase, palabras: palabras };
 	});
 
