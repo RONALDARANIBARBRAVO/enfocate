@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=62" />
+		<link rel="stylesheet" href="style.css?v=63" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -206,33 +206,32 @@
 			</div>
 		</div>
 
-		<!-- FRANJA DE APOYO (prueba social): quién respalda a Enfócate -->
-		<section class="respaldo" aria-label="Instituciones que nos apoyan">
-			<h2 class="respaldo-titulo">Con el apoyo de</h2>
-			<div class="respaldo-logos">
-				<!-- El logo es un ENLACE: al hacer clic abre la web oficial de la UCH en una pestaña nueva -->
-				<a
-					href="https://www.uch.edu.pe/"
-					target="_blank"
-					rel="noopener"
-					class="respaldo-enlace"
-					title="Universidad de Ciencias y Humanidades"
-				>
-					<img
-						src="imagenes/respaldo/logo-uch.jpg"
-						alt="Universidad de Ciencias y Humanidades (abre su web oficial)"
-						class="respaldo-logo"
-						width="300"
-						height="300"
-					/>
-				</a>
-			</div>
-		</section>
-
 		<!-- PIE DE PÁGINA -->
 		<footer>
-			<!-- En computadora: derechos a la izquierda y aviso a la derecha. En celular, uno debajo del otro (ver style.css) -->
+			<!-- En computadora: derechos, apoyo y aviso en una fila. En tablet y celular, el apoyo va arriba (ver style.css) -->
 			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
+			<!-- FRANJA DE APOYO (prueba social): quién respalda a Enfócate -->
+			<section class="respaldo" aria-label="Instituciones que nos apoyan">
+				<h2 class="respaldo-titulo">Con el apoyo de</h2>
+				<div class="respaldo-logos">
+					<!-- El logo es un ENLACE: al hacer clic abre la web oficial de la UCH en una pestaña nueva -->
+					<a
+						href="https://www.uch.edu.pe/"
+						target="_blank"
+						rel="noopener"
+						class="respaldo-enlace"
+						title="Universidad de Ciencias y Humanidades"
+					>
+						<img
+							src="imagenes/respaldo/logo-uch.jpg"
+							alt="Universidad de Ciencias y Humanidades (abre su web oficial)"
+							class="respaldo-logo"
+							width="300"
+							height="300"
+						/>
+					</a>
+				</div>
+			</section>
 			<!-- AVISO DE SALUD: data-nosnippet evita que Google lo use como descripción de la página -->
 			<div class="aviso-legal" data-nosnippet>
 				Este es un sitio divulgativo y educativo. No sustituye la orientación de un profesional de la salud.

@@ -313,43 +313,62 @@ body > footer p {
 /* Copia el estilo de "Como se vio en" de nofap.com: franja blanca de lado a lado,
    título centrado y el logo en gris claro, sin marcos. */
 .respaldo {
-	background-color: white; /* franja blanca, como en nofap.com */
-	padding: 18px 20px 24px; /* poco relleno: la franja queda delgada */
 	text-align: center;
 }
 
-/* FOOTER DENTRO DE LO BLANCO (como en Freedom): en las páginas con franja de apoyo, el footer sigue
-   en blanco, separado por una línea fina, y termina en curva sobre el azul.
-   Los artículos no tienen franja: su footer se queda azul. */
-body:has(.respaldo) > footer {
-	position: relative; /* para ubicar la línea */
-	padding: 24px 32px 48px;
+/* FOOTER CON APOYO: en las páginas con "Con el apoyo de", el footer es un bloque blanco que
+   termina en curva sobre el azul (como en Freedom). Lleva tres partes: derechos, apoyo y aviso.
+   Los artículos no tienen apoyo: su footer se queda azul.
+   Computadora: las tres en una fila, con el apoyo al medio. */
+body > footer:has(.respaldo) {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr; /* los lados miden igual: el apoyo queda justo al centro */
+	align-items: center;
+	padding: 24px 32px 28px;
 	margin-bottom: 56px; /* tira azul debajo de la curva */
 	border-radius: 0 0 80px 80px;
 	background-color: white;
 	color: #2f4a6b; /* azul de la marca */
 }
-body:has(.respaldo) > footer::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 32px;
-	right: 32px;
-	height: 1px;
-	background-color: #d5dde6;
+body > footer:has(.respaldo) .aviso-legal {
+	justify-self: end;
+	max-width: 420px;
 }
 body:has(.logo-final) > footer {
 	margin-bottom: 0; /* aquí el azul ya lo pone el logo grande */
 }
+/* Tablet: no caben tres en una fila. El apoyo va arriba, con una línea fina debajo */
+@media (max-width: 960px) {
+	body > footer:has(.respaldo) {
+		grid-template-columns: auto 1fr;
+		align-items: start;
+		gap: 24px 40px;
+		padding: 18px 32px 48px;
+	}
+	body > footer:has(.respaldo) .respaldo {
+		grid-row: 1;
+		grid-column: 1 / -1; /* ocupa todo el ancho */
+		padding-bottom: 24px;
+		border-bottom: 1px solid #d5dde6;
+	}
+}
+/* Celular: todo en una columna: apoyo, aviso y derechos */
 @media (max-width: 600px) {
-	body:has(.respaldo) > footer {
-		padding: 20px 20px 32px;
+	body > footer:has(.respaldo) {
+		grid-template-columns: 1fr;
+		justify-items: center;
+		gap: 12px;
+		padding: 16px 20px 32px;
 		margin-bottom: 40px;
 		border-radius: 0 0 40px 40px; /* curva más pequeña */
 	}
-	body:has(.respaldo) > footer::before {
-		left: 20px;
-		right: 20px;
+	body > footer:has(.respaldo) .respaldo {
+		justify-self: stretch;
+		margin-bottom: 8px;
+	}
+	body > footer:has(.respaldo) .aviso-legal {
+		grid-row: 2;
+		justify-self: center;
 	}
 	body:has(.logo-final) > footer {
 		margin-bottom: 0;
@@ -822,10 +841,6 @@ body {
 	}
 
 	/* Franja de apoyo: menos relleno, título y logo más chicos en celular */
-	.respaldo {
-		padding: 16px 16px 24px;
-	}
-
 	.respaldo-titulo {
 		font-size: 1.1rem; /* unos 18px */
 		margin-bottom: 8px;
