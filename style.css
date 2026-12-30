@@ -2012,6 +2012,7 @@ h2, h3 {
 .libros-intro {
 	margin: 0 0 36px;
 	font-size: 1.25rem; /* 20px: un poco más que los resúmenes (16px), sin gritar */
+	font-style: italic; /* cursiva: tono de verso (la letra se carga en herramientas.html) */
 	line-height: 1.5;
 	color: white;
 	text-align: center;
@@ -2021,6 +2022,7 @@ h2, h3 {
 	display: block; /* quién la dijo, en su propia línea */
 	margin-top: 6px;
 	font-size: 0.875rem;
+	font-style: normal; /* el autor va derecho, para que contraste con la frase */
 	color: #a8a8a8;
 }
 @media (max-width: 600px) {
