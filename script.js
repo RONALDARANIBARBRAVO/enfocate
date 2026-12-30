@@ -286,3 +286,21 @@ if (botonMenu && menuPrincipal && botonBuscar && buscador) {
 		}
 	});
 }
+
+// ===== MENÚ PEQUEÑO DE "HERRAMIENTAS" =====
+// El navegador ya lo abre y lo cierra al hacer clic en la palabra (es un <details>).
+// Aquí solo se cierra también al hacer clic en otra parte o con la tecla Escape.
+const submenu = document.querySelector(".submenu");
+
+if (submenu) {
+	document.addEventListener("click", function (evento) {
+		if (!submenu.contains(evento.target)) submenu.open = false;
+	});
+
+	submenu.addEventListener("keydown", function (evento) {
+		if (evento.key !== "Escape" || !submenu.open) return;
+		submenu.open = false;
+		submenu.querySelector("summary").focus();
+		evento.stopPropagation(); // en el celular, Escape cierra primero este y luego el menú grande
+	});
+}

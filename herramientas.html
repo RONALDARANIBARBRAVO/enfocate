@@ -6,7 +6,7 @@
 		<title>Herramientas | Enfócate</title>
 
 		<!-- SEO: lo que Google muestra en sus resultados -->
-		<meta name="description" content="Tres libros para recuperar tu atención y dejar la pornografía." />
+		<meta name="description" content="Libros para recuperar tu atención y dejar la pornografía." />
 		<link rel="canonical" href="https://enfocate.pe/herramientas.html" />
 
 		<!-- OPEN GRAPH: vista previa al compartir en WhatsApp, Facebook, LinkedIn... -->
@@ -14,7 +14,7 @@
 		<meta property="og:site_name" content="Enfócate" />
 		<meta property="og:locale" content="es_PE" />
 		<meta property="og:title" content="Herramientas | Enfócate" />
-		<meta property="og:description" content="Tres libros para recuperar tu atención y dejar la pornografía." />
+		<meta property="og:description" content="Libros para recuperar tu atención y dejar la pornografía." />
 		<meta property="og:url" content="https://enfocate.pe/herramientas.html" />
 		<meta property="og:image" content="https://enfocate.pe/imagenes/logo/compartir-1200x630.jpg?v=3" />
 		<meta property="og:image:secure_url" content="https://enfocate.pe/imagenes/logo/compartir-1200x630.jpg?v=3" />
@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=52" />
+		<link rel="stylesheet" href="style.css?v=55" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -82,7 +82,19 @@
 				<ul>
 					<li><a href="index.html">Inicio</a></li>
 					<li><a href="blog.html">Blog</a></li>
-					<li><a href="herramientas.html" class="activo">Herramientas</a></li>
+					<li>
+						<!-- HERRAMIENTAS: al hacer clic abre un menú pequeño con dos páginas -->
+						<details class="submenu">
+							<summary class="activo">
+								Herramientas
+								<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
+							</summary>
+							<ul>
+								<li><a href="herramientas.html" class="activo" aria-current="page">Libros</a></li>
+								<li><a href="aplicaciones.html">Aplicaciones</a></li>
+							</ul>
+						</details>
+					</li>
 					<li><a href="nosotros.html">Nosotros</a></li>
 					<li><a href="contacto.html">Contacto</a></li>
 				</ul>
@@ -206,7 +218,7 @@
 			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
 		</footer>
 
-		<script src="script.js?v=10"></script>
+		<script src="script.js?v=11"></script>
 		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
 		<script src="animaciones.js?v=2"></script>
 	</body>

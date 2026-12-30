@@ -2259,3 +2259,207 @@ main a.libro-enlace:focus-visible {
 		display: block;
 	}
 }
+
+/* =====================================================================
+   HERRAMIENTAS: APLICACIONES (aplicaciones.html)
+   ===================================================================== */
+.apps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+main .app {
+	display: flex;
+	flex-direction: column;
+	max-width: none;
+	margin: 0;
+	padding: 20px;
+}
+/* Ícono de cada aplicación: cuadrado redondeado, como los del celular.
+   Igual que las portadas de los libros: un color principal y uno de detalle.
+     --fondo: el cuadrado   --linea: el dibujo   --detalle: la parte rellena */
+.app-icono {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 60px;
+	height: 60px;
+	margin-bottom: 16px;
+	border-radius: 14px;
+	background: var(--fondo);
+}
+.app-icono svg {
+	fill: none;
+	stroke: var(--linea);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.app-icono .detalle {
+	fill: var(--detalle);
+}
+.icono-verde { /* Freedom: verde bosque y crema */
+	--fondo: #24563a;
+	--linea: #fbffee;
+	--detalle: #5f9a72;
+}
+.icono-azul { /* AppBlock: celeste y azul noche */
+	--fondo: #2380e0;
+	--linea: white;
+	--detalle: #03173e;
+}
+.icono-blanco { /* StopX: blanco, azul y violeta */
+	--fondo: #f4f3fb;
+	--linea: #2a1fd6;
+	--detalle: #a78bfa;
+}
+.app .libro-para {
+	margin: 0 0 6px;
+	font-family: "Montserrat", sans-serif;
+	font-size: 0.85rem;
+	font-weight: 700;
+	line-height: 1.4;
+	color: #e0b34a;
+}
+.app .libro-titulo {
+	margin: 0 0 10px;
+	font-size: 1.25rem;
+	line-height: 1.35;
+}
+.app .libro-resumen {
+	margin: 0 0 16px;
+	font-size: 0.95rem;
+	line-height: 1.65;
+	color: #c9d0d8;
+}
+.app-datos {
+	margin: auto 0 16px; /* "auto" arriba: los datos quedan a la misma altura en las tres */
+	font-size: 0.85rem;
+	line-height: 1.5;
+}
+.app-datos dt {
+	color: #a8a8a8;
+}
+.app-datos dd {
+	margin: 0 0 8px;
+	color: white;
+}
+.app .libro-enlace {
+	align-self: flex-start;
+}
+/* Tablet y celular: una debajo de otra */
+@media (max-width: 800px) {
+	.apps {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* =====================================================================
+   MENÚ PEQUEÑO DE "HERRAMIENTAS" (Libros / Aplicaciones)
+   Usa <details> y <summary>: el navegador lo abre y lo cierra solo.
+   script.js solo agrega cerrarlo al hacer clic fuera o con la tecla Escape.
+   ===================================================================== */
+.submenu {
+	position: relative; /* el menú pequeño se ubica respecto a la palabra */
+}
+.submenu summary {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding-bottom: 4px; /* igual que los demás enlaces del menú */
+	color: white;
+	cursor: pointer;
+	list-style: none; /* quita el triángulo del navegador */
+}
+.submenu summary::-webkit-details-marker {
+	display: none; /* lo mismo, en Safari */
+}
+.submenu summary svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.3s ease;
+}
+.submenu[open] summary svg {
+	transform: rotate(180deg); /* la flecha mira hacia arriba cuando está abierto */
+}
+/* La misma línea dorada de los demás enlaces */
+.submenu summary::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 2px;
+	border-radius: 2px;
+	background-color: #e0b34a;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.3s ease;
+}
+.submenu summary:hover::after,
+.submenu summary.activo::after {
+	transform: scaleX(1);
+}
+.submenu summary:focus-visible {
+	outline: 2px solid #e0b34a;
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+/* El recuadro con las dos opciones */
+body > header .submenu ul {
+	position: absolute;
+	top: calc(100% + 10px);
+	left: -16px;
+	z-index: 50; /* por encima del contenido de la página */
+	flex-direction: column;
+	gap: 0;
+	min-width: 180px;
+	padding: 6px;
+	border: 1px solid #333;
+	border-radius: 8px;
+	background: #222;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+body > header .submenu ul a {
+	display: block;
+	padding: 10px 12px;
+	border-radius: 6px;
+}
+body > header .submenu ul a::after {
+	display: none; /* aquí no va la línea: se marca con fondo y color */
+}
+body > header .submenu ul a:hover,
+body > header .submenu ul a:focus-visible {
+	background: #2f4a6b;
+}
+body > header .submenu ul a.activo {
+	color: #e0b34a; /* la página en la que estás */
+}
+/* En celular se despliega dentro del menú de tres rayas, un poco hacia la derecha */
+@media (max-width: 600px) {
+	.submenu summary {
+		padding: 4px 0;
+	}
+	body > header .submenu ul {
+		position: static;
+		margin-top: 6px;
+		padding: 0 0 0 16px;
+		border: none;
+		background: transparent;
+		box-shadow: none;
+	}
+	body > header .submenu li {
+		padding: 0;
+		border-top: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.submenu summary svg,
+	.submenu summary::after {
+		transition: none;
+	}
+}
