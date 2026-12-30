@@ -46,3 +46,60 @@ if (!reducirMovimiento && "IntersectionObserver" in window) {
 		observador.observe(elemento);
 	});
 }
+
+// =====================================================================
+// TÍTULO DEL INICIO: LAS PALABRAS SE ENCIENDEN AL BAJAR
+// Busca el título que tenga data-encender (solo está en index.html).
+// Si subes, las palabras se apagan otra vez. El "cómo se ve" está en
+// style.css (busca "PALABRAS QUE SE ENCIENDEN").
+// Si la persona pidió reducir el movimiento, no se toca: frase completa.
+// =====================================================================
+const tituloEncender = document.querySelector("[data-encender]");
+
+if (tituloEncender && !reducirMovimiento) {
+	// 1. Separamos la frase en palabras y metemos cada una en su <span>
+	const palabras = tituloEncender.textContent.trim().split(/\s+/).map(function (texto) {
+		const palabra = document.createElement("span");
+		palabra.className = "palabra";
+		palabra.textContent = texto;
+		return palabra;
+	});
+	tituloEncender.textContent = "";
+	palabras.forEach(function (palabra, i) {
+		if (i > 0) tituloEncender.append(" "); // el espacio entre palabras
+		tituloEncender.append(palabra);
+	});
+
+	// 2. Según cuánto se ha bajado, decidimos cuántas palabras van encendidas
+	const encenderPalabras = function () {
+		const alto = window.innerHeight;
+		const bajado = window.scrollY;
+		const caja = tituloEncender.getBoundingClientRect();
+		const centro = caja.top + caja.height / 2 + bajado; // lugar del título en la página
+
+		// Empieza cuando el título asoma (90 % de la pantalla) y termina cuando
+		// llega un poco más arriba de la mitad (45 %): ahí ya se lee completo.
+		const inicio = Math.max(0, centro - alto * 0.9);
+		const fin = Math.max(inicio + 150, centro - alto * 0.45);
+		const avance = (bajado - inicio) / (fin - inicio); // 0 = nada, 1 = todo
+
+		palabras.forEach(function (palabra, i) {
+			palabra.classList.toggle("encendida", avance >= (i + 1) / palabras.length);
+		});
+	};
+
+	// 3. Lo revisamos al bajar o cambiar el tamaño, una sola vez por cuadro
+	let pendiente = false;
+	const pedirRevision = function () {
+		if (pendiente) return;
+		pendiente = true;
+		requestAnimationFrame(function () {
+			pendiente = false;
+			encenderPalabras();
+		});
+	};
+	window.addEventListener("scroll", pedirRevision, { passive: true });
+	window.addEventListener("resize", pedirRevision);
+	window.addEventListener("load", pedirRevision);
+	encenderPalabras();
+}

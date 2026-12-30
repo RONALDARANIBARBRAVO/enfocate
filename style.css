@@ -1220,6 +1220,16 @@ body > header nav a.activo::after {
 	}
 }
 
+/* PALABRAS QUE SE ENCIENDEN: cada palabra del título empieza casi apagada y
+   animaciones.js le pone "encendida" cuando el lector va bajando. */
+.palabra {
+	opacity: 0.2;
+	transition: opacity 0.35s ease-out;
+}
+.palabra.encendida {
+	opacity: 1;
+}
+
 .banner-motivador {
 	/* PASO 2: antes el banner se estiraba (flex: 1) para terminar a la altura de las noticias.
 	   Ya no hay noticias al lado, así que le damos un ALTO FIJO más bajito: queda "recortado". */
