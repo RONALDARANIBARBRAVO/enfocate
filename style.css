@@ -2311,7 +2311,7 @@ main .app {
 .icono-blanco { /* StopX: blanco, azul y violeta */
 	--fondo: #f4f3fb;
 	--linea: #2a1fd6;
-	--detalle: #c9bdff;
+	--detalle: #a78bfa;
 }
 .app .libro-para {
 	margin: 0 0 6px;
