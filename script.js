@@ -230,23 +230,6 @@ if (botonSig) {
 
 dibujarCalendario();
 
-// ===== AVISO DIVULGATIVO =====
-const aviso = document.getElementById("aviso");
-const botonAviso = document.getElementById("aceptar-aviso");
-
-// Se abre solo al entrar, si el lector todavía no lo aceptó
-if (aviso && !localStorage.getItem("avisoAceptado")) {
-	aviso.showModal();
-}
-
-// Al pulsar "Entendido": se guarda y se cierra
-if (botonAviso) {
-	botonAviso.addEventListener("click", function () {
-		localStorage.setItem("avisoAceptado", "si");
-		aviso.close();
-	});
-}
-
 // ===== MENÚ Y BUSCADOR DEL CELULAR =====
 // En el celular, el botón de tres rayas abre el menú y la lupa abre el buscador.
 // Solo uno está abierto a la vez. El diseño está en style.css.

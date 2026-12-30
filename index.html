@@ -34,7 +34,7 @@
 
 		<!--ENLACE AL ARCHIVO DE STYLE (CSS) -->
 
-		<link rel="stylesheet" href="style.css?v=56" />
+		<link rel="stylesheet" href="style.css?v=58" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -51,18 +51,6 @@
 
 	<!--CUERPO-->
 	<body>
-		<!-- AVISO IMPORTANTE (se abre solo al entrar) -->
-		<dialog id="aviso">
-			<h2>Aviso importante</h2>
-			<p>
-				Enfócate es un sitio con fines <strong>divulgativos y educativos</strong>. La información publicada
-				aquí <strong>no sustituye</strong> la orientación de un profesional de la salud (médico, psicólogo o
-				psiquiatra).
-			</p>
-			<p>Si sientes que necesitas ayuda, consulta con un especialista.</p>
-			<button id="aceptar-aviso">Entendido</button>
-		</dialog>
-
 		<!--CABEZERA Y LOGO-->
 
 		<header>
@@ -310,9 +298,14 @@
 				<a href="#">Política de privacidad</a>
 				<a href="#">Libro de Reclamaciones</a>
 			</nav>
+			<!-- AVISO DE SALUD: data-nosnippet evita que Google lo use como descripción de la página -->
+			<div class="aviso-legal" data-nosnippet>
+				Enfócate es un sitio divulgativo y educativo. No sustituye la orientación de un profesional de la salud.
+				Si sientes que necesitas ayuda, consulta con un especialista.
+			</div>
 			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
 		</footer>
-		<script src="script.js?v=11"></script>
+		<script src="script.js?v=12"></script>
 		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
 		<script src="animaciones.js?v=3"></script>
 	</body>
