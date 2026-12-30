@@ -791,33 +791,13 @@ body {
 	}
 }
 
-	/* ===== AVISO DIVULGATIVO ===== */
-#aviso {
-	max-width: 450px;
-	padding: 24px;
-	border: none;
-	border-radius: 12px;
-	font-family: "Merriweather", serif;
-	line-height: 1.6;
-	text-align: center;
-}
-
-#aviso::backdrop {
-	background: rgba(0, 0, 0, 0.6); /* oscurece el fondo */
-}
-
-#aceptar-aviso {
-	margin-top: 12px;
-	padding: 10px 24px;
-	border: none;
-	border-radius: 8px;
-	cursor: pointer;
-	font-size: 1rem;
-}
-
+/* ===== AVISO DE SALUD (en el pie de todas las páginas) ===== */
 .aviso-legal {
+	max-width: 640px;
+	margin: 10px auto;
 	font-size: 0.85rem;
-	opacity: 0.8;
+	line-height: 1.5;
+	text-wrap: balance; /* reparte el texto en líneas parejas */
 }
 /* PASO 3: pega esto al final de style.css */
 .contacto {
