@@ -247,26 +247,42 @@ if (botonAviso) {
 	});
 }
 
-// ===== MENÚ HAMBURGUESA (celular) =====
-// El botón de tres rayas muestra u oculta el menú. El diseño está en style.css.
+// ===== MENÚ Y BUSCADOR DEL CELULAR =====
+// En el celular, el botón de tres rayas abre el menú y la lupa abre el buscador.
+// Solo uno está abierto a la vez. El diseño está en style.css.
 const botonMenu = document.querySelector(".boton-menu");
 const menuPrincipal = document.getElementById("menu-principal");
+const botonBuscar = document.querySelector(".boton-buscar");
+const buscador = document.getElementById("buscador");
 
-function cambiarMenu(abrir) {
-	menuPrincipal.classList.toggle("abierto", abrir);
-	botonMenu.setAttribute("aria-expanded", String(abrir)); // avisa a los lectores de pantalla
+function cambiarPanel(boton, panel, abrir) {
+	panel.classList.toggle("abierto", abrir);
+	boton.setAttribute("aria-expanded", String(abrir)); // avisa a los lectores de pantalla
 }
 
-if (botonMenu && menuPrincipal) {
+if (botonMenu && menuPrincipal && botonBuscar && buscador) {
 	botonMenu.addEventListener("click", function () {
-		cambiarMenu(!menuPrincipal.classList.contains("abierto"));
+		cambiarPanel(botonBuscar, buscador, false);
+		cambiarPanel(botonMenu, menuPrincipal, !menuPrincipal.classList.contains("abierto"));
 	});
 
-	// Con la tecla Escape también se cierra
+	botonBuscar.addEventListener("click", function () {
+		const abrir = !buscador.classList.contains("abierto");
+		cambiarPanel(botonMenu, menuPrincipal, false);
+		cambiarPanel(botonBuscar, buscador, abrir);
+		if (abrir) caja.focus(); // deja el cursor listo para escribir
+	});
+
+	// Con la tecla Escape también se cierran
 	document.addEventListener("keydown", function (evento) {
-		if (evento.key === "Escape" && menuPrincipal.classList.contains("abierto")) {
-			cambiarMenu(false);
+		if (evento.key !== "Escape") return;
+		if (menuPrincipal.classList.contains("abierto")) {
+			cambiarPanel(botonMenu, menuPrincipal, false);
 			botonMenu.focus();
+		}
+		if (buscador.classList.contains("abierto")) {
+			cambiarPanel(botonBuscar, buscador, false);
+			botonBuscar.focus();
 		}
 	});
 }
