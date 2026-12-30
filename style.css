@@ -2015,6 +2015,12 @@ h2, h3 {
 	color: #c9d0d8;
 	text-align: center;
 }
+.libros-intro-autor {
+	display: block; /* quién la dijo, en su propia línea */
+	margin-top: 4px;
+	font-size: 0.85rem;
+	color: #a8a8a8;
+}
 main .libro {
 	display: grid;
 	grid-template-columns: 150px minmax(0, 1fr); /* portada | texto */
