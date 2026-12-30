@@ -2261,9 +2261,9 @@ main a.libro-enlace:focus-visible {
 }
 
 /* =====================================================================
-   HERRAMIENTAS: GRUPOS (Libros / Aplicaciones) Y TARJETAS DE APLICACIONES
+   HERRAMIENTAS: PESTAÑAS (Libros / Aplicaciones) Y APLICACIONES (aplicaciones.html)
    ===================================================================== */
-/* Atajos bajo la frase: dos enlaces discretos a cada grupo */
+/* Pestañas: arriba en las dos páginas, para pasar de una a otra */
 .atajos {
 	display: flex;
 	justify-content: center;
@@ -2285,18 +2285,15 @@ main .atajos a:hover {
 	color: white;
 	text-decoration: none;
 }
+/* La página en la que estás */
+main .atajos a[aria-current="page"] {
+	border-color: #2f4a6b;
+	background: #2f4a6b;
+	color: white;
+}
 main .atajos a:focus-visible {
 	outline: 2px solid #e0b34a;
 	outline-offset: 3px;
-}
-.libros > .grupo-titulo {
-	margin: 0 0 16px;
-	font-size: 1.35rem;
-	text-align: left;
-	scroll-margin-top: 20px; /* aire arriba al llegar desde un atajo */
-}
-.libros > #aplicaciones {
-	margin-top: 48px;
 }
 .apps {
 	display: grid;
