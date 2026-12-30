@@ -6,7 +6,7 @@
 		<title>Herramientas | Enfócate</title>
 
 		<!-- SEO: lo que Google muestra en sus resultados -->
-		<meta name="description" content="Tres libros para recuperar tu atención y dejar la pornografía." />
+		<meta name="description" content="Libros y aplicaciones para recuperar tu atención y dejar la pornografía." />
 		<link rel="canonical" href="https://enfocate.pe/herramientas.html" />
 
 		<!-- OPEN GRAPH: vista previa al compartir en WhatsApp, Facebook, LinkedIn... -->
@@ -14,7 +14,7 @@
 		<meta property="og:site_name" content="Enfócate" />
 		<meta property="og:locale" content="es_PE" />
 		<meta property="og:title" content="Herramientas | Enfócate" />
-		<meta property="og:description" content="Tres libros para recuperar tu atención y dejar la pornografía." />
+		<meta property="og:description" content="Libros y aplicaciones para recuperar tu atención y dejar la pornografía." />
 		<meta property="og:url" content="https://enfocate.pe/herramientas.html" />
 		<meta property="og:image" content="https://enfocate.pe/imagenes/logo/compartir-1200x630.jpg?v=3" />
 		<meta property="og:image:secure_url" content="https://enfocate.pe/imagenes/logo/compartir-1200x630.jpg?v=3" />
@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=52" />
+		<link rel="stylesheet" href="style.css?v=53" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -108,7 +108,7 @@
 		<div class="fondo-contenido">
 			<div class="contenedor contenedor-blog">
 				<main>
-					<!-- ============ HERRAMIENTAS: LIBROS ============
+					<!-- ============ HERRAMIENTAS: LIBROS Y APLICACIONES ============
 					     Libro nuevo: copia un bloque "libro" completo, pégalo y cambia
 					     el título (va dos veces), el autor (dos veces), el texto y el enlace.
 					     Solo enlaces a librerías o editoriales: nunca PDF de libros con derechos de autor. -->
@@ -119,6 +119,14 @@
 							Leemos para saber que no estamos solos
 							<span class="libros-intro-autor">William Nicholson</span>
 						</p>
+
+						<!-- ATAJOS: llevan directo a cada grupo de esta misma página -->
+						<p class="atajos">
+							<a href="#libros">Libros</a>
+							<a href="#aplicaciones">Aplicaciones</a>
+						</p>
+
+						<h2 id="libros" class="grupo-titulo">Libros</h2>
 
 						<article class="libro tarjeta">
 							<!-- Portada propia hecha con CSS, con el color principal del libro real (colores en style.css) -->
@@ -165,7 +173,52 @@
 							</div>
 						</article>
 
-						<p class="libros-nota">Estos libros no reemplazan la ayuda de un profesional de la salud. Los enlaces llevan a la editorial o a una tienda. Enfócate no gana comisión por ellos.</p>
+						<!-- APLICACIONES: tarjetas pequeñas, tres por fila en computadora.
+						     Aplicación nueva: copia un bloque "app" completo y cambia nombre, texto, datos y enlace.
+						     Datos revisados en las webs oficiales en diciembre de 2026: vuelve a mirarlos de vez en cuando. -->
+						<h2 id="aplicaciones" class="grupo-titulo">Aplicaciones</h2>
+						<div class="apps">
+							<article class="app tarjeta">
+								<p class="libro-para">Para todos tus equipos</p>
+								<h3 class="libro-titulo">Freedom</h3>
+								<p class="libro-resumen">Bloquea aplicaciones, páginas web o todo internet por el tiempo que elijas. Una misma sesión se activa a la vez en tu celular y en tu computadora.</p>
+								<dl class="app-datos">
+									<dt>Funciona en</dt>
+									<dd>Windows, Mac, iPhone y Android</dd>
+									<dt>Precio</dt>
+									<dd>Gratis en sesiones de hasta 2 horas. Plan de pago opcional.</dd>
+								</dl>
+								<a href="https://freedom.to/" class="libro-enlace" target="_blank" rel="noopener" aria-label="Ir a la web oficial de Freedom (se abre en otra pestaña)">Ir a freedom.to</a>
+							</article>
+
+							<article class="app tarjeta">
+								<p class="libro-para">Para bloquear en el celular</p>
+								<h3 class="libro-titulo">AppBlock</h3>
+								<p class="libro-resumen">Bloquea las aplicaciones y páginas que más te distraen. Puedes programar horarios, por ejemplo, mientras estudias.</p>
+								<dl class="app-datos">
+									<dt>Funciona en</dt>
+									<dd>Android, iPhone y navegadores Chrome, Edge y Brave</dd>
+									<dt>Precio</dt>
+									<dd>Gratis con límites. Plan de pago opcional.</dd>
+								</dl>
+								<a href="https://appblock.app/" class="libro-enlace" target="_blank" rel="noopener" aria-label="Ir a la web oficial de AppBlock (se abre en otra pestaña)">Ir a appblock.app</a>
+							</article>
+
+							<article class="app tarjeta">
+								<p class="libro-para">Para estudiar por ratos</p>
+								<h3 class="libro-titulo">Forest</h3>
+								<p class="libro-resumen">Pones un temporizador y crece un árbol virtual mientras no tocas el celular. Si sales a otra aplicación, el árbol muere.</p>
+								<dl class="app-datos">
+									<dt>Funciona en</dt>
+									<dd>Android, iPhone y navegadores Chrome y Firefox</dd>
+									<dt>Precio</dt>
+									<dd>Gratis lo básico. Plan de pago opcional.</dd>
+								</dl>
+								<a href="https://forestapp.cc/" class="libro-enlace" target="_blank" rel="noopener" aria-label="Ir a la web oficial de Forest (se abre en otra pestaña)">Ir a forestapp.cc</a>
+							</article>
+						</div>
+
+						<p class="libros-nota">Estas herramientas no reemplazan la ayuda de un profesional de la salud. Los enlaces llevan a la editorial, a una tienda o a la web oficial. Enfócate no gana comisión por ellos. Los precios y dispositivos de las aplicaciones son de diciembre de 2026 y pueden cambiar.</p>
 					</section>
 				</main>
 			</div>
