@@ -316,8 +316,16 @@ body > footer a:hover {
    título centrado y el logo en gris claro, sin marcos. */
 .respaldo {
 	background-color: white; /* franja blanca, como en nofap.com */
-	padding: 18px 20px 20px; /* poco relleno: la franja queda delgada (antes 24px 20px 28px) */
+	padding: 18px 20px 32px; /* un poco más de aire abajo, por la curva */
+	border-radius: 0 0 80px 80px; /* esquinas de abajo redondeadas: suaviza el paso al azul del footer (idea de Freedom) */
 	text-align: center;
+}
+/* En celular la curva es más pequeña */
+@media (max-width: 600px) {
+	.respaldo {
+		padding-bottom: 24px;
+		border-radius: 0 0 40px 40px;
+	}
 }
 
 /* Título "Con el apoyo de": centrado, en el azul de tu marca */
