@@ -1208,16 +1208,22 @@ body > header nav a.activo::after {
 /* El subtítulo va más delgado y pequeño que el título: así no compiten
    y se lee como la respuesta (mismo grosor que el título de la portada) */
 .contenedor-inicio .proposito-texto > h3 {
-	font-size: 1.05rem;
+	font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
 	font-weight: 500;
 }
 
-/* Solo en computadora: el título un 25 % más grande (1.5rem -> 1.875rem),
-   para que sea lo primero que se lea en una pantalla ancha */
-@media (min-width: 1001px) {
-	.contenedor-inicio .proposito-texto > h2 {
-		font-size: 1.875rem;
-	}
+/* TÍTULO GRANDE: ocupa casi toda la pantalla, con mucho aire arriba y abajo,
+   para que se note cómo se encienden las palabras.
+   clamp(mínimo, ideal, máximo): crece con el ancho de la pantalla. */
+.contenedor-inicio .proposito-texto > h2 {
+	max-width: 1080px;
+	margin: clamp(56px, 14vh, 130px) auto 28px;
+	font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4.75rem);
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+}
+.contenedor-inicio .proposito-texto > h3 {
+	margin-bottom: clamp(56px, 14vh, 130px);
 }
 
 /* PALABRAS QUE SE ENCIENDEN: cada palabra del título empieza casi apagada y
