@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=48" />
+		<link rel="stylesheet" href="style.css?v=49" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -102,8 +102,12 @@
 					     el título (va dos veces), el autor (dos veces), el texto y el enlace.
 					     Solo enlaces a librerías o editoriales: nunca PDF de libros con derechos de autor. -->
 					<section class="libros" aria-labelledby="titulo-libros">
-						<h2 id="titulo-libros">Herramientas</h2>
-						<p class="libros-intro">Tres libros para recuperar tu atención y dejar la pornografía. Empieza por uno solo.</p>
+						<!-- El título no se ve (ya lo dice el menú), pero lo leen Google y los lectores de pantalla -->
+						<h2 id="titulo-libros" class="solo-lectores">Herramientas</h2>
+						<p class="libros-intro">
+							“Leemos para saber que no estamos solos”
+							<span class="libros-intro-autor">William Nicholson</span>
+						</p>
 
 						<article class="libro tarjeta">
 							<!-- Portada propia hecha con CSS, con el color principal del libro real (colores en style.css) -->

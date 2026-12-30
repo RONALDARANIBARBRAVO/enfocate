@@ -2010,10 +2010,24 @@ h2, h3 {
 	text-align: center;
 }
 .libros-intro {
-	margin: 0 0 32px;
-	line-height: 1.7;
-	color: #c9d0d8;
+	margin: 0 0 36px;
+	font-size: 1.5rem; /* 24px: abre la página, así que destaca más que los resúmenes */
+	line-height: 1.5;
+	color: white;
 	text-align: center;
+	text-wrap: balance; /* si no cabe en una línea, reparte las palabras parejo */
+}
+.libros-intro-autor {
+	display: block; /* quién la dijo, en su propia línea */
+	margin-top: 8px;
+	font-size: 0.95rem;
+	color: #a8a8a8;
+}
+@media (max-width: 600px) {
+	.libros-intro {
+		margin-bottom: 28px;
+		font-size: 1.3rem; /* unos 21px en celular */
+	}
 }
 main .libro {
 	display: grid;
