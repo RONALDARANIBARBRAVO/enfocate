@@ -1376,17 +1376,12 @@ body > header nav a.activo::after {
 	margin: 0 0 16px;
 }
 
-/* QUIÉN ESTÁ DETRÁS: foto | texto, centrados entre sí */
-.fundador {
-	display: grid;
-	grid-template-columns: 320px minmax(0, 1fr);
-	gap: 48px;
-	align-items: center;
-}
+/* QUIÉN ESTÁ DETRÁS: la foto completa arriba, a todo el ancho del texto */
 .fundador-foto {
 	display: block;
 	width: 100%;
-	height: auto; /* no se deforma */
+	height: auto; /* no se deforma ni se recorta */
+	margin-bottom: 28px;
 	border-radius: 8px;
 }
 .franja .fundador h2 {
@@ -1399,14 +1394,10 @@ body > header nav a.activo::after {
 	margin: 0 0 16px;
 }
 
-/* En celular: menos aire, y la foto encima del texto */
+/* En celular: menos aire arriba y abajo */
 @media (max-width: 600px) {
 	.nosotros {
 		margin: 10px auto;
-	}
-	.fundador {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 24px;
 	}
 }
 
