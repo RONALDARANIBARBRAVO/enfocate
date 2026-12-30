@@ -32,7 +32,7 @@
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 		<!-- ENLACE AL ARCHIVO DE ESTILOS (CSS) -->
-		<link rel="stylesheet" href="style.css?v=54" />
+		<link rel="stylesheet" href="style.css?v=55" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -82,7 +82,19 @@
 				<ul>
 					<li><a href="index.html">Inicio</a></li>
 					<li><a href="blog.html">Blog</a></li>
-					<li><a href="herramientas.html" class="activo">Herramientas</a></li>
+					<li>
+						<!-- HERRAMIENTAS: al hacer clic abre un menú pequeño con dos páginas -->
+						<details class="submenu">
+							<summary class="activo">
+								Herramientas
+								<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
+							</summary>
+							<ul>
+								<li><a href="herramientas.html">Libros</a></li>
+								<li><a href="aplicaciones.html" class="activo" aria-current="page">Aplicaciones</a></li>
+							</ul>
+						</details>
+					</li>
 					<li><a href="nosotros.html">Nosotros</a></li>
 					<li><a href="contacto.html">Contacto</a></li>
 				</ul>
@@ -110,15 +122,8 @@
 				<main>
 					<!-- ============ HERRAMIENTAS: APLICACIONES ============ -->
 					<section class="libros" aria-labelledby="titulo-aplicaciones">
-						<!-- El título no se ve (ya lo dice la pestaña marcada), pero lo leen Google y los lectores de pantalla -->
+						<!-- El título no se ve (ya lo dice el menú), pero lo leen Google y los lectores de pantalla -->
 						<h2 id="titulo-aplicaciones" class="solo-lectores">Aplicaciones</h2>
-
-						<!-- PESTAÑAS: van iguales en herramientas.html y aplicaciones.html.
-						     aria-current="page" marca la página en la que estás (color en style.css) -->
-						<nav class="atajos" aria-label="Tipos de herramientas">
-							<a href="herramientas.html">Libros</a>
-							<a href="aplicaciones.html" aria-current="page">Aplicaciones</a>
-						</nav>
 
 						<!-- APLICACIONES: tarjetas pequeñas, tres por fila en computadora.
 						     Aplicación nueva: copia un bloque "app" completo y cambia nombre, texto, datos y enlace.
@@ -205,7 +210,7 @@
 			<p>&copy; 2026 Enfócate. Todos los derechos reservados.</p>
 		</footer>
 
-		<script src="script.js?v=10"></script>
+		<script src="script.js?v=11"></script>
 		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
 		<script src="animaciones.js?v=2"></script>
 	</body>

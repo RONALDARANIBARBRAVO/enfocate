@@ -37,7 +37,7 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-		<link rel="stylesheet" href="../style.css?v=52" />
+		<link rel="stylesheet" href="../style.css?v=55" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="../imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -92,7 +92,19 @@
 				<ul>
 					<li><a href="../index.html">Inicio</a></li>
 					<li><a href="../blog.html">Blog</a></li>
-					<li><a href="../herramientas.html">Herramientas</a></li>
+					<li>
+						<!-- HERRAMIENTAS: al hacer clic abre un menú pequeño con dos páginas -->
+						<details class="submenu">
+							<summary>
+								Herramientas
+								<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
+							</summary>
+							<ul>
+								<li><a href="../herramientas.html">Libros</a></li>
+								<li><a href="../aplicaciones.html">Aplicaciones</a></li>
+							</ul>
+						</details>
+					</li>
 					<li><a href="../nosotros.html">Nosotros</a></li>
 					<li><a href="../contacto.html">Contacto</a></li>
 				</ul>
@@ -265,7 +277,7 @@
 		</footer>
 		<!-- BOTÓN "VOLVER ARRIBA": empieza invisible; volver-arriba.js lo muestra al bajar -->
 		<button type="button" id="volver-arriba" class="volver-arriba" aria-label="Volver arriba" title="Volver arriba">↑</button>
-		<script src="../script.js?v=10"></script>
+		<script src="../script.js?v=11"></script>
 		<script src="../volver-arriba.js"></script>
 		<!-- BOTONES PARA COMPARTIR el artículo (WhatsApp, X, copiar enlace) -->
 		<script src="../compartir.js"></script>

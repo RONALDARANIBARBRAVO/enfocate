@@ -2261,40 +2261,8 @@ main a.libro-enlace:focus-visible {
 }
 
 /* =====================================================================
-   HERRAMIENTAS: PESTAÑAS (Libros / Aplicaciones) Y APLICACIONES (aplicaciones.html)
+   HERRAMIENTAS: APLICACIONES (aplicaciones.html)
    ===================================================================== */
-/* Pestañas: arriba en las dos páginas, para pasar de una a otra */
-.atajos {
-	display: flex;
-	justify-content: center;
-	gap: 12px;
-	margin: 0 0 32px;
-}
-main .atajos a {
-	padding: 8px 18px; /* cómodo para el dedo */
-	border: 1px solid #444;
-	border-radius: 999px;
-	font-family: "Montserrat", sans-serif;
-	font-size: 0.9rem;
-	font-weight: 500;
-	color: #c9d0d8;
-	transition: border-color 0.3s ease, color 0.3s ease;
-}
-main .atajos a:hover {
-	border-color: #a8a8a8;
-	color: white;
-	text-decoration: none;
-}
-/* La página en la que estás */
-main .atajos a[aria-current="page"] {
-	border-color: #2f4a6b;
-	background: #2f4a6b;
-	color: white;
-}
-main .atajos a:focus-visible {
-	outline: 2px solid #e0b34a;
-	outline-offset: 3px;
-}
 .apps {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2345,5 +2313,115 @@ main .app {
 @media (max-width: 800px) {
 	.apps {
 		grid-template-columns: 1fr;
+	}
+}
+
+/* =====================================================================
+   MENÚ PEQUEÑO DE "HERRAMIENTAS" (Libros / Aplicaciones)
+   Usa <details> y <summary>: el navegador lo abre y lo cierra solo.
+   script.js solo agrega cerrarlo al hacer clic fuera o con la tecla Escape.
+   ===================================================================== */
+.submenu {
+	position: relative; /* el menú pequeño se ubica respecto a la palabra */
+}
+.submenu summary {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding-bottom: 4px; /* igual que los demás enlaces del menú */
+	color: white;
+	cursor: pointer;
+	list-style: none; /* quita el triángulo del navegador */
+}
+.submenu summary::-webkit-details-marker {
+	display: none; /* lo mismo, en Safari */
+}
+.submenu summary svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.3s ease;
+}
+.submenu[open] summary svg {
+	transform: rotate(180deg); /* la flecha mira hacia arriba cuando está abierto */
+}
+/* La misma línea dorada de los demás enlaces */
+.submenu summary::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 2px;
+	border-radius: 2px;
+	background-color: #e0b34a;
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.3s ease;
+}
+.submenu summary:hover::after,
+.submenu summary.activo::after {
+	transform: scaleX(1);
+}
+.submenu summary:focus-visible {
+	outline: 2px solid #e0b34a;
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+/* El recuadro con las dos opciones */
+body > header .submenu ul {
+	position: absolute;
+	top: calc(100% + 10px);
+	left: -16px;
+	z-index: 50; /* por encima del contenido de la página */
+	flex-direction: column;
+	gap: 0;
+	min-width: 180px;
+	padding: 6px;
+	border: 1px solid #333;
+	border-radius: 8px;
+	background: #222;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+body > header .submenu ul a {
+	display: block;
+	padding: 10px 12px;
+	border-radius: 6px;
+}
+body > header .submenu ul a::after {
+	display: none; /* aquí no va la línea: se marca con fondo y color */
+}
+body > header .submenu ul a:hover,
+body > header .submenu ul a:focus-visible {
+	background: #2f4a6b;
+}
+body > header .submenu ul a.activo {
+	color: #e0b34a; /* la página en la que estás */
+}
+/* En celular se despliega dentro del menú de tres rayas, un poco hacia la derecha */
+@media (max-width: 600px) {
+	.submenu summary {
+		padding: 4px 0;
+	}
+	body > header .submenu ul {
+		position: static;
+		margin-top: 6px;
+		padding: 0 0 0 16px;
+		border: none;
+		background: transparent;
+		box-shadow: none;
+	}
+	body > header .submenu li {
+		padding: 0;
+		border-top: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.submenu summary svg,
+	.submenu summary::after {
+		transition: none;
 	}
 }
