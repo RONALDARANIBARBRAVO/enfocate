@@ -314,14 +314,45 @@ body > footer p {
    título centrado y el logo en gris claro, sin marcos. */
 .respaldo {
 	background-color: white; /* franja blanca, como en nofap.com */
-	padding: 18px 20px 32px; /* un poco más de aire abajo, por la curva */
-	border-radius: 0 0 80px 80px; /* esquinas de abajo redondeadas: suaviza el paso al azul del footer (idea de Freedom) */
+	padding: 18px 20px 24px; /* poco relleno: la franja queda delgada */
 	text-align: center;
 }
-/* En celular la curva es más pequeña */
+
+/* FOOTER DENTRO DE LO BLANCO (como en Freedom): en las páginas con franja de apoyo, el footer sigue
+   en blanco, separado por una línea fina, y termina en curva sobre el azul.
+   Los artículos no tienen franja: su footer se queda azul. */
+body:has(.respaldo) > footer {
+	position: relative; /* para ubicar la línea */
+	padding: 24px 32px 48px;
+	margin-bottom: 56px; /* tira azul debajo de la curva */
+	border-radius: 0 0 80px 80px;
+	background-color: white;
+	color: #2f4a6b; /* azul de la marca */
+}
+body:has(.respaldo) > footer::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 32px;
+	right: 32px;
+	height: 1px;
+	background-color: #d5dde6;
+}
+body:has(.logo-final) > footer {
+	margin-bottom: 0; /* aquí el azul ya lo pone el logo grande */
+}
 @media (max-width: 600px) {
-	.respaldo {
-		border-radius: 0 0 40px 40px;
+	body:has(.respaldo) > footer {
+		padding: 20px 20px 32px;
+		margin-bottom: 40px;
+		border-radius: 0 0 40px 40px; /* curva más pequeña */
+	}
+	body:has(.respaldo) > footer::before {
+		left: 20px;
+		right: 20px;
+	}
+	body:has(.logo-final) > footer {
+		margin-bottom: 0;
 	}
 }
 
@@ -792,7 +823,7 @@ body {
 
 	/* Franja de apoyo: menos relleno, título y logo más chicos en celular */
 	.respaldo {
-		padding: 16px 16px 24px; /* más aire abajo, por la curva */
+		padding: 16px 16px 24px;
 	}
 
 	.respaldo-titulo {
