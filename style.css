@@ -1208,7 +1208,9 @@ body > header nav a.activo::after {
 /* El subtítulo va más delgado y pequeño que el título: así no compiten
    y se lee como la respuesta (mismo grosor que el título de la portada) */
 .contenedor-inicio .proposito-texto > h3 {
-	font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+	font-size: clamp(1.25rem, 0.95rem + 1.25vw, 2rem);
+	text-wrap: balance; /* si no cabe en una línea, reparte las palabras */
+	line-height: 1.35;
 	font-weight: 500;
 }
 
