@@ -1363,26 +1363,67 @@ body > header nav a.activo::after {
 	line-height: 1.8; /* mismo interlineado que los artículos */
 }
 
-/* Foto de Ronald en "Quién está detrás": a la izquierda, con el texto al costado */
-.foto-fundador {
-	float: left;
-	width: 220px;
-	height: auto; /* no se deforma */
-	margin: 6px 28px 10px 0; /* aire para que el texto no la toque */
-	border-radius: 8px;
+/* PORTADA CORTA: la del inicio, pero más baja, con el título centrado y sin ondas */
+.portada.portada-corta {
+	min-height: clamp(260px, 46vh, 400px);
+}
+.portada-corta .portada-foto {
+	object-position: center 52%; /* muestra los cerros y el pueblo */
+}
+.portada-corta .portada-contenido {
+	padding: 40px 20px;
+	text-align: center;
+}
+.portada-corta .portada-titulo {
+	max-width: none;
+	margin: 0;
+	font-size: clamp(2.4rem, 5vw, 3.8rem);
 }
 
-/* En celular: menos aire arriba y abajo */
+/* FRANJAS: cada tema en su propio bloque de color, a todo el ancho */
+.franja {
+	background-color: #1a1a1a;
+	padding: 30px 0;
+}
+.franja-clara {
+	background-color: #262626; /* un gris apenas más claro, para separar sin líneas */
+}
+.franja h3 {
+	font-size: 1.5rem;
+	margin: 0 0 16px;
+}
+
+/* QUIÉN ESTÁ DETRÁS: foto | texto, centrados entre sí */
+.fundador {
+	display: grid;
+	grid-template-columns: 320px minmax(0, 1fr);
+	gap: 48px;
+	align-items: center;
+}
+.fundador-foto {
+	display: block;
+	width: 100%;
+	height: auto; /* no se deforma */
+	border-radius: 8px;
+}
+.franja .fundador h3 {
+	margin-bottom: 4px; /* el cargo va pegado al nombre */
+}
+.nosotros .fundador-cargo {
+	font-family: "Montserrat", sans-serif;
+	font-size: 0.95rem;
+	color: #a8a8a8;
+	margin: 0 0 16px;
+}
+
+/* En celular: menos aire, y la foto encima del texto */
 @media (max-width: 600px) {
 	.nosotros {
-		margin: 20px auto;
-		padding: 0;
+		margin: 10px auto;
 	}
-	/* La foto va sola, encima del texto */
-	.foto-fundador {
-		float: none;
-		display: block;
-		margin: 0 0 20px;
+	.fundador {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
 	}
 }
 

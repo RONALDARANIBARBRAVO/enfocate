@@ -116,41 +116,63 @@
 			</section>
 		</header>
 
-		<!-- CONTENIDO PRINCIPAL -->
-		<div class="fondo-contenido">
-			<div class="contenedor">
-				<main>
-					<!-- NOSOTROS: la sección "EL PROPÓSITO" que antes estaba en el inicio (index.html) -->
-					<section class="nosotros">
-						<h2>EL PROPÓSITO</h2>
-						<!-- MASCOTA: el escudo celebrando, flota a la derecha del texto -->
-						<img src="imagenes/mascota/escudo3-celebrando.svg" alt="" class="mascota mascota-proposito" width="130" height="136" />
-						<p>
-							Enfócate es un espacio para dejar atrás los malos hábitos, asumir un compromiso diario y reconstruirte hacia una vida digital más sana.
-						</p>
-						<p>
-							Creemos que el verdadero progreso no es un golpe de suerte, es armar una buena estrategia
-							que se irá ajustando en el camino.
-						</p>
-					</section>
+		<!-- CONTENIDO PRINCIPAL: portada con foto + dos franjas a todo el ancho -->
+		<main>
+			<!-- PORTADA: foto de Antabamba con el mismo velo azul del inicio, más baja y con el título centrado.
+			     Para cambiar la foto: reemplaza el src de la <img>. -->
+			<section class="portada portada-corta" aria-labelledby="titulo-conocenos">
+				<img
+					class="portada-foto"
+					src="imagenes/inicio/antabamba.jpeg"
+					alt=""
+					width="1600"
+					height="1200"
+					fetchpriority="high"
+				/>
+				<div class="portada-contenido">
+					<h2 id="titulo-conocenos" class="portada-titulo">Conócenos</h2>
+				</div>
+			</section>
 
-					<!-- QUIÉN ESTÁ DETRÁS: presentación corta de Ronald, con enlace a su historia en el blog -->
-					<section class="nosotros">
-						<h2>QUIÉN ESTÁ DETRÁS</h2>
-						<!-- FOTO: recorte de la foto del artículo (imagenes/post1/ronald.jpg), con sus colores originales -->
-						<img src="imagenes/nosotros/ronald.jpg" alt="Ronald Araníbar sobre un puente" class="foto-fundador" width="480" height="600" />
+			<!-- FRANJA 1: qué es Enfócate -->
+			<section class="franja">
+				<div class="nosotros">
+					<h3>¿QUÉ ES ENFÓCATE?</h3>
+					<!-- MASCOTA: el escudo celebrando, flota a la derecha del texto -->
+					<img src="imagenes/mascota/escudo3-celebrando.svg" alt="" class="mascota mascota-proposito" width="130" height="136" />
+					<p>
+						Enfócate es un espacio para dejar atrás los malos hábitos, asumir un compromiso diario y reconstruirte hacia una vida digital más sana.
+					</p>
+					<p>
+						Creemos que el verdadero progreso no es un golpe de suerte, es armar una buena estrategia
+						que se irá ajustando en el camino.
+					</p>
+				</div>
+			</section>
+
+			<!-- FRANJA 2: quién está detrás. Foto a un lado, historia corta al otro -->
+			<section class="franja franja-clara">
+				<div class="nosotros fundador">
+					<!-- FOTO: recorte de la foto del artículo (imagenes/post1/ronald.jpg), con sus colores originales -->
+					<img src="imagenes/nosotros/ronald.jpg" alt="Ronald Araníbar sobre un puente" class="fundador-foto" width="480" height="600" />
+					<div>
+						<h3>RONALD ARANÍBAR</h3>
+						<p class="fundador-cargo">Fundador de Enfócate</p>
 						<p>
-							Soy <strong>Ronald Araníbar</strong>, fundador de Enfócate. Tuve mi primer smartphone a los 15 años
-							y durante mucho tiempo pasé horas y horas en él, desconectado del mundo real. En un viaje nació la idea
-							de crear este espacio, para que la tecnología tenga un impacto positivo en las personas.
+							Tuve mi primer smartphone a los 15 años y durante mucho tiempo pasé horas y horas en él,
+							desconectado del mundo real.
+						</p>
+						<p>
+							En un viaje nació la idea de crear este espacio, para que la tecnología tenga un impacto
+							positivo en las personas.
 						</p>
 						<p>
 							<a href="posts/post1.html" class="libro-enlace">Lee mi historia: El viaje que me cambió</a>
 						</p>
-					</section>
-				</main>
-			</div>
-		</div>
+					</div>
+				</div>
+			</section>
+		</main>
 
 		<!-- FRANJA DE APOYO (prueba social): quién respalda a Enfócate -->
 		<section class="respaldo" aria-label="Instituciones que nos apoyan">
