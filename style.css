@@ -1201,34 +1201,25 @@ body > header nav a.activo::after {
 	text-align: center;
 }
 
-.contenedor-inicio .proposito-texto > h2 {
+.contenedor-inicio .proposito-texto > h2,
+.contenedor-inicio .proposito-texto > h3 {
 	text-wrap: balance; /* reparte las líneas: en celulares angostos no queda una palabra sola abajo */
 }
 
-/* El subtítulo va más delgado y pequeño que el título: así no compiten
-   y se lee como la respuesta (mismo grosor que el título de la portada) */
+/* DOS FRASES GRANDES: el problema y la respuesta, del mismo tamaño porque son
+   igual de importantes, con mucho aire para que se note cómo se encienden.
+   clamp(mínimo, ideal, máximo): crecen con el ancho de la pantalla. */
+.contenedor-inicio .proposito-texto > h2,
 .contenedor-inicio .proposito-texto > h3 {
-	font-size: clamp(1.25rem, 0.95rem + 1.25vw, 2rem);
-	text-wrap: balance; /* si no cabe en una línea, reparte las palabras */
-	line-height: 1.35;
-	font-weight: 500;
-}
-
-/* TÍTULO GRANDE: ocupa casi toda la pantalla, con mucho aire arriba y abajo,
-   para que se note cómo se encienden las palabras.
-   clamp(mínimo, ideal, máximo): crece con el ancho de la pantalla. */
-.contenedor-inicio .proposito-texto > h2 {
 	max-width: 1080px;
-	margin: clamp(56px, 14vh, 130px) auto 28px;
+	margin: clamp(56px, 14vh, 130px) auto;
 	font-size: clamp(2.25rem, 1.2rem + 4.4vw, 4.75rem);
+	font-weight: 700;
 	line-height: 1.15;
 	letter-spacing: -0.02em;
 }
-.contenedor-inicio .proposito-texto > h3 {
-	margin-bottom: clamp(56px, 14vh, 130px);
-}
 
-/* PALABRAS QUE SE ENCIENDEN: cada palabra del título empieza casi apagada y
+/* PALABRAS QUE SE ENCIENDEN: cada palabra de las dos frases empieza casi apagada y
    animaciones.js le pone "encendida" cuando el lector va bajando. */
 .palabra {
 	opacity: 0.2;
