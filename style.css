@@ -1363,11 +1363,26 @@ body > header nav a.activo::after {
 	line-height: 1.8; /* mismo interlineado que los artículos */
 }
 
+/* Foto de Ronald en "Quién está detrás": a la izquierda, con el texto al costado */
+.foto-fundador {
+	float: left;
+	width: 220px;
+	height: auto; /* no se deforma */
+	margin: 6px 28px 10px 0; /* aire para que el texto no la toque */
+	border-radius: 8px;
+}
+
 /* En celular: menos aire arriba y abajo */
 @media (max-width: 600px) {
 	.nosotros {
 		margin: 20px auto;
 		padding: 0;
+	}
+	/* La foto va sola, encima del texto */
+	.foto-fundador {
+		float: none;
+		display: block;
+		margin: 0 0 20px;
 	}
 }
 
