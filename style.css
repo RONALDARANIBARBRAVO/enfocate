@@ -2482,3 +2482,22 @@ body > header .submenu ul a.activo {
 		transition: none;
 	}
 }
+
+/* ===== LOGO GRANDE AL FINAL (solo Inicio y Conócenos) =====
+   Va debajo del footer, casi del mismo color que el fondo, y el borde de la página corta el escudo */
+.logo-final {
+	margin-top: 40px;
+	padding: 0 20px;
+}
+.logo-final img {
+	display: block; /* sin el espacio extra debajo: el dibujo llega justo al borde */
+	width: 100%;
+	max-width: 1000px;
+	height: auto; /* mantiene la proporción */
+	margin: 0 auto;
+}
+@media (max-width: 600px) {
+	.logo-final {
+		margin-top: 20px;
+	}
+}
