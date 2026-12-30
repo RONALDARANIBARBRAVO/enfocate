@@ -50,6 +50,12 @@ body > header nav ul {
 	margin: 0; /* sin márgenes, para que quede alineado con el logo y el buscador */
 	padding: 0;
 }
+/* En tablet: enlaces un poco más juntos, para que el menú quepa al lado del logo ("Conócenos" es más largo que "Nosotros") */
+@media (min-width: 601px) and (max-width: 1040px) {
+	body > header nav ul {
+		gap: 12px 22px;
+	}
+}
 body > header nav a {
 	color: white; /* color de las letras del menú */
 	text-decoration: underline; /* deja el subrayado (antes decía "undeline", con error de escritura) */
@@ -1752,7 +1758,7 @@ main a.entrada-leer:hover {
 /* =====================================================================
    PORTADA DEL INICIO (hero) — solo en index.html
    Foto a todo el ancho con sus colores reales + velo azul parejo,
-   título grande, dos botones y ondas suaves abajo.
+   título grande, una línea corta y ondas suaves abajo.
    ===================================================================== */
 .portada {
 	position: relative; /* la foto, el velo y las ondas se ubican respecto a esta caja */
@@ -1820,50 +1826,13 @@ main a.entrada-leer:hover {
 	font-weight: 500;
 	font-size: clamp(1.15rem, 2vw, 1.6rem);
 	line-height: 1.4;
-	margin: 0 0 32px; /* aire antes de los botones */
+	margin: 0;
 	color: #fff;
 	text-shadow: /* sombra suave: se lee bien sobre las nubes */
 		0 0 3px rgba(10, 18, 32, 0.5),
 		0 1px 8px rgba(10, 18, 32, 0.55),
 		0 0 24px rgba(10, 18, 32, 0.6);
 	text-wrap: balance; /* en celular reparte los dos renglones parejos */
-}
-
-/* LOS DOS BOTONES: uno sólido (acción principal) y otro solo con borde */
-.portada-botones {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 14px;
-}
-.boton-portada {
-	display: inline-block;
-	padding: 14px 28px;
-	border-radius: 8px;
-	font-family: "Montserrat", sans-serif; /* igual que el título de la portada */
-	font-weight: 600;
-	text-decoration: none;
-	border: 2px solid #e0b34a;
-	transition: background-color 0.3s ease, color 0.3s ease; /* cambio de color lento y tranquilo */
-}
-.boton-solido {
-	background-color: #e0b34a;
-	color: #142236;
-}
-.boton-solido:hover {
-	background-color: #ecc66a;
-	border-color: #ecc66a;
-}
-.boton-borde {
-	background-color: rgba(10, 18, 32, 0.3); /* fondo oscuro transparente: se lee sobre el cielo claro */
-	color: #fff;
-	border-color: rgba(255, 255, 255, 0.8);
-}
-.boton-borde:hover {
-	background-color: rgba(10, 18, 32, 0.5);
-}
-.boton-portada:focus-visible {
-	outline: 2px solid #fff;
-	outline-offset: 3px;
 }
 
 /* LAS ONDAS: tres capas, de la más transparente (atrás) a la sólida (adelante).
@@ -1893,20 +1862,13 @@ main a.entrada-leer:hover {
 	}
 }
 
-/* En celular: el texto centrado y los botones a todo el ancho */
+/* En celular: el texto centrado */
 @media (max-width: 600px) {
 	.portada {
-		min-height: 0;
+		min-height: 420px; /* sin botones, así la foto conserva su altura de antes */
 	}
 	.portada-contenido {
 		padding: 50px 20px 110px;
-		text-align: center;
-	}
-	.portada-titulo,
-	.portada-botones {
-		flex-direction: column;
-	}
-	.boton-portada {
 		text-align: center;
 	}
 }
