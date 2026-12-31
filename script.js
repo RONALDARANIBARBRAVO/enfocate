@@ -6,6 +6,7 @@ const posts = [
 	{ titulo: "¿Cuánto tiempo pasamos en el celular? Entrevista a una estudiante de Enfermería", archivo: "posts/post2.html" },
 	{ titulo: "Reino Unido prohibirá las redes sociales a menores de 16 años", archivo: "posts/post3.html" },
 	{ titulo: "¿Mirar pornografía es malo?", archivo: "posts/post4.html" },
+	{ titulo: "Cómo bloquear las distracciones en tu computadora con Freedom", archivo: "posts/post5.html" },
 ];
 
 // 2. BUSCAR LOS ELEMENTOS DE LA PÁGINA
