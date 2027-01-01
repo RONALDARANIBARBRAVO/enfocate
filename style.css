@@ -2728,6 +2728,11 @@ body > header .submenu ul a.activo {
 	line-height: 1.3;
 	text-wrap: balance;
 }
+.respira .respira-frase.frase-larga {
+	max-width: 36ch;
+	font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+	line-height: 1.4;
+}
 .respira .respira-manana {
 	margin: 20px 0 4px;
 	color: #b9c4d0;

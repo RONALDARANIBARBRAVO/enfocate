@@ -6,41 +6,16 @@
 // 1. LAS FRASES. Para cambiar una, edita su texto entre comillas.
 //    Para agregar otra, escríbela en una línea nueva, con su coma al final.
 const frasesDelDia = [
-	// Para empezar
-	"Empieza con cinco minutos. El resto llega solo.",
-	"Hoy basta con dar el primer paso.",
-	"Abre el libro antes que el celular.",
-	"Elige una sola cosa y termínala.",
-	"Empezar con dudas también es empezar.",
-	"Lo que hoy te cuesta, mañana te costará menos.",
-	// Para concentrarte
-	"Deja el celular en otra habitación y mira qué pasa.",
-	"Ese mensaje puede esperar. Tu meta lleva tiempo esperando.",
-	"Tu atención es tuya. Decide a qué se la das.",
-	"Una hora de verdad vale más que una tarde a medias.",
-	"Haz silencio afuera y escucharás lo que piensas.",
-	"Una página leída con calma vale más que diez a la carrera.",
-	// Para cuando fallas
-	"Te distrajiste. Te diste cuenta. Ya puedes volver.",
-	"Un mal día no borra todo lo que avanzaste.",
-	"Volver a empezar también es avanzar.",
-	"Trátate como tratarías a un buen amigo.",
-	"Una recaída es un momento, no tu historia completa.",
-	"Pedir ayuda también es ser fuerte.",
-	// Para ser constante
-	"Un poco cada día llega muy lejos.",
-	"Cada vez que vuelves, el hábito se hace más fuerte.",
-	"Nadie ve tu esfuerzo de hoy, pero tú lo vas a notar.",
-	"Cuida tus mañanas y ellas cuidarán tu día.",
-	"Descansar bien también es estudiar.",
-	"Avanza a tu ritmo. Esto no es una carrera.",
-	// Para recordar por qué
-	"Piensa en quién quieres ser al terminar este año.",
 	"La vida que quieres pasa fuera de la pantalla.",
-	"Hay alguien a tu lado que merece tu atención completa.",
-	"Tu futuro se construye en tardes como esta.",
+	"Un mal día no borra todo lo que avanzaste.",
+	"Respira, y haz las cosas que de verdad importan, el éxito no es el final, y el fracaso no es fatal: lo que cuenta es el coraje para seguir adelante.",
 	"Aburrirte un rato también le hace bien a tu mente.",
-	"Respira. Tienes tiempo para lo que de verdad importa.",
+	"Volver a empezar también es avanzar.",
+	"Hay alguien a tu lado que merece tu atención completa.",
+	"Una recaída es un momento, no tu historia completa.",
+	"Aprende a tener éxito desde el fracaso. Los tropiezos y los fracasos son peldaños hacia el éxito.",
+	"Tu futuro se construye en tardes como esta.",
+	"Pedir ayuda también es ser fuerte.",
 ];
 
 // 2. CUÁNTO DURA cada parte, en milisegundos (4000 = 4 segundos).
@@ -89,6 +64,8 @@ if (respira) {
 		diaMostrado = numeroDeHoy();
 		// Cada día avanza una frase de la lista; al llegar a la última, vuelve a la primera.
 		frase.textContent = frasesDelDia[diaMostrado % frasesDelDia.length];
+		// Las frases largas van con letra un poco más chica (ver style.css)
+		frase.classList.toggle("frase-larga", frase.textContent.length > 80);
 		respira.classList.add("con-frase");
 	};
 
