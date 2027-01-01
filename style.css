@@ -2733,6 +2733,13 @@ body > header .submenu ul a.activo {
 	font-size: clamp(1.2rem, 2.2vw, 1.6rem);
 	line-height: 1.4;
 }
+/* Quién dijo la frase (solo si es de otra persona): pequeño y gris, como en Libros */
+.respira .respira-autor {
+	margin: 12px 0 0;
+	font-family: "Montserrat", sans-serif;
+	font-size: 0.875rem;
+	color: #a8a8a8;
+}
 .respira-enlace {
 	min-height: 44px; /* cómodo para el dedo */
 	padding: 0 12px;
