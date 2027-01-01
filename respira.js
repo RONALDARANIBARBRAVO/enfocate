@@ -34,7 +34,7 @@ if (respira) {
 	const frase = respira.querySelector(".respira-frase");
 	const otraVez = respira.querySelector(".respira-otra-vez");
 	const textoInicial = guia.textContent;
-	const CLAVE = "enfocate-respira"; // aquí el navegador recuerda el último día que respiró
+	const CLAVE = "enfocate-respira"; // nombre con el que el navegador recuerda que ya respiró
 
 	let reloj = null; // el temporizador de la parte actual (null = no está respirando)
 	let diaMostrado = null; // de qué día es la frase que se está viendo
@@ -45,17 +45,19 @@ if (respira) {
 		return Math.round(Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 86400000);
 	};
 
-	// Si el navegador no deja guardar (modo privado), el juego funciona igual, solo que no recuerda
+	// sessionStorage recuerda cosas solo mientras la pestaña está abierta: se conserva al pasar
+	// del Inicio al Blog y volver, y se borra solo al cerrar. Guardamos el día en que respiró.
+	// Si el navegador no deja guardar, el juego funciona igual, solo que no recuerda.
 	const leerDia = function () {
 		try {
-			return Number(localStorage.getItem(CLAVE));
+			return Number(sessionStorage.getItem(CLAVE));
 		} catch (error) {
 			return 0;
 		}
 	};
 	const guardarDia = function (dia) {
 		try {
-			localStorage.setItem(CLAVE, dia);
+			sessionStorage.setItem(CLAVE, dia);
 		} catch (error) {
 			// no pasa nada
 		}
@@ -158,6 +160,7 @@ if (respira) {
 		}
 	});
 
-	// 6. Si hoy ya respiró, al volver encuentra su frase directamente
+	// 6. Si ya respiró hoy en esta visita, al volver al Inicio encuentra su frase.
+	//    Cuando cierra el sitio y entra de nuevo, empieza otra vez con el círculo.
 	if (leerDia() === numeroDeHoy()) mostrarFrase();
 }
