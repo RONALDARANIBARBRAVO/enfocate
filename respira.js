@@ -8,10 +8,11 @@
 const frasesDelDia = [
 	"La vida que quieres pasa fuera de la pantalla.",
 	"Un mal día no borra todo lo que avanzaste.",
-	"Respira, y haz las cosas que de verdad importan, el éxito no es el final, y el fracaso no es fatal: lo que cuenta es el coraje para seguir adelante.",
+	"Respira, y haz las cosas que de verdad importan.",
 	"Aburrirte un rato también le hace bien a tu mente.",
 	"Volver a empezar también es avanzar.",
 	"Hay alguien a tu lado que merece tu atención completa.",
+	"El éxito no es el final, y el fracaso no es fatal: lo que cuenta es el coraje para seguir adelante.",
 	"Una recaída es un momento, no tu historia completa.",
 	"Aprende a tener éxito desde el fracaso. Los tropiezos y los fracasos son peldaños hacia el éxito.",
 	"Tu futuro se construye en tardes como esta.",
