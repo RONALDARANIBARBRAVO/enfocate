@@ -2576,13 +2576,13 @@ body > header .submenu ul a.activo {
 }
 
 /* =====================================================================
-   RESPIRA Y DESCUBRE (index.html, debajo de los datos; lógica en respira.js)
+   RESPIRA Y DESCUBRE (index.html, debajo del banner; lógica en respira.js)
    Un círculo celeste que crece al inhalar y se achica al exhalar, y luego
    la frase del día. El círculo y la frase ocupan el MISMO lugar, uno encima
    del otro, así la página no salta cuando se cambia de uno a otro.
    ===================================================================== */
 .respira {
-	margin: clamp(56px, 10vh, 96px) 0 clamp(26px, 6vh, 66px); /* el banner de abajo ya trae 30px */
+	margin: clamp(56px, 10vh, 96px) 0 0; /* abajo, "Últimos artículos" ya trae su propio aire */
 	text-align: center;
 }
 .respira h2 {
