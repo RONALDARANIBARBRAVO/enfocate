@@ -149,7 +149,7 @@ if (respira) {
 		function (evento) {
 			if (reloj !== null && evento.cancelable) evento.preventDefault();
 		},
-		{ passive: false }
+		{ passive: false },
 	);
 	// ...ni dejar el dedo quieto debe abrir el menú del teléfono
 	circulo.addEventListener("contextmenu", function (evento) {
