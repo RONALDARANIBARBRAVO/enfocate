@@ -17,7 +17,7 @@ const frasesDelDia = [
 	{ texto: "Hay alguien a tu lado que merece tu atención completa." },
 	{
 		texto: "El éxito no es el final, y el fracaso no es fatal: lo que cuenta es el coraje para seguir adelante.",
-		autor: "Autor desconocido",
+		autor: "Anónimo",
 	},
 	{ texto: "Una recaída es un momento, no tu historia completa." },
 	{
