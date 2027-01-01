@@ -34,7 +34,7 @@
 
 		<!--ENLACE AL ARCHIVO DE STYLE (CSS) -->
 
-		<link rel="stylesheet" href="style.css?v=64" />
+		<link rel="stylesheet" href="style.css?v=65" />
 		<!-- ICONO DE LA PESTAÑA (favicon). El ?v=2 obliga al navegador a bajar la versión nueva (con sonrisa) -->
 		<link rel="icon" href="imagenes/logo/favicon.svg?v=2" type="image/svg+xml" />
 
@@ -199,6 +199,29 @@
 					</ul>
 					</div>
 
+					<!-- RESPIRA Y DESCUBRE: se mantiene presionado el círculo durante una respiración y
+					     aparece la frase del día. Las frases y los tiempos están en respira.js -->
+					<section class="respira" aria-labelledby="titulo-respira">
+						<h2 id="titulo-respira">Respira y descubre tu frase de hoy</h2>
+						<div class="respira-escena">
+							<div class="respira-juego">
+								<p class="respira-guia" id="respira-guia" aria-live="polite">Inhala cuando el círculo crezca y exhala cuando se achique.</p>
+								<button type="button" class="respira-circulo" aria-describedby="respira-guia">
+									<svg class="respira-anillo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+										<circle class="respira-pista" cx="50" cy="50" r="48" />
+										<circle class="respira-avance" cx="50" cy="50" r="48" pathLength="1" />
+									</svg>
+									<span class="respira-etiqueta">Mantén presionado</span>
+								</button>
+								<button type="button" class="respira-enlace respira-sin-presionar" hidden>Hacerlo sin mantener presionado</button>
+							</div>
+							<div class="respira-resultado" tabindex="-1">
+								<p class="respira-frase"></p>
+								<button type="button" class="respira-enlace respira-otra-vez">Respirar otra vez</button>
+							</div>
+						</div>
+					</section>
+
 					<!-- BANNER MOTIVADOR: cielo de estrellas hecho solo con CSS (no usa imágenes).
 					     Adentro va solo el lema de Enfócate. -->
 					<div class="banner-motivador">
@@ -306,6 +329,8 @@
 		<button type="button" id="volver-arriba" class="volver-arriba" aria-label="Volver arriba" title="Volver arriba">↑</button>
 		<script src="volver-arriba.js?v=2"></script>
 		<script src="script.js?v=13"></script>
+		<!-- RESPIRA Y DESCUBRE: el círculo y las frases del día -->
+		<script src="respira.js?v=1"></script>
 		<!-- ANIMACIONES: hace aparecer tarjetas, imágenes y noticias al bajar -->
 		<script src="animaciones.js?v=3"></script>
 	</body>
