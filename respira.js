@@ -34,7 +34,6 @@ if (respira) {
 	const frase = respira.querySelector(".respira-frase");
 	const otraVez = respira.querySelector(".respira-otra-vez");
 	const textoInicial = guia.textContent;
-	const CLAVE = "enfocate-respira"; // aquí el navegador recuerda el último día que respiró
 
 	let reloj = null; // el temporizador de la parte actual (null = no está respirando)
 	let diaMostrado = null; // de qué día es la frase que se está viendo
@@ -43,22 +42,6 @@ if (respira) {
 	const numeroDeHoy = function () {
 		const hoy = new Date();
 		return Math.round(Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 86400000);
-	};
-
-	// Si el navegador no deja guardar (modo privado), el juego funciona igual, solo que no recuerda
-	const leerDia = function () {
-		try {
-			return Number(localStorage.getItem(CLAVE));
-		} catch (error) {
-			return 0;
-		}
-	};
-	const guardarDia = function (dia) {
-		try {
-			localStorage.setItem(CLAVE, dia);
-		} catch (error) {
-			// no pasa nada
-		}
 	};
 
 	const mostrarFrase = function () {
@@ -81,7 +64,6 @@ if (respira) {
 		reloj = null;
 		respira.classList.remove("respirando", "exhalando");
 		mostrarFrase();
-		guardarDia(diaMostrado);
 		resultado.focus({ preventScroll: true }); // el lector de pantalla lee la frase
 	};
 
@@ -158,6 +140,10 @@ if (respira) {
 		}
 	});
 
-	// 6. Si hoy ya respiró, al volver encuentra su frase directamente
-	if (leerDia() === numeroDeHoy()) mostrarFrase();
+	// 6. Cada visita empieza con el círculo: para ver la frase hay que respirar.
+	//    (Algunos navegadores, al usar la flecha "Atrás", muestran la página tal como
+	//    quedó, con la frase a la vista; en ese caso también volvemos al círculo.)
+	window.addEventListener("pageshow", function (evento) {
+		if (evento.persisted) mostrarCirculo();
+	});
 }
