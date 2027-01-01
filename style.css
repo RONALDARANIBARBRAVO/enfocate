@@ -2582,7 +2582,7 @@ body > header .submenu ul a.activo {
    del otro, así la página no salta cuando se cambia de uno a otro.
    ===================================================================== */
 .respira {
-	margin: clamp(56px, 10vh, 96px) 0 0; /* abajo, "Últimos artículos" ya trae su propio aire */
+	margin: clamp(56px, 10vh, 96px) 0 20px; /* abajo se suman los 40px de "Últimos artículos": ahí cabe el enlace */
 	text-align: center;
 }
 .respira h2 {
@@ -2603,7 +2603,7 @@ body > header .submenu ul a.activo {
 		visibility 0.8s;
 }
 .respira-juego {
-	min-height: 372px; /* reserva el lugar de "Hacerlo sin mantener presionado" */
+	position: relative; /* "Hacerlo sin mantener presionado" se ubica respecto a este bloque */
 }
 .respira-resultado {
 	justify-content: center;
@@ -2751,9 +2751,15 @@ body > header .submenu ul a.activo {
 	outline: 2px solid #7db3e8;
 	border-radius: 6px;
 }
-.respira-sin-presionar,
 .respira-otra-vez {
 	margin-top: 12px;
+}
+/* Solo aparece si la persona soltó antes. Flota debajo del círculo, en el aire que
+   ya hay: así no hace falta reservarle un espacio vacío y la página no salta. */
+.respira-sin-presionar {
+	position: absolute;
+	top: calc(100% + 4px);
+	white-space: nowrap;
 }
 
 /* "Reducir movimiento": el círculo no cambia de tamaño; guían el texto y el anillo */
