@@ -2733,10 +2733,6 @@ body > header .submenu ul a.activo {
 	font-size: clamp(1.2rem, 2.2vw, 1.6rem);
 	line-height: 1.4;
 }
-.respira .respira-manana {
-	margin: 20px 0 4px;
-	color: #b9c4d0;
-}
 .respira-enlace {
 	min-height: 44px; /* cómodo para el dedo */
 	padding: 0 12px;
@@ -2755,7 +2751,8 @@ body > header .submenu ul a.activo {
 	outline: 2px solid #7db3e8;
 	border-radius: 6px;
 }
-.respira-sin-presionar {
+.respira-sin-presionar,
+.respira-otra-vez {
 	margin-top: 12px;
 }
 
