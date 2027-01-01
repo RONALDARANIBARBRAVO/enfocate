@@ -4,27 +4,28 @@
 // El "cómo se ve" está en style.css (busca "RESPIRA Y DESCUBRE").
 
 // 1. LAS FRASES. Para cambiar una, edita su texto entre comillas.
-//    Para agregar otra, copia una línea completa y cambia el texto y el autor.
+//    Para agregar otra, copia una línea completa y cambia el texto.
+//    El autor se escribe solo si la frase es de otra persona; las nuestras van sin nombre.
 //    "El éxito no es el final…" suele atribuirse a Churchill, pero no hay pruebas de que la dijera:
 //    https://quoteinvestigator.com/2013/09/03/success-final/
 const frasesDelDia = [
-	{ texto: "La vida que quieres pasa fuera de la pantalla.", autor: "Enfócate" },
-	{ texto: "Un mal día no borra todo lo que avanzaste.", autor: "Enfócate" },
-	{ texto: "Respira, y haz las cosas que de verdad importan.", autor: "Enfócate" },
-	{ texto: "Aburrirte un rato también le hace bien a tu mente.", autor: "Enfócate" },
-	{ texto: "Volver a empezar también es avanzar.", autor: "Enfócate" },
-	{ texto: "Hay alguien a tu lado que merece tu atención completa.", autor: "Enfócate" },
+	{ texto: "La vida que quieres pasa fuera de la pantalla." },
+	{ texto: "Un mal día no borra todo lo que avanzaste." },
+	{ texto: "Respira, y haz las cosas que de verdad importan." },
+	{ texto: "Aburrirte un rato también le hace bien a tu mente." },
+	{ texto: "Volver a empezar también es avanzar." },
+	{ texto: "Hay alguien a tu lado que merece tu atención completa." },
 	{
 		texto: "El éxito no es el final, y el fracaso no es fatal: lo que cuenta es el coraje para seguir adelante.",
 		autor: "Autor desconocido",
 	},
-	{ texto: "Una recaída es un momento, no tu historia completa.", autor: "Enfócate" },
+	{ texto: "Una recaída es un momento, no tu historia completa." },
 	{
 		texto: "Aprende a tener éxito desde el fracaso. Los tropiezos y los fracasos son peldaños hacia el éxito.",
 		autor: "Atribuida a Dale Carnegie",
 	},
-	{ texto: "Tu futuro se construye en tardes como esta.", autor: "Enfócate" },
-	{ texto: "Pedir ayuda también es ser fuerte.", autor: "Enfócate" },
+	{ texto: "Tu futuro se construye en tardes como esta." },
+	{ texto: "Pedir ayuda también es ser fuerte." },
 ];
 
 // 2. CUÁNTO DURA cada parte, en milisegundos (4000 = 4 segundos).
@@ -77,7 +78,8 @@ if (respira) {
 		// Cada día avanza una frase de la lista; al llegar a la última, vuelve a la primera.
 		const fraseDeHoy = frasesDelDia[diaMostrado % frasesDelDia.length];
 		frase.textContent = fraseDeHoy.texto;
-		autor.textContent = fraseDeHoy.autor;
+		autor.textContent = fraseDeHoy.autor || "";
+		autor.hidden = !fraseDeHoy.autor;
 		// Las frases largas van con letra un poco más chica (ver style.css)
 		frase.classList.toggle("frase-larga", frase.textContent.length > 80);
 		respira.classList.add("con-frase");
